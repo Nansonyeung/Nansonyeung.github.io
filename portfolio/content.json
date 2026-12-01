@@ -752,7 +752,39 @@
       "detail": {
         "zh": "建筑学院 · 城乡规划学博士研究生",
         "en": "School of Architecture · Doctoral studies in Urban and Rural Planning"
-      }
+      },
+      "id": "scut-doctoral-studies",
+      "overview": {
+        "zh": "在华南理工大学建筑学院攻读城乡规划学博士，关注极端降雨与洪涝对医疗服务网络的扰动，以及城市如何通过规划维持常规医疗服务。",
+        "en": "I am pursuing doctoral studies in Urban and Rural Planning at South China University of Technology’s School of Architecture. My research examines flood disruption to healthcare networks and how planning can help sustain routine services."
+      },
+      "grades": [],
+      "courses": [],
+      "awards": [],
+      "activities": [
+        {
+          "title": {
+            "zh": "博士论文研究",
+            "en": "Doctoral research"
+          },
+          "description": {
+            "zh": "《洪涝灾害威胁下医疗服务网络的失效与规划干预研究——以广深为例》。研究从需求识别、设施供给与空间连接入手，考察网络失效与协同干预。",
+            "en": "My doctoral project examines healthcare network failure and planning interventions during floods in Guangzhou and Shenzhen, considering care-seeking demand, facility supply and spatial connections."
+          },
+          "project": "healthcare-service-continuity"
+        },
+        {
+          "title": {
+            "zh": "深圳就医出行网络",
+            "en": "Healthcare mobility networks in Shenzhen"
+          },
+          "description": {
+            "zh": "分析极端天气前后不同距离带内的就医出行与服务社区重组。",
+            "en": "This study compares healthcare trips and the reorganization of service communities across travel distances before, during and after extreme weather."
+          },
+          "project": "shenzhen-healthcare-mobility"
+        }
+      ]
     },
     {
       "period": "2023.09 – 2025.06",
@@ -761,9 +793,60 @@
         "en": "Harbin Institute of Technology, Shenzhen"
       },
       "detail": {
-        "zh": "城乡规划硕士",
-        "en": "Master’s in Urban and Rural Planning"
-      }
+        "zh": "城乡规划学工学硕士",
+        "en": "Master of Engineering in Urban and Rural Planning"
+      },
+      "id": "hit-shenzhen-masters",
+      "overview": {
+        "zh": "硕士阶段主要做城市空间数据分析和洪涝模拟，关注极端降雨情景下物流设施的积水风险与空间差异。",
+        "en": "My master’s work focused on urban spatial data and flood simulation, with an emphasis on how extreme rainfall exposes logistics facilities to different levels of inundation."
+      },
+      "grades": [],
+      "courses": [],
+      "awards": [
+        {
+          "name": {
+            "zh": "哈尔滨工业大学硕士一等奖学金",
+            "en": "First-Class Master’s Scholarship, Harbin Institute of Technology"
+          },
+          "date": "2024"
+        }
+      ],
+      "activities": [
+        {
+          "title": {
+            "zh": "硕士论文 · 珠三角物流空间内涝风险",
+            "en": "Master’s thesis · Flood risk to logistics spaces in the Pearl River Delta"
+          },
+          "description": {
+            "zh": "以多情景产汇流模拟评估物流设施积水深度，分析风险演变、空间集聚及影响因素。",
+            "en": "The thesis used multi-scenario rainfall-runoff modeling to estimate inundation at logistics facilities and examine risk dynamics, spatial clustering and associated factors."
+          },
+          "project": "prd-logistics-flood-risk"
+        },
+        {
+          "title": {
+            "zh": "城市数据实验室",
+            "en": "Urban Data Lab"
+          },
+          "description": {
+            "zh": "参与城市数据处理和可视化，并参与 Python 城市数据分析教学支持。",
+            "en": "I worked on urban-data processing and visualization and contributed to Python-based urban data analysis teaching."
+          }
+        },
+        {
+          "title": {
+            "zh": "深圳慢跑活动研究",
+            "en": "Jogging activity in Shenzhen"
+          },
+          "description": {
+            "zh": "参与使用 GPS 轨迹比较深圳街道慢跑次数与速度的合作研究。",
+            "en": "I coauthored a study using GPS tracks to compare jogging volume and speed across Shenzhen street segments."
+          },
+          "date": "2025",
+          "project": "shenzhen-jogging-mobility"
+        }
+      ]
     },
     {
       "period": "2019.09 – 2023.06",
@@ -772,9 +855,51 @@
         "en": "Jinan University"
       },
       "detail": {
-        "zh": "风景园林本科",
-        "en": "Bachelor’s in Landscape Architecture"
-      }
+        "zh": "深圳旅游学院 · 风景园林工学学士",
+        "en": "Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture"
+      },
+      "id": "jnu-landscape-architecture",
+      "overview": {
+        "zh": "本科在暨南大学深圳旅游学院学习风景园林，接触空间设计与实地调研，并在本科创新项目中将参与式 GIS 用于自然保护区研究。",
+        "en": "I studied Landscape Architecture at Jinan University’s Shenzhen Tourism College. My undergraduate work included spatial design and field inquiry, and I participated in a public-participation GIS project on nature reserves."
+      },
+      "grades": [],
+      "courses": [],
+      "awards": [
+        {
+          "name": {
+            "zh": "暨南大学优秀学生奖学金",
+            "en": "Outstanding Student Scholarship, Jinan University"
+          },
+          "date": "2019 · 2021 · 2022"
+        },
+        {
+          "name": {
+            "zh": "园冶杯荣誉奖",
+            "en": "Yuan Ye Cup Honorable Mention"
+          },
+          "date": "2021"
+        },
+        {
+          "name": {
+            "zh": "优秀志愿者",
+            "en": "Outstanding Volunteer"
+          }
+        }
+      ],
+      "activities": [
+        {
+          "title": {
+            "zh": "自然保护区旅游价值感知研究",
+            "en": "Perceived tourism value in nature reserves"
+          },
+          "description": {
+            "zh": "参与暨南大学大学生创新创业项目，运用公众参与式 GIS（PPGIS）分析自然保护区旅游开发价值的感知差异。",
+            "en": "I participated in a university undergraduate innovation project that used public participation GIS (PPGIS) to examine differences in perceptions of tourism development in nature reserves."
+          },
+          "date": "2022.11"
+        }
+      ]
     }
   ],
   "skills": [

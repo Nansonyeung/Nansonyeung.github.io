@@ -1,6 +1,6 @@
 # 杨林臻个人主页维护
 
-主页和研究子页为静态 HTML，GitHub Pages 可以直接读取仓库根目录的 `index.html` 和 `research/<项目 ID>/index.html`。页面样式和交互共用 `assets/portfolio/`。既有 Jekyll 文章、归档和主题文件可继续使用。
+主页、研究和教育详情页为静态 HTML，GitHub Pages 可以直接读取仓库根目录的 `index.html`、`research/<项目 ID>/index.html` 和 `education/<教育经历 ID>/index.html`。页面样式和交互共用 `assets/portfolio/`。既有 Jekyll 文章、归档和主题文件可继续使用。
 
 ## 更新内容
 
@@ -15,6 +15,8 @@
 | 交互式技术路线 | `projects[].workflow`。每步填写 `title` 和 `detail`。 |
 | 研究拓展段落 | `projects[].sections`。每项含 `title` 与 `paragraphs`，段落可包含中英文。 |
 | 教育经历、论文 | `education`、`publications` |
+| 课程与成绩 | `education[].courses` 含 `name` 和可选 `grade`，`education[].grades` 含 `name` 与 `value`。 |
+| 获奖与学术经历 | `education[].awards` 含 `name`、可选 `date` 和 `description`。 `education[].activities` 含 `title`、`description`，并可链接研究项目。 |
 | 生活照片 | `gallery`。每项为图片记录，可选 `caption`、`credit`、`creditUrl`。 |
 | 学术邮箱、Google Scholar、ORCID、PDF 简历 | `links`。填入后显示对应入口。 |
 | 个人照 | `portrait`，记录格式同图片。 |
