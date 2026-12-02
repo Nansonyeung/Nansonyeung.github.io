@@ -8,18 +8,20 @@
 
 | 内容 | 修改位置 |
 | --- | --- |
-| 自我介绍或研究方向 | `role`、`headline`、`intro` |
+| 姓名、自我介绍和研究方向 | `name`、`discipline`、`intro`、`role` |
 | 研究摘要和正文 | `projects[].summary`、`overview`、`approach` |
 | 研究焦点图 | `projects[].cover`。用于首页卡片和研究页顶部。可设置 `thumb` 使用独立缩略图、`full` 使用灯箱原图，或设置 `fit: "contain"` 完整显示焦点图。 |
 | 项目图组和视频 | `projects[].media`。图片用 `type: "image"`，视频用 `type: "video"`。按展示顺序排列。 |
 | 交互式技术路线 | `projects[].workflow`。每步填写 `title` 和 `detail`。 |
 | 研究拓展段落 | `projects[].sections`。每项含 `title` 与 `paragraphs`，段落可包含中英文。 |
-| 教育经历、论文 | `education`、`publications` |
-| 课程与成绩 | `education[].courses` 含 `name` 和可选 `grade`，`education[].grades` 含 `name` 与 `value`。 |
+| 教育经历、论文 | `education`、`publications`。论文可填 `credit` 与 `indexing`，预印本使用 `kind: "preprint"`。 |
+| 课程与成绩 | `education[].courses` 含 `name` 和可选 `grade`，`education[].grades` 含 `name` 与 `value`。成绩按原始数值记录，待确认评分制与课程清单后再补充。 |
 | 获奖与学术经历 | `education[].awards` 含 `name`、可选 `date` 和 `description`。 `education[].activities` 含 `title`、`description`，并可链接研究项目。 |
-| 生活照片 | `gallery`。每项为图片记录，可选 `caption`、`credit`、`creditUrl`。 |
+| 跨学段获奖 | `awards`。竞赛年份或颁奖单位未确认时可留空。 |
+| 会议报告 | `conferences`。`format` 用 `oral` 或 `poster`，可填写会议链接 `eventUrl` 与关联研究 `project`。 |
+| 摄影作品与生活照片 | `photoProfiles` 为外部作品集入口。`gallery` 添加可公开的作品原图，填写 `alt`、`caption`、`credit`、`creditUrl`，后两项可将署名链接到原作品页。 |
 | 学术邮箱、Google Scholar、ORCID、PDF 简历 | `links`。填入后显示对应入口。 |
-| 个人照 | `portrait`，记录格式同图片。 |
+| 个人照 | `portrait` 填 `src`、`width`、`height` 与双语 `alt`，可加 `small` 和 `smallWidth` 作为较小屏幕的图片来源。 |
 
 将媒体放在 `assets/portfolio/media/`，在数据文件内使用从仓库根目录起的路径。可使用 HTTPS 媒体文件链接。确认可公开的素材再添加到公开仓库。
 
@@ -64,6 +66,8 @@ python3 -m http.server 8080
 
 ## 影像署名
 
-首页和珠三角相关封面采用 NASA Earth Observatory 的 [2014 年 11 月 16 日珠江三角洲 Landsat 8 影像](https://science.nasa.gov/earth/earth-observatory/the-worlds-largest-urban-area-86603/)，制图 Joshua Stevens，数据来自 USGS。项目封面如使用概念图，图注会标明用途。
+珠三角相关封面采用 NASA Earth Observatory 的 [2014 年 11 月 16 日珠江三角洲 Landsat 8 影像](https://science.nasa.gov/earth/earth-observatory/the-worlds-largest-urban-area-86603/)，制图 Joshua Stevens，数据来自 USGS。项目封面如使用概念图，图注会标明用途。
 
 论文图件的来源和许可见对应项目页面的图注与链接。
+
+首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/scene.js` 从这张图抽取颜色生成像素，向下滚动时扩散为背景粒子。访客开启系统「减少动态效果」时，肖像和背景保持静态。摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。

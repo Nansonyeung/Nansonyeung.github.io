@@ -127,22 +127,6 @@
     });
   }
 
-  const map = document.querySelector("[data-map]");
-  if (map && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    map.addEventListener("pointermove", (event) => {
-      if (motion.matches) return;
-      const bounds = map.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      map.style.setProperty("--map-x", `${x * -12}px`);
-      map.style.setProperty("--map-y", `${y * -10}px`);
-    }, { passive: true });
-    map.addEventListener("pointerleave", () => {
-      map.style.removeProperty("--map-x");
-      map.style.removeProperty("--map-y");
-    });
-  }
-
   for (const group of document.querySelectorAll("[data-filter-group]")) {
     const buttons = [...group.querySelectorAll("[data-filter]")];
     const items = [...group.querySelectorAll("[data-filter-item]")];

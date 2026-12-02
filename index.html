@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121b">
-  <meta name="description" content="我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。" data-content-zh="我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。" data-content-en="I study healthcare and logistics under extreme rainfall, using spatial analysis, mobility networks and flood simulation to understand how cities can sustain essential services.">
+  <meta name="description" content="我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。" data-content-zh="我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。" data-content-en="I study how flooding changes the way people travel and access healthcare, and how cities can keep healthcare and logistics services running. I combine flood modeling, mobility data and spatial analysis to inform urban planning.">
   <link rel="canonical" href="https://nansonyeung.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="杨林臻 · 个人学术主页" data-content-zh="杨林臻 · 个人学术主页" data-content-en="Linzhen Yang · Academic portfolio">
-  <meta property="og:description" content="我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。" data-content-zh="我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。" data-content-en="I study healthcare and logistics under extreme rainfall, using spatial analysis, mobility networks and flood simulation to understand how cities can sustain essential services.">
-  <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/pearl-river-delta.webp">
+  <meta property="og:description" content="我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。" data-content-zh="我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。" data-content-en="I study how flooding changes the way people travel and access healthcare, and how cities can keep healthcare and logistics services running. I combine flood modeling, mobility data and spatial analysis to inform urban planning.">
+  <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
   <link rel="stylesheet" href="./assets/portfolio/site.css">
@@ -21,8 +21,10 @@
     } catch {}
   </script>
   <script defer src="./assets/portfolio/site.js"></script>
+  <script defer src="./assets/portfolio/scene.js"></script>
 </head>
 <body>
+  <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
   <div id="top"></div>
 
   <a class="skip-link" href="#main"><span data-copy="zh">跳转到主要内容</span><span lang="en" data-copy="en">Skip to main content</span></a>
@@ -37,7 +39,7 @@
         <a href="#research" data-site-page data-nav="research"><span data-copy="zh">研究</span><span lang="en" data-copy="en">Research</span></a>
         <a href="#publications" data-site-page data-nav="publications"><span data-copy="zh">论文</span><span lang="en" data-copy="en">Publications</span></a>
         <a href="#experience" data-site-page data-nav="experience"><span data-copy="zh">经历</span><span lang="en" data-copy="en">Experience</span></a>
-        <a href="#gallery" data-site-page data-nav="gallery"><span data-copy="zh">生活影集</span><span lang="en" data-copy="en">Gallery</span></a>
+        <a href="#gallery" data-site-page data-nav="gallery"><span data-copy="zh">摄影</span><span lang="en" data-copy="en">Photography</span></a>
       </nav>
       <div class="header-controls">
         <div class="language-control" role="group" aria-label="网页语言" data-aria-label-zh="网页语言" data-aria-label-en="Site language" data-enhanced>
@@ -54,34 +56,20 @@
       <section class="hero" id="about" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-role"><span class="signal" aria-hidden="true"></span><span data-copy="zh">华南理工大学建筑学院 · 博士研究生</span><span lang="en" data-copy="en">Doctoral researcher · South China University of Technology</span></p>
+        <p class="hero-role"><span class="signal" aria-hidden="true"></span><span data-copy="zh">城市科学研究者</span><span lang="en" data-copy="en">Urban science researcher</span></p>
         <h1 id="hero-title"><span data-copy="zh">杨林臻</span><span lang="en" data-copy="en">Linzhen Yang</span></h1>
-        <p class="alternate-name"><span lang="en" data-copy="zh">Linzhen Yang</span><span lang="zh-CN" data-copy="en">杨林臻</span></p>
-        <p class="hero-headline"><span data-copy="zh">研究洪涝如何重塑城市服务网络</span><span lang="en" data-copy="en">How floods reshape urban service networks</span></p>
-        <p class="hero-description"><span data-copy="zh">我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。</span><span lang="en" data-copy="en">I study healthcare and logistics under extreme rainfall, using spatial analysis, mobility networks and flood simulation to understand how cities can sustain essential services.</span></p>
+        <p class="hero-other-name"><span lang="en" data-copy="zh">Linzhen Yang</span><span lang="zh-CN" data-copy="en">杨林臻</span></p>
+        <p class="hero-affiliation"><span data-copy="zh">华南理工大学 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">PhD researcher in Urban and Rural Planning · South China University of Technology</span></p>
+        <p class="hero-description"><span data-copy="zh">我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。</span><span lang="en" data-copy="en">I study how flooding changes the way people travel and access healthcare, and how cities can keep healthcare and logistics services running. I combine flood modeling, mobility data and spatial analysis to inform urban planning.</span></p>
         <div class="hero-actions">
           <a class="button button-primary" href="#research"><span data-copy="zh">探索研究</span><span lang="en" data-copy="en">Explore research</span></a>
           <a class="button button-quiet" href="#experience"><span data-copy="zh">查看简历</span><span lang="en" data-copy="en">View CV</span></a>
         </div>
       </div>
-      <figure class="hero-map" data-map>
-        <div class="map-image">
-          <img src="./assets/portfolio/media/pearl-river-delta.webp" srcset="./assets/portfolio/media/pearl-river-delta-small.webp 756w, ./assets/portfolio/media/pearl-river-delta.webp 1512w" sizes="(max-width: 800px) 95vw, 680px" width="1512" height="1008" alt="从 Landsat 8 俯瞰珠江三角洲的河网与沿岸城市" data-alt-zh="从 Landsat 8 俯瞰珠江三角洲的河网与沿岸城市" data-alt-en="Landsat 8 view of the Pearl River Delta, its waterways and coastal cities" fetchpriority="high" decoding="async">
-        </div>
-        <div class="map-grid" aria-hidden="true"></div>
-        <div class="map-scan" aria-hidden="true"></div>
-        <div class="map-corner map-nw" aria-hidden="true"></div>
-        <div class="map-corner map-ne" aria-hidden="true"></div>
-        <div class="map-corner map-sw" aria-hidden="true"></div>
-        <div class="map-corner map-se" aria-hidden="true"></div>
-        <div class="map-label"><span aria-hidden="true"></span>Landsat 8 <time datetime="2014-11-16">2014.11.16</time></div>
-        <figcaption class="map-caption">
-          <span><span data-copy="zh">珠江三角洲</span><span lang="en" data-copy="en">Pearl River Delta</span></span>
-          <a href="https://science.nasa.gov/earth/earth-observatory/the-worlds-largest-urban-area-86603/" aria-label="卫星影像来源 · NASA Earth Observatory" data-aria-label-zh="卫星影像来源 · NASA Earth Observatory" data-aria-label-en="Satellite image credit · NASA Earth Observatory">NASA Earth Observatory / USGS</a>
-        </figcaption>
+      <figure class="hero-portrait-stage" data-portrait-stage>
+        <img class="hero-portrait" src="./assets/portfolio/media/linzhen-yang-portrait-casual.webp" srcset="./assets/portfolio/media/linzhen-yang-portrait-casual-small.webp 416w, ./assets/portfolio/media/linzhen-yang-portrait-casual.webp 800w" sizes="(max-width: 650px) 75vw, (max-width: 880px) 40vw, 470px" width="800" height="1000" alt="杨林臻的个人肖像" data-alt-zh="杨林臻的个人肖像" data-alt-en="Portrait of Linzhen Yang" fetchpriority="high" decoding="async">
       </figure>
     </div>
-
   </section>
       <section class="wrap home-section" id="research" data-filter-group aria-labelledby="research-heading">
     <div class="section-heading">
@@ -217,64 +205,72 @@
     <p class="visually-hidden" role="status" data-filter-status></p>
   </section>
       <section class="wrap home-section" id="publications" aria-labelledby="publications-heading">
-    <div class="section-heading"><h2 id="publications-heading"><span data-copy="zh">论文</span><span lang="en" data-copy="en">Publications</span></h2><a class="button button-quiet" href="https://scholar.google.com/citations?user=QeFsOcEAAAAJ&amp;hl=zh-CN">Google Scholar</a></div>
-    <div class="publication-list" data-reveal>
-      <article class="publication">
-          <time datetime="2026">2026</time>
-          <div class="publication-entry">
-            <p class="publication-venue">Urban Climate, 67, 102896</p>
-            <h3 lang="en">Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering</h3>
-            <p class="publication-authors"><strong>Linzhen Yang</strong> · Meng Meng · Zuopeng Xiao</p>
-            <div class="publication-actions">
-              <a class="button button-small button-quiet" href="https://doi.org/10.1016/j.uclim.2026.102896">DOI</a>
-              <a class="button button-small button-quiet" href="./research/prd-logistics-flood-risk/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
-              <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Meng Meng, Zuopeng Xiao. (2026). Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering. Urban Climate, 67, 102896. https://doi.org/10.1016/j.uclim.2026.102896" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
-            </div>
-          </div>
-        </article>
-      <article class="publication">
-          <time datetime="2026">2026</time>
-          <div class="publication-entry">
-            <p class="publication-venue">Scientific Reports, 16, 16172</p>
-            <h3 lang="en">Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach</h3>
-            <p class="publication-authors"><strong>Linzhen Yang</strong> · Ying Zhang · Quanyi Zheng · Mengxiao Jin</p>
-            <div class="publication-actions">
-              <a class="button button-small button-quiet" href="https://doi.org/10.1038/s41598-026-46528-4">DOI</a>
-              <a class="button button-small button-quiet" href="./research/floodplain-social-vulnerability/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
-              <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Ying Zhang, Quanyi Zheng, Mengxiao Jin. (2026). Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach. Scientific Reports, 16, 16172. https://doi.org/10.1038/s41598-026-46528-4" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
-            </div>
-          </div>
-        </article>
-      <article class="publication">
-          <time datetime="2026">2026</time>
-          <div class="publication-entry">
-            <p class="publication-venue">arXiv:2607.21906 <span>· <span data-copy="zh">预印本</span><span lang="en" data-copy="en">Preprint</span></span></p>
-            <h3 lang="en">A Knowledge-Grounded Behavioral Reasoning Framework for Training-Free Urban Healthcare OD Prediction</h3>
-            <p class="publication-authors"><strong>Linzhen Yang</strong> · Xueliang Liu · Chengbo Zhang · Meng Meng</p>
-            <div class="publication-actions">
-              <a class="button button-small button-quiet" href="https://doi.org/10.48550/arXiv.2607.21906">DOI</a>
-              <a class="button button-small button-quiet" href="./research/knowledge-grounded-healthcare-od/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
-              <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Xueliang Liu, Chengbo Zhang, Meng Meng. (2026). A Knowledge-Grounded Behavioral Reasoning Framework for Training-Free Urban Healthcare OD Prediction. arXiv:2607.21906. https://doi.org/10.48550/arXiv.2607.21906" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
-            </div>
-          </div>
-        </article>
-      <article class="publication">
-          <time datetime="2025">2025</time>
-          <div class="publication-entry">
-            <p class="publication-venue">ISPRS International Journal of Geo-Information, 14(2), 80</p>
-            <h3 lang="en">Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest</h3>
-            <p class="publication-authors">Xiao Yang · Chengbo Zhang · <strong>Linzhen Yang</strong></p>
-            <div class="publication-actions">
-              <a class="button button-small button-quiet" href="https://doi.org/10.3390/ijgi14020080">DOI</a>
-              <a class="button button-small button-quiet" href="./research/shenzhen-jogging-mobility/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
-              <button class="button button-small button-quiet" type="button" data-copy-text="Xiao Yang, Chengbo Zhang, Linzhen Yang. (2025). Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest. ISPRS International Journal of Geo-Information, 14(2), 80. https://doi.org/10.3390/ijgi14020080" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
-            </div>
-          </div>
-        </article>
+    <div class="section-heading"><h2 id="publications-heading"><span data-copy="zh">学术论文</span><span lang="en" data-copy="en">Publications</span></h2><a class="button button-quiet" href="https://scholar.google.com/citations?user=QeFsOcEAAAAJ&amp;hl=zh-CN">Google Scholar</a></div>
+    <section class="publication-group" aria-labelledby="journal-articles">
+      <h3 class="record-heading" id="journal-articles"><span data-copy="zh">期刊论文</span><span lang="en" data-copy="en">Journal articles</span></h3>
+      <div class="publication-list" data-reveal><article class="publication">
+    <time datetime="2026">2026</time>
+    <div class="publication-entry">
+      <p class="publication-venue"><span lang="en">Urban Climate, 67, 102896</span></p>
+      <h4 lang="en">Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering</h4>
+      <p class="publication-authors" lang="en"><strong>Linzhen Yang</strong> · Meng Meng · Zuopeng Xiao</p>
+      <p class="publication-credit"><span data-copy="zh">第一作者</span><span lang="en" data-copy="en">First author</span> · JCR Q1</p>
+      <div class="publication-actions">
+        <a class="button button-small button-quiet" href="https://doi.org/10.1016/j.uclim.2026.102896">DOI</a>
+        <a class="button button-small button-quiet" href="./research/prd-logistics-flood-risk/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+        <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Meng Meng, Zuopeng Xiao. (2026). Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering. Urban Climate, 67, 102896. https://doi.org/10.1016/j.uclim.2026.102896" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
+      </div>
     </div>
+  </article>
+<article class="publication">
+    <time datetime="2026">2026</time>
+    <div class="publication-entry">
+      <p class="publication-venue"><span lang="en">Scientific Reports, 16, 16172</span></p>
+      <h4 lang="en">Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach</h4>
+      <p class="publication-authors" lang="en"><strong>Linzhen Yang</strong> · Ying Zhang · Quanyi Zheng · Mengxiao Jin</p>
+      <p class="publication-credit"><span data-copy="zh">第一作者</span><span lang="en" data-copy="en">First author</span> · JCR Q1</p>
+      <div class="publication-actions">
+        <a class="button button-small button-quiet" href="https://doi.org/10.1038/s41598-026-46528-4">DOI</a>
+        <a class="button button-small button-quiet" href="./research/floodplain-social-vulnerability/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+        <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Ying Zhang, Quanyi Zheng, Mengxiao Jin. (2026). Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach. Scientific Reports, 16, 16172. https://doi.org/10.1038/s41598-026-46528-4" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
+      </div>
+    </div>
+  </article>
+<article class="publication">
+    <time datetime="2025">2025</time>
+    <div class="publication-entry">
+      <p class="publication-venue"><span lang="en">ISPRS International Journal of Geo-Information, 14(2), 80</span></p>
+      <h4 lang="en">Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest</h4>
+      <p class="publication-authors" lang="en">Xiao Yang · Chengbo Zhang · <strong>Linzhen Yang</strong></p>
+      <p class="publication-credit"><span data-copy="zh">第三作者</span><span lang="en" data-copy="en">Third author</span> · SCI</p>
+      <div class="publication-actions">
+        <a class="button button-small button-quiet" href="https://doi.org/10.3390/ijgi14020080">DOI</a>
+        <a class="button button-small button-quiet" href="./research/shenzhen-jogging-mobility/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+        <button class="button button-small button-quiet" type="button" data-copy-text="Xiao Yang, Chengbo Zhang, Linzhen Yang. (2025). Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest. ISPRS International Journal of Geo-Information, 14(2), 80. https://doi.org/10.3390/ijgi14020080" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
+      </div>
+    </div>
+  </article></div>
+    </section>
+<section class="publication-group" aria-labelledby="preprints">
+      <h3 class="record-heading" id="preprints"><span data-copy="zh">预印本</span><span lang="en" data-copy="en">Preprints</span></h3>
+      <div class="publication-list" data-reveal><article class="publication">
+    <time datetime="2026">2026</time>
+    <div class="publication-entry">
+      <p class="publication-venue"><span lang="en">arXiv:2607.21906</span></p>
+      <h4 lang="en">A Knowledge-Grounded Behavioral Reasoning Framework for Training-Free Urban Healthcare OD Prediction</h4>
+      <p class="publication-authors" lang="en"><strong>Linzhen Yang</strong> · Xueliang Liu · Chengbo Zhang · Meng Meng</p>
+
+      <div class="publication-actions">
+        <a class="button button-small button-quiet" href="https://doi.org/10.48550/arXiv.2607.21906">DOI</a>
+        <a class="button button-small button-quiet" href="./research/knowledge-grounded-healthcare-od/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+        <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Xueliang Liu, Chengbo Zhang, Meng Meng. (2026). A Knowledge-Grounded Behavioral Reasoning Framework for Training-Free Urban Healthcare OD Prediction. arXiv:2607.21906. https://doi.org/10.48550/arXiv.2607.21906" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
+      </div>
+    </div>
+  </article></div>
+    </section>
   </section>
       <section class="wrap home-section" id="experience" aria-labelledby="experience-heading">
-    <div class="print-header"><p><span data-copy="zh">杨林臻</span><span lang="en" data-copy="en">Linzhen Yang</span></p><p><span data-copy="zh">华南理工大学建筑学院 · 博士研究生</span><span lang="en" data-copy="en">Doctoral researcher · South China University of Technology</span></p><p>https://github.com/Nansonyeung</p></div>
+    <div class="print-header"><p><span data-copy="zh">杨林臻</span><span lang="en" data-copy="en">Linzhen Yang</span></p><p><span data-copy="zh">华南理工大学 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">PhD researcher in Urban and Rural Planning · South China University of Technology</span></p><p>https://github.com/Nansonyeung</p></div>
     <div class="section-heading">
       <h2 id="experience-heading"><span data-copy="zh">经历与简历</span><span lang="en" data-copy="en">Experience &amp; CV</span></h2>
       <div class="cv-actions"><button type="button" class="button button-quiet" data-print data-enhanced><span data-copy="zh">打印 / 另存 PDF</span><span lang="en" data-copy="en">Print / save PDF</span></button></div>
@@ -313,18 +309,114 @@
           </a>
         </li></ol>
       </div>
-      <aside class="cv-panel methods-panel">
-        <h3><span data-copy="zh">主要研究方法</span><span lang="en" data-copy="en">Research methods</span></h3>
-        <ul class="tags"><li><span data-copy="zh">GIS 与空间统计</span><span lang="en" data-copy="en">GIS &amp; spatial statistics</span></li><li><span data-copy="zh">SCS–CA 洪涝模拟</span><span lang="en" data-copy="en">SCS–CA flood modeling</span></li><li><span data-copy="zh">出行与服务网络分析</span><span lang="en" data-copy="en">Mobility &amp; service networks</span></li><li><span data-copy="zh">可解释机器学习</span><span lang="en" data-copy="en">Explainable machine learning</span></li><li><span data-copy="zh">情景与优化建模</span><span lang="en" data-copy="en">Scenario &amp; optimization modeling</span></li><li>Python</li></ul>
-      </aside>
+      <section class="cv-panel cv-honors" aria-labelledby="cv-honors-heading">
+        <h3 id="cv-honors-heading"><span data-copy="zh">获奖与荣誉</span><span lang="en" data-copy="en">Awards and honors</span></h3>
+        <ul class="award-list"><li>
+    <strong><span data-copy="zh">华南理工大学国家奖学金</span><span lang="en" data-copy="en">National Scholarship, South China University of Technology</span></strong><span class="record-date">2026</span>
+
+  </li><li>
+    <strong><span data-copy="zh">哈尔滨工业大学硕士一等奖学金</span><span lang="en" data-copy="en">First-Class Master’s Scholarship, Harbin Institute of Technology</span></strong><span class="record-date">2024</span>
+
+  </li><li>
+    <strong><span data-copy="zh">暨南大学优秀学生奖学金</span><span lang="en" data-copy="en">Outstanding Student Scholarship, Jinan University</span></strong><span class="record-date">2019 · 2021 · 2022</span>
+
+  </li><li>
+    <strong><span data-copy="zh">园冶杯荣誉奖</span><span lang="en" data-copy="en">Yuan Ye Cup Honorable Mention</span></strong><span class="record-date">2021</span>
+
+  </li><li>
+    <strong><span data-copy="zh">暨南大学优秀志愿者</span><span lang="en" data-copy="en">Outstanding Volunteer, Jinan University</span></strong>
+
+  </li><li>
+    <strong><span data-copy="zh">南沙湾城市设计国际竞赛三等奖</span><span lang="en" data-copy="en">Third Prize, Nansha Bay International Urban Design Competition</span></strong>
+
+  </li></ul>
+      </section>
     </div>
+    <section class="cv-panel conference-panel" id="conferences" aria-labelledby="conferences-heading">
+    <h3 id="conferences-heading"><span data-copy="zh">学术会议报告</span><span lang="en" data-copy="en">Conference presentations</span></h3>
+    <ol class="conference-list"><li class="conference-record">
+      <div class="conference-format">
+        <time datetime="2026">2026</time>
+        <span><span data-copy="zh">海报</span><span lang="en" data-copy="en">Poster presentation</span></span>
+      </div>
+      <div class="conference-content">
+        <h4 lang="en">A knowledge-grounded behavioral reasoning framework for training-free urban healthcare OD prediction</h4>
+        <p class="conference-authors" lang="en"><strong>Yang L</strong> · Liu X · Zhang C · Meng M</p>
+        <p class="conference-venue"><a href="https://fi.ee.tsinghua.edu.cn/RSUSHD2026/"><span data-copy="zh">第四届城市科学与智能国际会议（ICUSI）</span><span lang="en" data-copy="en">The 4th International Conference on Urban Science and Intelligence (ICUSI)</span></a> · <span data-copy="zh">中国广州</span><span lang="en" data-copy="en">Guangzhou, China</span></p>
+      </div>
+      <a class="button button-small button-quiet conference-project" href="./research/knowledge-grounded-healthcare-od/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">View research</span></a>
+    </li>
+<li class="conference-record">
+      <div class="conference-format">
+        <time datetime="2025">2025</time>
+        <span><span data-copy="zh">口头报告</span><span lang="en" data-copy="en">Oral presentation</span></span>
+      </div>
+      <div class="conference-content">
+        <h4 lang="en">Vulnerability and adaptation strategies of urban logistics under extreme rainfall in the Pearl River Delta</h4>
+        <p class="conference-authors" lang="en"><strong>Yang L</strong> · Xiao Z</p>
+        <p class="conference-venue"><a href="https://emba.hit.edu.cn/info/1042/3989.htm"><span data-copy="zh">首届气候领导力国际会议</span><span lang="en" data-copy="en">1st International Conference on Climate Leadership</span></a> · <span data-copy="zh">中国哈尔滨</span><span lang="en" data-copy="en">Harbin, China</span></p>
+      </div>
+      <a class="button button-small button-quiet conference-project" href="./research/prd-logistics-flood-risk/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">View research</span></a>
+    </li>
+<li class="conference-record">
+      <div class="conference-format">
+        <time datetime="2025">2025</time>
+        <span><span data-copy="zh">口头报告</span><span lang="en" data-copy="en">Oral presentation</span></span>
+      </div>
+      <div class="conference-content">
+        <h4 lang="en">Characteristics of flood risk for logistics space in the Pearl River Delta under extreme precipitation</h4>
+        <p class="conference-authors" lang="en"><strong>Yang L</strong> · Xiao Z</p>
+        <p class="conference-venue"><a href="https://citylogistics.org/Call_for_papers_Penang.pdf"><span data-copy="zh">第十三届城市物流国际会议（City Logistics）</span><span lang="en" data-copy="en">The 13th International Conference on City Logistics</span></a> · <span data-copy="zh">马来西亚槟城</span><span lang="en" data-copy="en">Penang, Malaysia</span></p>
+      </div>
+      <a class="button button-small button-quiet conference-project" href="./research/prd-logistics-flood-risk/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">View research</span></a>
+    </li></ol>
+  </section>
+    <section class="cv-panel methods-panel" aria-labelledby="methods-heading">
+      <h3 id="methods-heading"><span data-copy="zh">主要研究方法</span><span lang="en" data-copy="en">Research methods</span></h3>
+      <ul class="tags"><li><span data-copy="zh">GIS 与空间统计</span><span lang="en" data-copy="en">GIS &amp; spatial statistics</span></li><li><span data-copy="zh">SCS–CA 洪涝模拟</span><span lang="en" data-copy="en">SCS–CA flood modeling</span></li><li><span data-copy="zh">出行与服务网络分析</span><span lang="en" data-copy="en">Mobility &amp; service networks</span></li><li><span data-copy="zh">可解释机器学习</span><span lang="en" data-copy="en">Explainable machine learning</span></li><li><span data-copy="zh">情景与优化建模</span><span lang="en" data-copy="en">Scenario &amp; optimization modeling</span></li><li>Python</li></ul>
+    </section>
   </section>
       <section class="wrap home-section gallery-section" id="gallery" aria-labelledby="gallery-heading">
-    <div class="section-heading"><h2 id="gallery-heading"><span data-copy="zh">生活影集</span><span lang="en" data-copy="en">Life gallery</span></h2></div>
-    <div class="media-empty gallery-empty">
-    <div class="media-empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div><p class="empty-title"><span data-copy="zh">照片待补充</span><span lang="en" data-copy="en">Photos to come</span></p><p><span data-copy="zh">留给日常、旅行和现场记录。</span><span lang="en" data-copy="en">Space for everyday life, travel and field notes.</span></p></div>
-  </div>
+    <div class="section-heading"><h2 id="gallery-heading"><span data-copy="zh">摄影与生活</span><span lang="en" data-copy="en">Photography &amp; life</span></h2></div>
+    <div class="photo-grid" data-gallery data-reveal><figure class="photo-figure">
+    <a class="photo-link" href="./assets/portfolio/media/canton-tower-supermoon.webp" data-photo>
+      <img src="./assets/portfolio/media/canton-tower-supermoon.webp" alt="深蓝色夜空下，金色的月亮出现在广州塔一侧" data-alt-zh="深蓝色夜空下，金色的月亮出现在广州塔一侧" data-alt-en="A golden moon beside Canton Tower against a deep blue sky" width="640" height="853" loading="lazy" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">广州塔与超级月亮</span><span lang="en" data-copy="en">The supermoon beside Canton Tower</span></span><span class="photo-credit"><a href="https://xhslink.cn/o/73TWTuX9VId"><span data-copy="zh">杨林臻 · 小红书</span><span lang="en" data-copy="en">Linzhen Yang · Xiaohongshu</span></a></span></figcaption>
+  </figure>
+<figure class="photo-figure">
+    <a class="photo-link" href="./assets/portfolio/media/zhongshan-sunwen-west-road.webp" data-photo>
+      <img src="./assets/portfolio/media/zhongshan-sunwen-west-road.webp" alt="广东中山孙文西路的街景" data-alt-zh="广东中山孙文西路的街景" data-alt-en="A street scene on Sunwen West Road in Zhongshan" width="640" height="853" loading="lazy" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">中山 · 孙文西路</span><span lang="en" data-copy="en">Sunwen West Road, Zhongshan</span></span><span class="photo-credit"><a href="https://xhslink.cn/o/73TWTuX9VId"><span data-copy="zh">杨林臻 · 小红书</span><span lang="en" data-copy="en">Linzhen Yang · Xiaohongshu</span></a></span></figcaption>
+  </figure>
+<figure class="photo-figure">
+    <a class="photo-link" href="./assets/portfolio/media/shaoguan-beijiang-bridge.webp" data-photo>
+      <img src="./assets/portfolio/media/shaoguan-beijiang-bridge.webp" alt="从北江桥上拍摄的韶关城市景观" data-alt-zh="从北江桥上拍摄的韶关城市景观" data-alt-en="Views of Shaoguan photographed from Beijiang Bridge" width="640" height="1137" loading="lazy" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">韶关 · 北江桥上</span><span lang="en" data-copy="en">From Beijiang Bridge, Shaoguan</span></span><span class="photo-credit"><a href="https://xhslink.cn/o/73TWTuX9VId"><span data-copy="zh">杨林臻 · 小红书</span><span lang="en" data-copy="en">Linzhen Yang · Xiaohongshu</span></a></span></figcaption>
+  </figure></div>
+    <ul class="photo-profiles"><li>
+      <a class="photo-profile" href="https://stock.tuchong.com/artist/tuchong~64TJwudiA~rLZ2L2Lj91l?platform=image&amp;stockSource=tuchong">
+        <strong><span data-copy="zh">图虫创意</span><span lang="en" data-copy="en">Tuchong Creative</span></strong>
+        <span class="photo-profile-action"><span data-copy="zh">查看作品</span><span lang="en" data-copy="en">View portfolio</span></span>
+      </a>
+    </li>
+<li>
+      <a class="photo-profile" href="https://www.vcg.com/creative-image/?providerId=5955858">
+        <strong><span data-copy="zh">视觉中国</span><span lang="en" data-copy="en">Visual China Group</span></strong>
+        <span class="photo-profile-action"><span data-copy="zh">查看作品</span><span lang="en" data-copy="en">View portfolio</span></span>
+      </a>
+    </li>
+<li>
+      <a class="photo-profile" href="https://xhslink.cn/o/73TWTuX9VId">
+        <strong><span data-copy="zh">小红书</span><span lang="en" data-copy="en">Xiaohongshu</span></strong>
+        <span class="photo-profile-action"><span data-copy="zh">查看作品</span><span lang="en" data-copy="en">View portfolio</span></span>
+      </a>
+    </li></ul>
   </section>
     </main>
   <footer class="site-footer">

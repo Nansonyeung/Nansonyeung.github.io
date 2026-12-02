@@ -64,7 +64,7 @@ const navigation = [
   ["research", bilingual("研究", "Research")],
   ["publications", bilingual("论文", "Publications")],
   ["experience", bilingual("经历", "Experience")],
-  ["gallery", bilingual("生活影集", "Gallery")]
+  ["gallery", bilingual("摄影", "Photography")]
 ];
 
 function header(prefix, activeNav) {
@@ -116,8 +116,10 @@ ${marker}
     } catch {}
   </script>
   <script defer src="${prefix}assets/portfolio/site.js"></script>
+  <script defer src="${prefix}assets/portfolio/scene.js"></script>
 </head>
 <body>
+  <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
   <div id="top"></div>
   ${header(prefix, activeNav)}
   ${body}
@@ -168,38 +170,24 @@ function emptyMedia(heading, description, className = "") {
 }
 
 function hero() {
-  const { hero, name, headline, intro, role, portrait } = data;
+  const { name, intro, role, discipline, portrait } = data;
   return `<section class="hero" id="about" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-role"><span class="signal" aria-hidden="true"></span>${label(role)}</p>
+        <p class="hero-role"><span class="signal" aria-hidden="true"></span>${label(discipline)}</p>
         <h1 id="hero-title">${label(name)}</h1>
-        <p class="alternate-name"><span lang="en" data-copy="zh">${escape(name.en)}</span><span lang="zh-CN" data-copy="en">${escape(name.zh)}</span></p>
-        <p class="hero-headline">${label(headline)}</p>
+        <p class="hero-other-name"><span lang="en" data-copy="zh">${escape(name.en)}</span><span lang="zh-CN" data-copy="en">${escape(name.zh)}</span></p>
+        <p class="hero-affiliation">${label(role)}</p>
         <p class="hero-description">${label(intro)}</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#research">${label(bilingual("探索研究", "Explore research"))}</a>
           <a class="button button-quiet" href="#experience">${label(bilingual("查看简历", "View CV"))}</a>
         </div>
       </div>
-      <figure class="hero-map" data-map>
-        <div class="map-image">
-          <img src="${url(hero.src, "./")}" srcset="${url(hero.small, "./")} 756w, ${url(hero.src, "./")} 1512w" sizes="(max-width: 800px) 95vw, 680px" width="1512" height="1008" ${attributes("alt", hero.alt)} fetchpriority="high" decoding="async">
-        </div>
-        <div class="map-grid" aria-hidden="true"></div>
-        <div class="map-scan" aria-hidden="true"></div>
-        <div class="map-corner map-nw" aria-hidden="true"></div>
-        <div class="map-corner map-ne" aria-hidden="true"></div>
-        <div class="map-corner map-sw" aria-hidden="true"></div>
-        <div class="map-corner map-se" aria-hidden="true"></div>
-        <div class="map-label"><span aria-hidden="true"></span>Landsat 8 <time datetime="2014-11-16">2014.11.16</time></div>
-        <figcaption class="map-caption">
-          <span>${label(bilingual("珠江三角洲", "Pearl River Delta"))}</span>
-          <a href="${url(hero.source, "./")}" ${attributes("aria-label", bilingual("卫星影像来源 · NASA Earth Observatory", "Satellite image credit · NASA Earth Observatory"))}>NASA Earth Observatory / USGS</a>
-        </figcaption>
-      </figure>
+      ${portrait?.src ? `<figure class="hero-portrait-stage" data-portrait-stage>
+        <img class="hero-portrait" src="${url(portrait.src, "./")}"${portrait.small ? ` srcset="${url(portrait.small, "./")} ${escape(portrait.smallWidth)}w, ${url(portrait.src, "./")} ${escape(portrait.width)}w" sizes="(max-width: 650px) 75vw, (max-width: 880px) 40vw, 470px"` : ""} width="${escape(portrait.width)}" height="${escape(portrait.height)}" ${attributes("alt", portrait.alt)} fetchpriority="high" decoding="async">
+      </figure>` : ""}
     </div>
-    ${portrait?.src ? `<div class="wrap portrait-slot">${imageFigure(portrait, "./")}</div>` : ""}
   </section>`;
 }
 
@@ -237,29 +225,38 @@ function research() {
   </section>`;
 }
 
+function publicationEntry(pub) {
+  const doi = `https://doi.org/${pub.doi}`;
+  const citation = `${pub.authors.join(", ")}. (${pub.year}). ${pub.title}. ${pub.venue}. ${doi}`;
+  const credit = [pub.credit, pub.indexing].filter(Boolean).map(label).join(" · ");
+  return `<article class="publication">
+    <time datetime="${escape(pub.year)}">${escape(pub.year)}</time>
+    <div class="publication-entry">
+      <p class="publication-venue"><span lang="en">${escape(pub.venue)}</span></p>
+      <h4 lang="en">${escape(pub.title)}</h4>
+      <p class="publication-authors" lang="en">${pub.authors.map((author) => author === data.name.en ? `<strong>${escape(author)}</strong>` : escape(author)).join(" · ")}</p>
+      ${credit ? `<p class="publication-credit">${credit}</p>` : ""}
+      <div class="publication-actions">
+        <a class="button button-small button-quiet" href="${url(doi, "./")}">DOI</a>
+        ${pub.project ? `<a class="button button-small button-quiet" href="${projectPath(pub.project, "./")}" data-site-page>${label(bilingual("相关研究", "Project"))}</a>` : ""}
+        <button class="button button-small button-quiet" type="button" data-copy-text="${escape(citation)}" data-enhanced>${label(bilingual("复制引用", "Copy citation"))}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
 function publications() {
   const profile = data.links.scholar ? `<a class="button button-quiet" href="${url(data.links.scholar, "./")}">Google Scholar</a>` : "";
+  const groups = [
+    ["journal-articles", bilingual("期刊论文", "Journal articles"), data.publications.filter(({ kind }) => kind !== "preprint")],
+    ["preprints", bilingual("预印本", "Preprints"), data.publications.filter(({ kind }) => kind === "preprint")]
+  ];
   return `<section class="wrap home-section" id="publications" aria-labelledby="publications-heading">
-    <div class="section-heading"><h2 id="publications-heading">${label(bilingual("论文", "Publications"))}</h2>${profile}</div>
-    <div class="publication-list" data-reveal>
-      ${data.publications.map((pub) => {
-        const doi = `https://doi.org/${pub.doi}`;
-        const citation = `${pub.authors.join(", ")}. (${pub.year}). ${pub.title}. ${pub.venue}. ${doi}`;
-        return `<article class="publication">
-          <time datetime="${escape(pub.year)}">${escape(pub.year)}</time>
-          <div class="publication-entry">
-            <p class="publication-venue">${escape(pub.venue)}${pub.status ? ` <span>· ${label(pub.status)}</span>` : ""}</p>
-            <h3 lang="en">${escape(pub.title)}</h3>
-            <p class="publication-authors">${pub.authors.map((author) => author === data.name.en ? `<strong>${escape(author)}</strong>` : escape(author)).join(" · ")}</p>
-            <div class="publication-actions">
-              <a class="button button-small button-quiet" href="${url(doi, "./")}">DOI</a>
-              ${pub.project ? `<a class="button button-small button-quiet" href="${projectPath(pub.project, "./")}" data-site-page>${label(bilingual("相关研究", "Project"))}</a>` : ""}
-              <button class="button button-small button-quiet" type="button" data-copy-text="${escape(citation)}" data-enhanced>${label(bilingual("复制引用", "Copy citation"))}</button>
-            </div>
-          </div>
-        </article>`;
-      }).join("\n      ")}
-    </div>
+    <div class="section-heading"><h2 id="publications-heading">${label(bilingual("学术论文", "Publications"))}</h2>${profile}</div>
+    ${groups.filter(([, , items]) => items.length).map(([id, title, items]) => `<section class="publication-group" aria-labelledby="${id}">
+      <h3 class="record-heading" id="${id}">${label(title)}</h3>
+      <div class="publication-list" data-reveal>${items.map(publicationEntry).join("\n")}</div>
+    </section>`).join("\n")}
   </section>`;
 }
 
@@ -267,9 +264,41 @@ function tags(items) {
   return `<ul class="tags">${items.map((item) => `<li>${label(item)}</li>`).join("")}</ul>`;
 }
 
+function awardsList(awards) {
+  return `<ul class="award-list">${awards.map(({ name, date, description }) => `<li>
+    <strong>${label(name)}</strong>${date ? `<span class="record-date">${label(date)}</span>` : ""}
+    ${description ? `<p>${label(description)}</p>` : ""}
+  </li>`).join("")}</ul>`;
+}
+
+const conferenceFormats = {
+  oral: bilingual("口头报告", "Oral presentation"),
+  poster: bilingual("海报", "Poster presentation")
+};
+
+function conferences() {
+  if (!data.conferences?.length) return "";
+  return `<section class="cv-panel conference-panel" id="conferences" aria-labelledby="conferences-heading">
+    <h3 id="conferences-heading">${label(bilingual("学术会议报告", "Conference presentations"))}</h3>
+    <ol class="conference-list">${data.conferences.map(({ year, format, title, authors, event, location, eventUrl, project }) => `<li class="conference-record">
+      <div class="conference-format">
+        <time datetime="${escape(year)}">${escape(year)}</time>
+        <span>${label(conferenceFormats[format])}</span>
+      </div>
+      <div class="conference-content">
+        <h4 lang="en">${escape(title)}</h4>
+        <p class="conference-authors" lang="en">${authors.map((author, index) => index === 0 ? `<strong>${escape(author)}</strong>` : escape(author)).join(" · ")}</p>
+        <p class="conference-venue">${eventUrl ? `<a href="${url(eventUrl, "./")}">${label(event)}</a>` : label(event)} · ${label(location)}</p>
+      </div>
+      ${project ? `<a class="button button-small button-quiet conference-project" href="${projectPath(project, "./")}" data-site-page>${label(bilingual("相关研究", "View research"))}</a>` : ""}
+    </li>`).join("\n")}</ol>
+  </section>`;
+}
+
 function experience() {
   const print = `<button type="button" class="button button-quiet" data-print data-enhanced>${label(bilingual("打印 / 另存 PDF", "Print / save PDF"))}</button>`;
   const pdf = data.links.cvPdf ? `<a class="button button-primary" href="${url(data.links.cvPdf, "./")}" download>${label(bilingual("下载简历", "Download CV"))}</a>` : "";
+  const awards = [...data.education.flatMap((degree) => degree.awards || []), ...(data.awards || [])];
   return `<section class="wrap home-section" id="experience" aria-labelledby="experience-heading">
     <div class="print-header"><p>${label(data.name)}</p><p>${label(data.role)}</p><p>${escape(data.links.github)}${data.links.email ? ` · ${escape(data.links.email)}` : ""}</p></div>
     <div class="section-heading">
@@ -290,20 +319,26 @@ function experience() {
           </a>
         </li>`).join("\n        ")}</ol>
       </div>
-      <aside class="cv-panel methods-panel">
-        <h3>${label(bilingual("主要研究方法", "Research methods"))}</h3>
-        ${tags(data.skills)}
-      </aside>
+      ${awards.length ? `<section class="cv-panel cv-honors" aria-labelledby="cv-honors-heading">
+        <h3 id="cv-honors-heading">${label(bilingual("获奖与荣誉", "Awards and honors"))}</h3>
+        ${awardsList(awards)}
+      </section>` : ""}
     </div>
+    ${conferences()}
+    <section class="cv-panel methods-panel" aria-labelledby="methods-heading">
+      <h3 id="methods-heading">${label(bilingual("主要研究方法", "Research methods"))}</h3>
+      ${tags(data.skills)}
+    </section>
   </section>`;
 }
 
 function imageFigure(item, prefix, isCover = false) {
-  const { src, full, alt, caption, credit, creditUrl } = item;
+  const { src, full, alt, caption, credit, creditUrl, width, height } = item;
+  const dimensions = width && height ? ` width="${escape(width)}" height="${escape(height)}"` : "";
   const creditHtml = creditUrl ? `<a href="${url(creditUrl, prefix)}">${label(credit)}</a>` : label(credit);
   return `<figure class="${isCover ? "focus-image" : "photo-figure"}${item.fit === "contain" ? " contain-photo" : ""}">
     <a class="photo-link" href="${url(full || src, prefix)}" data-photo>
-      <img src="${url(src, prefix)}" ${attributes("alt", alt)} ${isCover ? 'width="1200" height="640" fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      <img src="${url(src, prefix)}" ${attributes("alt", alt)}${isCover ? ' width="1200" height="640" fetchpriority="high"' : `${dimensions} loading="lazy"`} decoding="async">
       <span class="photo-expand" aria-hidden="true">+</span>
     </a>
     ${caption || credit ? `<figcaption>${caption ? `<span data-photo-caption>${label(caption)}</span>` : ""}${credit ? `<span class="photo-credit">${creditHtml}</span>` : ""}</figcaption>` : ""}
@@ -322,11 +357,18 @@ function videoFigure(item, prefix) {
 }
 
 function gallery() {
+  const profiles = data.photoProfiles || [];
   return `<section class="wrap home-section gallery-section" id="gallery" aria-labelledby="gallery-heading">
-    <div class="section-heading"><h2 id="gallery-heading">${label(bilingual("生活影集", "Life gallery"))}</h2></div>
+    <div class="section-heading"><h2 id="gallery-heading">${label(bilingual("摄影与生活", "Photography & life"))}</h2></div>
     ${data.gallery.length
       ? `<div class="photo-grid" data-gallery data-reveal>${data.gallery.map((photo) => imageFigure(photo, "./")).join("\n")}</div>`
-      : emptyMedia(bilingual("照片待补充", "Photos to come"), bilingual("留给日常、旅行和现场记录。", "Space for everyday life, travel and field notes."), "gallery-empty")}
+      : profiles.length ? "" : emptyMedia(bilingual("照片待补充", "Photos to come"), bilingual("留给日常、旅行和现场记录。", "Space for everyday life, travel and field notes."), "gallery-empty")}
+    ${profiles.length ? `<ul class="photo-profiles">${profiles.map((profile) => `<li>
+      <a class="photo-profile" href="${url(profile.url, "./")}">
+        <strong>${label(profile.name)}</strong>
+        <span class="photo-profile-action">${label(bilingual("查看作品", "View portfolio"))}</span>
+      </a>
+    </li>`).join("\n")}</ul>` : ""}
   </section>`;
 }
 
@@ -336,7 +378,7 @@ function home() {
     path: "",
     title: bilingual(`${data.name.zh} · 个人学术主页`, `${data.name.en} · Academic portfolio`),
     description: data.intro,
-    previewImage: data.hero.src,
+    previewImage: data.portrait?.src || data.defaultPreviewImage,
     body: `<main id="main" class="site-main" tabindex="-1">
       ${hero()}
       ${research()}
@@ -383,7 +425,7 @@ function projectPage(project, index) {
     title: bilingual(`${project.title.zh} · ${data.name.zh}`, `${project.title.en} · ${data.name.en}`),
     description: project.summary,
     path: `research/${project.id}/`,
-    previewImage: project.cover?.src || data.hero.src,
+    previewImage: project.cover?.src || data.defaultPreviewImage,
     activeNav: "research",
     body: `<main id="main" class="project-main wrap" tabindex="-1">
       <div class="project-intro">
@@ -472,7 +514,7 @@ function educationPage(degree, index) {
     title: bilingual(`${degree.institution.zh} · ${data.name.zh}`, `${degree.institution.en} · ${data.name.en}`),
     description: degree.overview,
     path: `education/${degree.id}/`,
-    previewImage: data.hero.src,
+    previewImage: data.defaultPreviewImage,
     activeNav: "experience",
     body: `<main id="main" class="project-main education-main wrap" tabindex="-1">
       <div class="project-intro education-intro">
@@ -499,10 +541,7 @@ function educationPage(degree, index) {
           <section class="story-section" id="honors" aria-labelledby="honors-heading" data-reveal>
             <h2 id="honors-heading">${label(honors)}</h2>
             ${awards.length
-              ? `<ul class="award-list">${awards.map(({ name, date, description }) => `<li>
-                  <strong>${label(name)}</strong>${date ? `<span class="record-date">${label(date)}</span>` : ""}
-                  ${description ? `<p>${label(description)}</p>` : ""}
-                </li>`).join("")}</ul>`
+              ? awardsList(awards)
               : `<p class="record-empty">${label(bilingual("待补充", "To be added"))}</p>`}
           </section>
           <section class="story-section" id="activities" aria-labelledby="activities-heading" data-reveal>

@@ -5,16 +5,16 @@
     "en": "Linzhen Yang"
   },
   "role": {
-    "zh": "华南理工大学建筑学院 · 博士研究生",
-    "en": "Doctoral researcher · South China University of Technology"
+    "zh": "华南理工大学 · 城乡规划学博士研究生",
+    "en": "PhD researcher in Urban and Rural Planning · South China University of Technology"
   },
-  "headline": {
-    "zh": "研究洪涝如何重塑城市服务网络",
-    "en": "How floods reshape urban service networks"
+  "discipline": {
+    "zh": "城市科学研究者",
+    "en": "Urban science researcher"
   },
   "intro": {
-    "zh": "我关注极端降雨下的医疗和物流服务，结合空间分析、出行网络与洪涝模拟，研究城市如何维持关键服务。",
-    "en": "I study healthcare and logistics under extreme rainfall, using spatial analysis, mobility networks and flood simulation to understand how cities can sustain essential services."
+    "zh": "我研究洪涝如何改变城市居民的出行与就医，以及城市如何维持医疗和物流服务。我的工作结合洪涝模拟、移动数据与空间分析，为城市规划提供依据。",
+    "en": "I study how flooding changes the way people travel and access healthcare, and how cities can keep healthcare and logistics services running. I combine flood modeling, mobility data and spatial analysis to inform urban planning."
   },
   "links": {
     "github": "https://github.com/Nansonyeung",
@@ -23,16 +23,18 @@
     "orcid": "",
     "cvPdf": ""
   },
-  "portrait": null,
-  "hero": {
-    "src": "assets/portfolio/media/pearl-river-delta.webp",
-    "small": "assets/portfolio/media/pearl-river-delta-small.webp",
+  "portrait": {
+    "src": "assets/portfolio/media/linzhen-yang-portrait-casual.webp",
+    "small": "assets/portfolio/media/linzhen-yang-portrait-casual-small.webp",
+    "smallWidth": 416,
+    "width": 800,
+    "height": 1000,
     "alt": {
-      "zh": "从 Landsat 8 俯瞰珠江三角洲的河网与沿岸城市",
-      "en": "Landsat 8 view of the Pearl River Delta, its waterways and coastal cities"
-    },
-    "source": "https://science.nasa.gov/earth/earth-observatory/the-worlds-largest-urban-area-86603/"
+      "zh": "杨林臻的个人肖像",
+      "en": "Portrait of Linzhen Yang"
+    }
   },
+  "defaultPreviewImage": "assets/portfolio/media/pearl-river-delta.webp",
   "categories": {
     "health": {
       "zh": "医疗服务",
@@ -693,6 +695,11 @@
         "Zuopeng Xiao"
       ],
       "venue": "Urban Climate, 67, 102896",
+      "credit": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "indexing": "JCR Q1",
       "doi": "10.1016/j.uclim.2026.102896",
       "project": "prd-logistics-flood-risk"
     },
@@ -706,6 +713,11 @@
         "Mengxiao Jin"
       ],
       "venue": "Scientific Reports, 16, 16172",
+      "credit": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "indexing": "JCR Q1",
       "doi": "10.1038/s41598-026-46528-4",
       "project": "floodplain-social-vulnerability"
     },
@@ -719,10 +731,7 @@
         "Meng Meng"
       ],
       "venue": "arXiv:2607.21906",
-      "status": {
-        "zh": "预印本",
-        "en": "Preprint"
-      },
+      "kind": "preprint",
       "doi": "10.48550/arXiv.2607.21906",
       "project": "knowledge-grounded-healthcare-od"
     },
@@ -735,6 +744,11 @@
         "Linzhen Yang"
       ],
       "venue": "ISPRS International Journal of Geo-Information, 14(2), 80",
+      "credit": {
+        "zh": "第三作者",
+        "en": "Third author"
+      },
+      "indexing": "SCI",
       "doi": "10.3390/ijgi14020080",
       "project": "shenzhen-jogging-mobility"
     }
@@ -758,9 +772,22 @@
         "zh": "在华南理工大学建筑学院攻读城乡规划学博士，关注极端降雨与洪涝对医疗服务网络的扰动，以及城市如何通过规划维持常规医疗服务。",
         "en": "I am pursuing doctoral studies in Urban and Rural Planning at South China University of Technology’s School of Architecture. My research examines flood disruption to healthcare networks and how planning can help sustain routine services."
       },
-      "grades": [],
+      "grades": [
+        {
+          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "value": 86.8
+        }
+      ],
       "courses": [],
-      "awards": [],
+      "awards": [
+        {
+          "name": {
+            "zh": "华南理工大学国家奖学金",
+            "en": "National Scholarship, South China University of Technology"
+          },
+          "date": "2026"
+        }
+      ],
       "activities": [
         {
           "title": {
@@ -801,7 +828,12 @@
         "zh": "硕士阶段主要做城市空间数据分析和洪涝模拟，关注极端降雨情景下物流设施的积水风险与空间差异。",
         "en": "My master’s work focused on urban spatial data and flood simulation, with an emphasis on how extreme rainfall exposes logistics facilities to different levels of inundation."
       },
-      "grades": [],
+      "grades": [
+        {
+          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "value": 90
+        }
+      ],
       "courses": [],
       "awards": [
         {
@@ -863,7 +895,12 @@
         "zh": "本科在暨南大学深圳旅游学院学习风景园林，接触空间设计与实地调研，并在本科创新项目中将参与式 GIS 用于自然保护区研究。",
         "en": "I studied Landscape Architecture at Jinan University’s Shenzhen Tourism College. My undergraduate work included spatial design and field inquiry, and I participated in a public-participation GIS project on nature reserves."
       },
-      "grades": [],
+      "grades": [
+        {
+          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "value": 86
+        }
+      ],
       "courses": [],
       "awards": [
         {
@@ -882,8 +919,8 @@
         },
         {
           "name": {
-            "zh": "优秀志愿者",
-            "en": "Outstanding Volunteer"
+            "zh": "暨南大学优秀志愿者",
+            "en": "Outstanding Volunteer, Jinan University"
           }
         }
       ],
@@ -900,6 +937,55 @@
           "date": "2022.11"
         }
       ]
+    }
+  ],
+  "awards": [
+    {
+      "name": {
+        "zh": "南沙湾城市设计国际竞赛三等奖",
+        "en": "Third Prize, Nansha Bay International Urban Design Competition"
+      }
+    }
+  ],
+  "conferences": [
+    {
+      "year": "2026",
+      "format": "poster",
+      "title": "A knowledge-grounded behavioral reasoning framework for training-free urban healthcare OD prediction",
+      "authors": ["Yang L", "Liu X", "Zhang C", "Meng M"],
+      "event": {
+        "zh": "第四届城市科学与智能国际会议（ICUSI）",
+        "en": "The 4th International Conference on Urban Science and Intelligence (ICUSI)"
+      },
+      "location": { "zh": "中国广州", "en": "Guangzhou, China" },
+      "eventUrl": "https://fi.ee.tsinghua.edu.cn/RSUSHD2026/",
+      "project": "knowledge-grounded-healthcare-od"
+    },
+    {
+      "year": "2025",
+      "format": "oral",
+      "title": "Vulnerability and adaptation strategies of urban logistics under extreme rainfall in the Pearl River Delta",
+      "authors": ["Yang L", "Xiao Z"],
+      "event": {
+        "zh": "首届气候领导力国际会议",
+        "en": "1st International Conference on Climate Leadership"
+      },
+      "location": { "zh": "中国哈尔滨", "en": "Harbin, China" },
+      "eventUrl": "https://emba.hit.edu.cn/info/1042/3989.htm",
+      "project": "prd-logistics-flood-risk"
+    },
+    {
+      "year": "2025",
+      "format": "oral",
+      "title": "Characteristics of flood risk for logistics space in the Pearl River Delta under extreme precipitation",
+      "authors": ["Yang L", "Xiao Z"],
+      "event": {
+        "zh": "第十三届城市物流国际会议（City Logistics）",
+        "en": "The 13th International Conference on City Logistics"
+      },
+      "location": { "zh": "马来西亚槟城", "en": "Penang, Malaysia" },
+      "eventUrl": "https://citylogistics.org/Call_for_papers_Penang.pdf",
+      "project": "prd-logistics-flood-risk"
     }
   ],
   "skills": [
@@ -925,5 +1011,50 @@
     },
     "Python"
   ],
-  "gallery": []
+  "photoProfiles": [
+    {
+      "name": { "zh": "图虫创意", "en": "Tuchong Creative" },
+      "url": "https://stock.tuchong.com/artist/tuchong~64TJwudiA~rLZ2L2Lj91l?platform=image&stockSource=tuchong"
+    },
+    {
+      "name": { "zh": "视觉中国", "en": "Visual China Group" },
+      "url": "https://www.vcg.com/creative-image/?providerId=5955858"
+    },
+    {
+      "name": { "zh": "小红书", "en": "Xiaohongshu" },
+      "url": "https://xhslink.cn/o/73TWTuX9VId"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/portfolio/media/canton-tower-supermoon.webp",
+      "width": 640,
+      "height": 853,
+      "alt": {
+        "zh": "深蓝色夜空下，金色的月亮出现在广州塔一侧",
+        "en": "A golden moon beside Canton Tower against a deep blue sky"
+      },
+      "caption": { "zh": "广州塔与超级月亮", "en": "The supermoon beside Canton Tower" },
+      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
+    },
+    {
+      "src": "assets/portfolio/media/zhongshan-sunwen-west-road.webp",
+      "width": 640,
+      "height": 853,
+      "alt": { "zh": "广东中山孙文西路的街景", "en": "A street scene on Sunwen West Road in Zhongshan" },
+      "caption": { "zh": "中山 · 孙文西路", "en": "Sunwen West Road, Zhongshan" },
+      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
+    },
+    {
+      "src": "assets/portfolio/media/shaoguan-beijiang-bridge.webp",
+      "width": 640,
+      "height": 1137,
+      "alt": { "zh": "从北江桥上拍摄的韶关城市景观", "en": "Views of Shaoguan photographed from Beijiang Bridge" },
+      "caption": { "zh": "韶关 · 北江桥上", "en": "From Beijiang Bridge, Shaoguan" },
+      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
+    }
+  ]
 }
