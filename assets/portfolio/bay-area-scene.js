@@ -1,388 +1,388 @@
 (() => {
   "use strict";
 
-  if (typeof Path2D !== "function") return;
-  const width = 600;
-  const height = 365;
-  const blue = "#6cbefb";
-  const mint = "#7ce7cd";
-  const amber = "#f6bf75";
-  const unit = (number) => Math.min(1, Math.max(0, number));
+  const geography = window.bayAreaGeography;
+  if (!geography || typeof Path2D !== "function" || !window.createBayAreaTraffic) return;
+
+  // Local equirectangular projection scaled at the latitude of the delta.
+  const project = ([lon, lat]) => [(lon - 112) * 220, (24 - lat) * 239];
+  const clamp = (number) => Math.min(1, Math.max(0, number));
   const mix = (from, to, amount) => from + (to - from) * amount;
 
-  // Simplified outline and city placement based on the map credited in portfolio/README.md.
-  const outline = [
-    [27, 13], [52, 22], [75, 19], [95, 10], [107, 43], [123, 57], [126, 78], [150, 90],
-    [182, 79], [207, 100], [237, 84], [246, 62], [234, 49], [246, 23], [280, 7], [309, 25],
-    [323, 49], [319, 63], [337, 80], [342, 105], [361, 118], [380, 106], [390, 94], [408, 101],
-    [424, 69], [438, 34], [474, 29], [495, 42], [530, 44], [519, 68], [526, 99], [548, 123],
-    [569, 145], [566, 160], [588, 179], [574, 197], [579, 225], [564, 240], [538, 248], [523, 270],
-    [503, 277], [488, 271], [465, 281], [445, 258], [423, 248], [406, 246], [391, 248], [370, 224],
-    [349, 213], [332, 194], [318, 200], [317, 213], [330, 226], [310, 242], [305, 256], [314, 272],
-    [335, 290], [340, 307], [323, 324], [301, 313], [276, 326], [243, 309], [223, 325], [204, 318],
-    [187, 338], [154, 354], [146, 340], [116, 352], [106, 336], [76, 352], [45, 347], [55, 330],
-    [30, 320], [29, 302], [55, 289], [58, 267], [79, 247], [118, 236], [133, 215], [139, 191],
-    [159, 178], [145, 161], [123, 163], [110, 149], [90, 152], [74, 127], [58, 114], [53, 95],
-    [28, 91], [11, 73], [21, 51], [12, 35]
-  ];
-  const cities = {
-    zhaoqing: { point: [140, 136], zh: "肇庆", en: "Zhaoqing", label: [-12, -14] },
-    foshan: { point: [207, 164] },
-    guangzhou: { point: [268, 130], zh: "广州", en: "Guangzhou", label: [-10, -17], major: true },
-    dongguan: { point: [335, 179], zh: "东莞", en: "Dongguan", label: [8, -10] },
-    huizhou: { point: [465, 134], zh: "惠州", en: "Huizhou", label: [10, -11] },
-    shenzhen: { point: [400, 223], zh: "深圳", en: "Shenzhen", label: [7, -13], major: true },
-    hongkong: { point: [453, 266], zh: "香港", en: "Hong Kong", label: [10, 19] },
-    zhongshan: { point: [260, 233] },
-    jiangmen: { point: [162, 260], zh: "江门", en: "Jiangmen", label: [-13, 20] },
-    zhuhai: { point: [281, 278], zh: "珠海", en: "Zhuhai", label: [-12, 21] },
-    macao: { point: [314, 298] }
-  };
+  const cities = [
+    [113.264, 23.129, "广州", "Guangzhou", true],
+    [114.058, 22.543, "深圳", "Shenzhen", true],
+    [114.173, 22.318, "香港", "Hong Kong", true],
+    [112.465, 23.047, "肇庆", "Zhaoqing"],
+    [113.122, 23.022, "佛山", "Foshan"],
+    [113.752, 23.021, "东莞", "Dongguan"],
+    [114.416, 23.111, "惠州", "Huizhou"],
+    [113.081, 22.578, "江门", "Jiangmen"],
+    [113.398, 22.517, "中山", "Zhongshan"],
+    [113.576, 22.271, "珠海", "Zhuhai"],
+    [113.544, 22.198, "澳门", "Macao"]
+  ].map(([lon, lat, zh, en, major]) => ({ point: project([lon, lat]), zh, en, major }));
 
-  function polygon(path, points) {
-    path.moveTo(...points[0]);
-    for (const point of points.slice(1)) path.lineTo(...point);
-    path.closePath();
-  }
-
-  const land = new Path2D();
-  polygon(land, outline);
-  polygon(land, [[375, 265], [384, 261], [396, 268], [394, 278], [379, 276]]);
-  polygon(land, [[449, 291], [473, 286], [489, 292], [473, 302], [453, 299]]);
-  polygon(land, [[494, 298], [502, 293], [514, 297], [509, 305], [497, 307]]);
-
-  function onLand(x, y) {
-    let inside = false;
-    let [previousX, previousY] = outline.at(-1);
-    for (const [nextX, nextY] of outline) {
-      if ((nextY > y) !== (previousY > y) && x < (previousX - nextX) * (y - nextY) / (previousY - nextY) + nextX) {
-        inside = !inside;
-      }
-      previousX = nextX;
-      previousY = nextY;
-    }
-    return inside;
-  }
-
-  function pathFromLines(lines) {
+  function linesPath(lines, closed = false) {
     const path = new Path2D();
     for (const [first, ...rest] of lines) {
-      path.moveTo(...first);
-      for (const point of rest) path.lineTo(...point);
+      path.moveTo(...project(first));
+      for (const point of rest) path.lineTo(...project(point));
+      if (closed) path.closePath();
     }
     return path;
   }
 
-  // Generalized expressway connections and crossings, referenced in portfolio/README.md.
-  const expressways = pathFromLines([
-    [[258, 96], [266, 116], [280, 129], [297, 134], [309, 145], [316, 157], [331, 170], [344, 185], [347, 198], [365, 210], [380, 219], [395, 220], [404, 230], [413, 244]],
-    [[303, 132], [306, 147], [310, 158], [305, 170], [315, 182], [325, 193], [333, 197], [349, 208], [360, 214], [370, 227], [383, 236], [402, 240]],
-    [[257, 123], [273, 114], [288, 119], [301, 128], [314, 128], [330, 122], [353, 126], [381, 130], [406, 124], [426, 119], [461, 131], [493, 134]],
-    [[175, 150], [197, 153], [217, 157], [233, 154], [248, 144], [260, 141], [281, 143], [300, 140]],
-    [[240, 139], [239, 154], [246, 171], [259, 190], [269, 210], [274, 233], [273, 253], [283, 270], [284, 290], [301, 310]],
-    [[408, 122], [399, 137], [389, 150], [388, 169], [395, 179], [394, 197], [408, 214], [430, 231]],
-    [[185, 244], [208, 240], [236, 232], [257, 229], [275, 232], [297, 245], [310, 254]],
-    [[359, 215], [378, 203], [400, 201], [414, 212], [435, 216], [452, 229], [478, 237]],
-    [[378, 238], [401, 237], [419, 236], [437, 232], [453, 234], [464, 243], [490, 245]],
-    [[295, 175], [303, 187], [318, 192], [332, 194], [341, 194], [347, 198]],
-    [[277, 241], [292, 243], [309, 235], [333, 224], [350, 219], [359, 215]]
+  const land = linesPath(geography.land, true);
+  const rivers = linesPath([
+    ...geography.rivers,
+    [[113.00, 23.18], [113.08, 23.16], [113.15, 23.135], [113.22, 23.121], [113.27, 23.114], [113.32, 23.108], [113.385, 23.096], [113.454, 23.075], [113.486, 23.051], [113.512, 22.997], [113.541, 22.925], [113.589, 22.857]],
+    [[113.07, 23.16], [113.10, 23.10], [113.07, 23.03], [113.104, 22.957], [113.172, 22.937], [113.218, 22.877], [113.355, 22.836], [113.420, 22.785]],
+    [[113.982, 23.169], [113.907, 23.138], [113.844, 23.10], [113.794, 23.067], [113.723, 23.049], [113.665, 23.052], [113.602, 23.021], [113.558, 22.955]]
   ]);
-  const connectors = pathFromLines([
-    [[219, 166], [237, 168], [258, 163], [278, 161], [302, 151], [323, 150], [362, 155], [389, 150]],
-    [[250, 105], [244, 127], [254, 142], [270, 149], [291, 145], [300, 129], [292, 113], [278, 106], [260, 105]],
-    [[259, 214], [279, 207], [294, 197], [303, 187], [320, 181], [336, 174], [357, 177], [389, 170]],
-    [[231, 193], [251, 191], [273, 185], [281, 176], [287, 159], [290, 145]],
-    [[292, 263], [317, 275], [340, 282], [374, 274], [402, 260], [419, 240]],
-    [[494, 156], [463, 165], [440, 172], [412, 188], [395, 198], [377, 201], [356, 196]],
-    [[352, 132], [354, 151], [351, 172], [356, 194], [373, 214]],
-    [[455, 195], [449, 211], [435, 228], [422, 243]],
-    [[206, 216], [234, 217], [259, 203], [271, 186], [282, 176]],
-    [[452, 252], [469, 245], [479, 240], [501, 225], [539, 216]]
+  // Generalized alignments based on the official GBA connectivity map. The bridge and
+  // expressway links remain geographically separate from the illustrative service flows.
+  const highways = linesPath([
+    // G4 and the east bank.
+    [[113.53, 24.03], [113.57, 23.77], [113.55, 23.52], [113.46, 23.37], [113.44, 23.25], [113.48, 23.16], [113.49, 23.10], [113.60, 23.052], [113.71, 23.035], [113.78, 23.00], [113.83, 22.94], [113.84, 22.85], [113.84, 22.76], [113.86, 22.68], [113.92, 22.63], [113.94, 22.57], [114.04, 22.53], [114.06, 22.515]],
+    [[113.48, 23.13], [113.51, 23.062], [113.59, 23.011], [113.63, 22.94], [113.65, 22.87], [113.68, 22.828], [113.73, 22.777], [113.79, 22.72], [113.81, 22.658], [113.838, 22.606], [113.875, 22.557], [113.91, 22.50], [113.946, 22.485]],
+    // G15 coastal trunk, western and eastern legs.
+    [[111.86, 22.22], [112.10, 22.23], [112.28, 22.30], [112.50, 22.42], [112.67, 22.57], [112.83, 22.68], [113.02, 22.83], [113.11, 22.93], [113.13, 23.04], [113.18, 23.14], [113.15, 23.23], [113.21, 23.30], [113.34, 23.32], [113.45, 23.26], [113.55, 23.24]],
+    [[113.89, 22.647], [113.97, 22.68], [114.04, 22.694], [114.116, 22.694], [114.196, 22.711], [114.241, 22.729], [114.315, 22.742], [114.379, 22.787], [114.467, 22.792], [114.56, 22.805], [114.72, 22.859], [114.91, 22.902], [115.19, 22.914], [115.38, 22.958]],
+    // G94/G1508 belts and G0425 west-bank access.
+    [[112.38, 23.05], [112.53, 23.01], [112.66, 22.986], [112.77, 23.00], [112.88, 23.017], [112.98, 23.00], [113.12, 23.034], [113.22, 23.08], [113.34, 23.066], [113.45, 23.051], [113.54, 23.00]],
+    [[113.12, 22.69], [113.166, 22.80], [113.15, 22.91], [113.109, 23.02], [113.06, 23.142], [113.08, 23.233], [113.19, 23.30], [113.294, 23.332], [113.40, 23.31], [113.50, 23.274], [113.58, 23.19], [113.57, 23.09], [113.50, 23.008], [113.471, 22.91], [113.52, 22.81], [113.54, 22.72]],
+    [[113.54, 23.17], [113.53, 23.07], [113.48, 22.97], [113.46, 22.89], [113.49, 22.81], [113.501, 22.735], [113.47, 22.65], [113.43, 22.56], [113.43, 22.45], [113.49, 22.38], [113.54, 22.33], [113.56, 22.29], [113.54, 22.23]],
+    [[113.78, 23.00], [113.869, 22.967], [114.009, 22.925], [114.045, 22.852], [114.046, 22.76], [114.044, 22.707], [114.049, 22.646], [114.069, 22.576], [114.093, 22.548]],
+    [[113.03, 22.51], [113.142, 22.61], [113.222, 22.61], [113.310, 22.604], [113.441, 22.620], [113.52, 22.64]],
+    // North and west regional approach routes; G25 on the east side.
+    [[112.03, 23.25], [112.20, 23.203], [112.365, 23.085], [112.519, 23.065], [112.68, 23.154], [112.86, 23.206], [113.06, 23.205], [113.20, 23.219], [113.282, 23.245], [113.40, 23.209], [113.53, 23.22], [113.72, 23.255], [113.87, 23.30], [114.04, 23.283], [114.27, 23.218], [114.47, 23.208], [114.73, 23.126]],
+    [[113.082, 22.53], [113.071, 22.631], [112.995, 22.764], [112.883, 22.883], [112.882, 23.013], [112.852, 23.160], [112.833, 23.31], [112.768, 23.462], [112.763, 23.621], [112.68, 23.91]],
+    [[114.58, 23.96], [114.54, 23.722], [114.458, 23.498], [114.371, 23.338], [114.322, 23.191], [114.325, 23.06], [114.33, 22.98], [114.305, 22.89], [114.234, 22.779], [114.17, 22.715], [114.129, 22.646], [114.121, 22.589]]
+  ]);
+  const crossings = linesPath([
+    [[113.546, 22.899], [113.583, 22.884], [113.620, 22.896], [113.647, 22.918], [113.671, 22.939]],
+    [[113.527, 22.824], [113.574, 22.812], [113.622, 22.813], [113.654, 22.802], [113.7, 22.822]],
+    [[113.508, 22.572], [113.55, 22.568], [113.625, 22.565], [113.723, 22.572], [113.823, 22.572], [113.90, 22.607]],
+    [[113.557, 22.210], [113.67, 22.233], [113.766, 22.266], [113.829, 22.279], [113.901, 22.311], [113.943, 22.322]],
+    [[113.941, 22.493], [113.957, 22.466], [113.983, 22.438], [114.037, 22.433], [114.096, 22.391], [114.139, 22.325]]
+  ]);
+  const trainLines = linesPath([
+    [[112.50, 23.11], [112.68, 23.14], [112.88, 23.18], [113.065, 23.145], [113.155, 23.11], [113.25, 23.042], [113.358, 23.01], [113.56, 23.015], [113.745, 23.035], [113.895, 23.04], [114.036, 23.024], [114.231, 23.026], [114.394, 23.08]],
+    [[113.269, 22.987], [113.39, 22.905], [113.461, 22.838], [113.572, 22.806], [113.675, 22.841], [113.752, 22.812], [113.868, 22.763], [113.98, 22.697], [114.035, 22.609], [114.056, 22.533], [114.083, 22.463], [114.135, 22.41], [114.166, 22.306]],
+    [[113.269, 22.987], [113.358, 22.877], [113.386, 22.776], [113.428, 22.643], [113.401, 22.563], [113.437, 22.468], [113.52, 22.40], [113.568, 22.30], [113.55, 22.232]],
+    [[113.401, 22.563], [113.283, 22.625], [113.172, 22.585], [113.069, 22.544], [112.914, 22.502], [112.729, 22.446]],
+    [[113.267, 23.128], [113.329, 23.153], [113.409, 23.192], [113.535, 23.140], [113.601, 23.113], [113.701, 23.09], [113.830, 23.083], [113.963, 23.035]]
+  ]);
+  const connectors = linesPath([
+    [[112.49, 23.072], [112.53, 23.101], [112.69, 23.13], [112.78, 23.09], [112.90, 23.11], [113.00, 23.08], [113.12, 23.10], [113.27, 23.12], [113.39, 23.147]],
+    [[113.10, 23.034], [113.194, 23.027], [113.278, 23.02], [113.364, 23.045], [113.45, 23.048]],
+    [[113.248, 23.113], [113.26, 23.07], [113.29, 23.021], [113.36, 22.979], [113.40, 22.889]],
+    [[113.36, 22.98], [113.40, 23.034], [113.43, 23.096], [113.46, 23.157], [113.476, 23.212]],
+    [[113.39, 23.14], [113.48, 23.159], [113.57, 23.149], [113.69, 23.12], [113.82, 23.11], [113.88, 23.07], [114.00, 23.023], [114.10, 23.022]],
+    [[113.81, 22.74], [113.87, 22.747], [113.936, 22.766], [113.988, 22.746], [114.076, 22.759], [114.155, 22.74], [114.245, 22.754]],
+    [[113.875, 22.563], [113.933, 22.552], [113.989, 22.554], [114.054, 22.548], [114.095, 22.553], [114.15, 22.566], [114.221, 22.558], [114.275, 22.589], [114.337, 22.605], [114.41, 22.616]],
+    [[113.91, 22.619], [113.97, 22.626], [114.02, 22.632], [114.077, 22.626], [114.13, 22.635], [114.18, 22.624], [114.24, 22.639], [114.294, 22.665]],
+    [[114.065, 22.521], [114.067, 22.55], [114.067, 22.593], [114.059, 22.643], [114.082, 22.675], [114.116, 22.699]],
+    [[114.122, 22.554], [114.115, 22.586], [114.126, 22.618], [114.149, 22.663], [114.15, 22.711], [114.198, 22.765]],
+    [[114.45, 23.04], [114.426, 23.087], [114.403, 23.129], [114.31, 23.139], [114.251, 23.115], [114.106, 23.12], [114.001, 23.09], [113.946, 23.071]],
+    [[112.99, 22.54], [113.065, 22.583], [113.179, 22.549], [113.275, 22.552], [113.399, 22.522], [113.475, 22.544], [113.545, 22.578]],
+    [[113.056, 22.581], [113.123, 22.675], [113.247, 22.722], [113.35, 22.75], [113.44, 22.749], [113.49, 22.719]],
+    [[113.546, 22.232], [113.50, 22.231], [113.441, 22.22], [113.34, 22.188], [113.222, 22.154], [113.12, 22.146]]
   ]);
 
-  // The local meshes illustrate built-up areas. They are not individual street alignments.
   const streets = new Path2D();
-  for (const [cx, cy, spacing, bearing, columns, rows] of [
-    [266, 130, 4.2, -.16, 13, 10],
-    [227, 162, 4.9, .23, 12, 8],
-    [335, 180, 4.7, .35, 11, 9],
-    [399, 220, 4.2, -.26, 17, 8],
-    [279, 235, 5.2, -.22, 9, 8],
-    [468, 142, 6.1, .14, 8, 6]
+  for (const [lon, lat, columns, rows, spacing, bearing] of [
+    [112.51, 23.055, 9, 6, .014, -.29], [113.10, 23.018, 12, 9, .016, .19],
+    [113.29, 23.123, 16, 10, .014, -.14], [113.35, 22.976, 10, 7, .017, -.37],
+    [113.76, 23.028, 12, 8, .015, .21], [114.411, 23.09, 10, 8, .016, -.20],
+    [113.947, 22.565, 10, 7, .015, .13], [114.119, 22.563, 15, 8, .013, -.22],
+    [113.39, 22.53, 12, 8, .014, -.20], [113.09, 22.582, 10, 7, .013, .33],
+    [113.54, 22.27, 10, 7, .014, -.35], [114.165, 22.337, 9, 5, .012, .19]
   ]) {
     const cos = Math.cos(bearing), sin = Math.sin(bearing);
-    function node(col, row) {
-      const x = (col - (columns - 1) / 2 + .21 * Math.sin(col * 7 + row * 3)) * spacing;
-      const y = (row - (rows - 1) / 2 + .24 * Math.cos(col * 2 + row * 5)) * spacing;
-      return [cx + cos * x - sin * y, cy + sin * x + cos * y];
+    function junction(col, row) {
+      const x = (col - (columns - 1) / 2 + .26 * Math.sin(col * 4 + row * 3)) * spacing;
+      const y = (row - (rows - 1) / 2 + .21 * Math.cos(col * 2 + row * 5)) * spacing;
+      return project([lon + x * cos - y * sin, lat + x * sin + y * cos]);
     }
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < columns; col++) {
-        const from = node(col, row);
-        if (!onLand(...from) || (row * 11 + col * 7) % 21 > 17) continue;
-        for (const to of [col + 1 < columns && node(col + 1, row), row + 1 < rows && node(col, row + 1)]) {
-          if (!to || !onLand(...to)) continue;
+        if ((row * 11 + col * 7) % 21 > 17) continue;
+        const from = junction(col, row);
+        if (col < columns - 1) {
           streets.moveTo(...from);
-          streets.lineTo(...to);
+          streets.lineTo(...junction(col + 1, row));
+        }
+        if (row < rows - 1) {
+          streets.moveTo(...from);
+          streets.lineTo(...junction(col, row + 1));
         }
       }
     }
   }
 
-  const patterns = new WeakMap();
+  const paintTraffic = window.createBayAreaTraffic(project);
+  const cache = new WeakMap();
+  const stormFrom = project([113.06, 23.27]);
+  const stormTo = project([114.31, 22.58]);
 
-  function mapDots(context) {
-    if (!patterns.has(context)) {
-      const tile = document.createElement("canvas");
-      tile.width = tile.height = 8;
-      const ink = tile.getContext("2d");
-      if (!ink) return;
-      ink.fillStyle = "#7aaecf";
-      ink.fillRect(1, 1, 1.2, 1.2);
-      ink.fillStyle = "#4c7390";
-      ink.fillRect(5, 5, .8, .8);
-      patterns.set(context, context.createPattern(tile, "repeat"));
-    }
-    return patterns.get(context);
-  }
-
-  const servicePoints = Object.values(cities).flatMap(({ point: [x, y] }, cityIndex) => {
-    const cluster = [];
-    for (let i = 0; i < 8; i++) {
-      const angle = i * 2.4 + cityIndex;
-      const radius = 8 + i * 2.6;
-      const px = x + Math.cos(angle) * radius;
-      const py = y + Math.sin(angle) * radius;
-      if (onLand(px, py)) cluster.push({ x: px, y: py, phase: angle, size: i % 3 === 0 ? 3.6 : 2.6 });
-    }
-    return cluster;
-  });
-
-  const flows = [
-    ["zhaoqing", "foshan", -19], ["foshan", "guangzhou", -18], ["guangzhou", "dongguan", -27],
-    ["dongguan", "shenzhen", -19], ["huizhou", "shenzhen", 28], ["shenzhen", "hongkong", -20],
-    ["guangzhou", "zhongshan", 18], ["jiangmen", "zhongshan", -23], ["zhongshan", "shenzhen", -36],
-    ["zhuhai", "hongkong", 34], ["zhongshan", "zhuhai", 16], ["macao", "zhuhai", 16]
-  ].map(([from, to, bend], index) => {
-    const [x1, y1] = cities[from].point;
-    const [x2, y2] = cities[to].point;
-    const distance = Math.hypot(x2 - x1, y2 - y1);
+  function cameraFor(box, zoom, insets) {
+    const aspect = box.width / box.height;
+    const angle = mix(0, 1.042, clamp((.93 - aspect) / .48)) * zoom;
+    const anchor = project([113.43, 22.735]);
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const frame = cities.map(({ point: [x, y] }) => {
+      const dx = x - anchor[0], dy = y - anchor[1];
+      return [dx * cos - dy * sin, dx * sin + dy * cos];
+    });
+    const xs = frame.map(([x]) => x), ys = frame.map(([, y]) => y);
+    const rangeX = Math.max(...xs) - Math.min(...xs);
+    const rangeY = Math.max(...ys) - Math.min(...ys);
+    const marginBudget = box.height - Math.min(box.height, Math.max(200, box.height * .43));
+    const top = Math.min(insets?.top ?? 0, marginBudget);
+    const bottom = Math.min(insets?.bottom ?? 0, marginBudget - top);
+    const usableHeight = box.height - top - bottom;
+    const fit = Math.min(box.width / (rangeX + (aspect < .75 ? 42 : 73)), usableHeight / (rangeY + (insets ? 34 : 72)));
+    const invX = (Math.max(...xs) + Math.min(...xs)) / 2;
+    const invY = (Math.max(...ys) + Math.min(...ys)) / 2;
     return {
-      x1, y1, x2, y2,
-      cx: (x1 + x2) / 2 + (y1 - y2) / distance * bend,
-      cy: (y1 + y2) / 2 + (x2 - x1) / distance * bend,
-      speed: .27 + index % 4 * .055,
-      offset: index * .39
+      x: anchor[0] + invX * cos + invY * sin,
+      y: anchor[1] - invX * sin + invY * cos,
+      cx: box.width / 2,
+      cy: insets ? top + usableHeight * .50 : box.height * (aspect < .75 ? .50 : .52),
+      angle, scale: fit * mix(.69, 1, zoom)
     };
-  });
-
-  function disk(context, x, y, radius) {
-    context.beginPath();
-    context.arc(x, y, radius, 0, 2 * Math.PI);
-    context.fill();
   }
 
-  function rainBand(context, time, opacity, stroke) {
-    const phase = (1 + Math.sin(time * .44 - Math.PI / 2)) / 2;
-    const strength = .64 + .36 * Math.sin(time * .73) ** 2;
-    const x = 191 + 277 * phase;
-    const y = 113 + 109 * phase;
+  function useCamera(context, { x, y, cx, cy, angle, scale }) {
+    context.translate(cx, cy);
+    context.rotate(angle);
+    context.scale(scale, scale);
+    context.translate(-x, -y);
+  }
+
+  function stroke(context, path, ink, width) {
+    context.strokeStyle = ink;
+    context.lineWidth = width;
+    context.stroke(path);
+  }
+
+  function paintTerrain(context, unit, roads) {
+    context.lineJoin = "round";
+    context.lineCap = "round";
+    context.fillStyle = "#132c3b";
+    context.fill(land, "evenodd");
+    stroke(context, land, "#305a6f", 1.1 * unit);
+
     context.save();
-    context.clip(land);
-    context.translate(x, y);
-    context.rotate(.37);
-    context.scale(1, .64);
-    const color = context.createRadialGradient(0, 0, 15, 0, 0, 162);
-    color.addColorStop(0, "rgba(78, 158, 250, .62)");
-    color.addColorStop(.56, "rgba(58, 138, 231, .34)");
-    color.addColorStop(1, "rgba(41, 118, 211, 0)");
-    context.fillStyle = color;
-    context.globalAlpha = strength * opacity;
-    context.fillRect(-163, -163, 326, 326);
-    context.strokeStyle = blue;
-    context.lineWidth = 1.65 * stroke;
-    context.setLineDash([5 * stroke, 8 * stroke]);
-    for (const radius of [55, 96, 139]) {
+    context.clip(land, "evenodd");
+    context.fillStyle = "#203b4a";
+    for (const { point: [x, y] } of cities) {
       context.beginPath();
-      context.arc(0, 0, radius, .08, 4.6);
-      context.globalAlpha = strength * opacity * .65;
+      context.arc(x, y, 24, 0, Math.PI * 2);
+      context.fill();
+    }
+    if (roads) stroke(context, streets, "#415764", .68 * unit);
+    context.restore();
+
+    stroke(context, rivers, "#1c4861", 2.2 * unit);
+    stroke(context, rivers, "#326477", .73 * unit);
+    if (!roads) return;
+
+    stroke(context, connectors, "#577a88", .79 * unit);
+    stroke(context, highways, "#0c1b27", 3.7 * unit);
+    stroke(context, highways, "#5e9cb2", 1.46 * unit);
+    stroke(context, crossings, "#132533", 4.7 * unit);
+    stroke(context, crossings, "#8abdc9", 1.61 * unit);
+    context.setLineDash([3 * unit, 4 * unit]);
+    stroke(context, trainLines, "#8085a4", 1.02 * unit);
+    context.setLineDash([]);
+  }
+
+  function drawBase(context, box, camera, roads, ratio, zoom) {
+    let entry = cache.get(context);
+    if (!entry) {
+      const canvas = document.createElement("canvas");
+      entry = { canvas, ink: canvas.getContext("2d") };
+      cache.set(context, entry);
+    }
+    const key = [box.width, box.height, ratio, zoom, camera.cy, camera.scale, roads].join(":");
+    if (entry.key === key) return entry.canvas;
+    const width = Math.round(box.width * ratio), height = Math.round(box.height * ratio);
+    if (entry.canvas.width !== width || entry.canvas.height !== height) {
+      entry.canvas.width = width;
+      entry.canvas.height = height;
+    }
+    const { ink } = entry;
+    ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const water = ink.createLinearGradient(0, 0, box.width, box.height);
+    water.addColorStop(0, "#0a1b29");
+    water.addColorStop(1, "#0b2337");
+    ink.fillStyle = water;
+    ink.fillRect(0, 0, box.width, box.height);
+    ink.save();
+    useCamera(ink, camera);
+    paintTerrain(ink, 1 / camera.scale, roads);
+    ink.restore();
+    const vignette = ink.createRadialGradient(box.width * .51, box.height * .49, Math.min(box.width, box.height) * .19, box.width * .52, box.height * .49, Math.max(box.width, box.height) * .71);
+    vignette.addColorStop(0, "rgba(5, 11, 20, 0)");
+    vignette.addColorStop(.76, "rgba(5, 11, 20, .13)");
+    vignette.addColorStop(1, "rgba(5, 11, 20, .45)");
+    ink.fillStyle = vignette;
+    ink.fillRect(0, 0, box.width, box.height);
+    entry.key = key;
+    return entry.canvas;
+  }
+
+  function storm(context, { clock, severity }, unit, time, opacity) {
+    if (severity < .02) return;
+    const shift = clamp((clock - 5) / 19);
+    const px = mix(stormFrom[0], stormTo[0], shift), py = mix(stormFrom[1], stormTo[1], shift);
+    const radius = 105 + 56 * severity;
+    context.save();
+    context.translate(px, py);
+    context.rotate(.55);
+    context.scale(1, .63);
+    const rain = context.createRadialGradient(0, 0, 1, 0, 0, radius);
+    rain.addColorStop(0, "rgba(74, 153, 250, .58)");
+    rain.addColorStop(.45, "rgba(65, 116, 231, .42)");
+    rain.addColorStop(.76, "rgba(52, 95, 198, .22)");
+    rain.addColorStop(1, "rgba(29, 69, 151, 0)");
+    context.fillStyle = rain;
+    context.globalAlpha = opacity * severity;
+    context.fillRect(-radius, -radius, radius * 2, radius * 2);
+    context.strokeStyle = "#86aaff";
+    context.lineWidth = 1.20 * unit;
+    for (const distance of [.46, .71, .87]) {
+      context.beginPath();
+      context.ellipse(0, 0, radius * distance, radius * distance, 0, 0, Math.PI * 2);
+      context.globalAlpha = opacity * severity * (1 - distance) * .79;
       context.stroke();
     }
     context.setLineDash([]);
-    context.lineWidth = 1.32 * stroke;
-    for (let i = 0; i < 34; i++) {
-      const rx = (i * 41 % 203) - 101;
-      const ry = (i * 23 + time * 39) % 182 - 91;
-      context.globalAlpha = strength * opacity * (.32 + i % 4 * .13);
-      context.beginPath();
-      context.moveTo(rx, ry);
-      context.lineTo(rx - 4, ry + 9);
-      context.stroke();
+    context.beginPath();
+    for (let i = 0; i < 120; i++) {
+      const x = ((i * 83) % 211) - 105;
+      const y = ((i * 137 + time * 43) % 212) - 105;
+      if (Math.hypot(x, y) > radius * .77) continue;
+      context.moveTo(x, y);
+      context.lineTo(x - 2.3 * unit, y + 6.5 * unit);
+    }
+    context.globalAlpha = opacity * severity * .49;
+    context.stroke();
+    context.restore();
+  }
+
+  const roadNames = [
+    [113.510, 23.189, "G4", "G4"],
+    [112.786, 22.630, "G15", "G15"],
+    [114.330, 22.764, "G15", "G15"],
+    [114.056, 22.796, "G94", "G94"],
+    [113.752, 22.752, "S3", "S3"],
+    [113.670, 22.568, "深中通道", "Shenzhen–Zhongshan Link"],
+    [113.772, 22.266, "港珠澳大桥", "HK–Zhuhai–Macao Bridge"]
+  ];
+
+  function screenPoint(camera, [x, y]) {
+    const dx = (x - camera.x) * camera.scale;
+    const dy = (y - camera.y) * camera.scale;
+    return [
+      camera.cx + dx * Math.cos(camera.angle) - dy * Math.sin(camera.angle),
+      camera.cy + dx * Math.sin(camera.angle) + dy * Math.cos(camera.angle)
+    ];
+  }
+
+  function renderRoadNames(context, camera, language) {
+    context.save();
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "590 10px system-ui, sans-serif";
+    context.lineJoin = "round";
+    for (const [lon, lat, zh, en] of roadNames) {
+      const [x, y] = screenPoint(camera, project([lon, lat]));
+      const name = language === "zh" ? zh : en;
+      const width = context.measureText(name).width;
+      context.fillStyle = "#102435";
+      context.fillRect(x - width / 2 - 4, y - 9, width + 8, 15);
+      context.fillStyle = "#a9c6d7";
+      context.fillText(name, x, y - 1);
     }
     context.restore();
   }
 
-  function drawFlows(context, time, opacity, motionScale) {
-    context.strokeStyle = mint;
-    context.fillStyle = mint;
-    context.lineWidth = 1.4 * motionScale;
-    for (const { x1, y1, x2, y2, cx, cy, speed, offset } of flows) {
-      context.beginPath();
-      context.moveTo(x1, y1);
-      context.quadraticCurveTo(cx, cy, x2, y2);
-      context.globalAlpha = opacity * .43;
-      context.stroke();
-      const position = (time * speed + offset) % 1;
-      for (let i = 3; i >= 0; i--) {
-        const t = position - i * .038;
-        if (t < 0) continue;
-        const u = 1 - t;
-        const x = u * u * x1 + 2 * u * t * cx + t * t * x2;
-        const y = u * u * y1 + 2 * u * t * cy + t * t * y2;
-        context.globalAlpha = opacity * (1 - i * .21) * (.4 + .6 * Math.sin(t * Math.PI));
-        disk(context, x, y, (3.5 - i * .66) * motionScale);
-      }
-    }
-  }
-
-  function corridorCamera(box, zoom) {
-    const aspect = box.width / box.height;
-    const angle = .86 * unit((.61 - aspect) / .32);
-    const [gx, gy] = cities.guangzhou.point;
-    const [sx, sy] = cities.shenzhen.point;
-    const dx = sx - gx, dy = sy - gy;
-    const cos = Math.cos(angle), sin = Math.sin(angle);
-    const fit = Math.min(box.width / (width * .96), box.height / height);
-    const focus = Math.min(
-      Math.max(box.width / 204, box.height / 249),
-      box.width / (Math.abs(dx * cos - dy * sin) + 54),
-      box.height / (Math.abs(dx * sin + dy * cos) + 66)
-    );
-    return {
-      x: mix(width * .5, (gx + sx) / 2, zoom),
-      y: mix(height * .5, (gy + sy) / 2, zoom),
-      screenX: box.width * .5,
-      screenY: box.height * (aspect < .35 ? .55 : .49),
-      angle: angle * zoom,
-      scale: mix(fit, focus, zoom)
-    };
-  }
-
-  function drawRoads(context, scale, opacity, zoom) {
-    context.lineJoin = "round";
-    context.lineCap = "round";
-    context.globalAlpha = opacity * (.13 + .27 * zoom);
-    context.strokeStyle = "#69a0b5";
-    context.lineWidth = .77 / scale;
-    context.stroke(streets);
-    context.globalAlpha = opacity * (.24 + .20 * zoom);
-    context.strokeStyle = "#7dafc1";
-    context.lineWidth = 1.08 / scale;
-    context.stroke(connectors);
-    context.globalAlpha = opacity * (.34 + .28 * zoom);
-    context.strokeStyle = "#416f91";
-    context.lineWidth = 3.2 / scale;
-    context.stroke(expressways);
-    context.globalAlpha = opacity * (.49 + .28 * zoom);
-    context.strokeStyle = "#9bd5df";
-    context.lineWidth = 1.28 / scale;
-    context.stroke(expressways);
-  }
-
-  function drawCities(context, box, camera, opacity, zoom, language) {
-    const cos = Math.cos(camera.angle), sin = Math.sin(camera.angle);
+  function renderCities(context, box, camera, opacity, language) {
+    const compact = box.width < 650;
+    const placed = [];
     context.textBaseline = "middle";
     context.lineJoin = "round";
-    const compact = box.width < 300;
-    for (const city of Object.values(cities)) {
-      const mapX = (city.point[0] - camera.x) * camera.scale;
-      const mapY = (city.point[1] - camera.y) * camera.scale;
-      const x = camera.screenX + mapX * cos - mapY * sin;
-      const y = camera.screenY + mapX * sin + mapY * cos;
-      if (x < 9 || x > box.width - 9 || y < 14 || y > box.height - 14) continue;
-      if (city.major) {
+    for (const { point, major, [language]: name } of cities) {
+      const [x, y] = screenPoint(camera, point);
+      if (x < 8 || x > box.width - 8 || y < 12 || y > box.height - 12) continue;
+      context.beginPath();
+      context.arc(x, y, major ? 4 : 2.6, 0, Math.PI * 2);
+      context.fillStyle = major ? "#d0eefa" : "#a2c3d2";
+      context.globalAlpha = opacity * (major ? 1 : .78);
+      context.fill();
+      if (major) {
         context.beginPath();
-        context.arc(x, y, compact ? 8 : 12, 0, Math.PI * 2);
+        context.arc(x, y, compact ? 7 : 9, 0, Math.PI * 2);
+        context.strokeStyle = "#8ab8ce";
+        context.globalAlpha *= .58;
         context.lineWidth = 1;
-        context.strokeStyle = mint;
-        context.globalAlpha = opacity * (.28 + zoom * .28);
         context.stroke();
       }
-      context.fillStyle = city.major ? "#c5f5ef" : blue;
-      context.globalAlpha = opacity * (city.major ? .98 : .62);
-      disk(context, x, y, city.major ? (compact ? 3 : 4.2) : 2.3);
-      const showLabels = city.label && opacity > .29 && (!compact || city.major || (zoom > .82 && city.en === "Dongguan"));
-      if (!showLabels) continue;
-      const [dx, dy] = city.label;
-      const name = city[language];
-      const size = city.major ? (compact ? 14 : 19) : (compact ? 11 : 13);
-      context.font = (city.major ? "700 " : "580 ") + size + "px system-ui, sans-serif";
-      const labelX = Math.max(9, Math.min(box.width - context.measureText(name).width - 8, x + (city.major ? 9 : dx)));
-      const labelY = y + (city.major ? -16 : dy);
-      context.globalAlpha = opacity * (city.major ? 1 : .83);
-      context.strokeStyle = "#0b2032";
-      context.lineWidth = 3;
-      context.strokeText(name, labelX, labelY);
-      context.fillStyle = city.major ? "#d4f3f4" : "#a6c3d1";
-      context.fillText(name, labelX, labelY);
+
+      const size = compact ? (major ? 13 : 11) : (major ? 16 : 13);
+      context.font = (major ? "700 " : "620 ") + size + "px system-ui, sans-serif";
+      const width = context.measureText(name).width;
+      const candidates = [[9, -13], [9, 14], [-width - 9, -13], [-width - 9, 14], [-width / 2, -23]];
+      for (const [tx, ty] of candidates) {
+        const left = Math.max(7, Math.min(box.width - width - 7, x + tx));
+        const top = y + ty - size / 2;
+        if (top < 6 || top + size > box.height - 7 || placed.some(([px, py, pw, ph]) => left < px + pw + 5 && left + width + 5 > px && top < py + ph + 3 && top + size + 3 > py)) continue;
+        placed.push([left, top, width, size]);
+        context.globalAlpha = opacity * (major ? 1 : .90);
+        context.strokeStyle = "#081723";
+        context.lineWidth = 3.5;
+        context.strokeText(name, left, y + ty);
+        context.fillStyle = major ? "#dcedf3" : "#b1c8d1";
+        context.fillText(name, left, y + ty);
+        break;
+      }
     }
   }
 
-  window.drawBayAreaScene = function drawBayAreaScene(context, box, { zoom, time, opacity, layers, language }) {
+  window.drawBayAreaScene = function drawBayAreaScene(context, box, options) {
+    const { zoom, time, weather, opacity, layers, language, ratio, inspecting, insets } = options;
     if (opacity < .015 || !box.width || !box.height) return;
-    const camera = corridorCamera(box, zoom);
-    const scale = camera.scale;
-    const featureScale = 1 / Math.max(.60, scale);
+    const camera = cameraFor(box, zoom, insets);
+    const unit = 1 / camera.scale;
+    context.save();
+    context.globalAlpha = opacity;
+    context.drawImage(drawBase(context, box, camera, layers.roads, ratio, zoom), 0, 0, box.width, box.height);
+    context.save();
+    useCamera(context, camera);
+    if (layers.rain) storm(context, weather, unit, time, opacity);
+    paintTraffic(context, unit, options);
+    context.restore();
+    if (inspecting && layers.roads && box.width > 700) renderRoadNames(context, camera, language);
+    renderCities(context, box, camera, opacity, language);
+    context.restore();
+  };
+
+  window.drawBayDeliveryDetail = function drawBayDeliveryDetail(context, box, options) {
+    const [x, y] = project([114.049, 22.555]);
+    const scale = Math.min(box.width / 60, box.height / 33);
+    const camera = { x, y, cx: box.width / 2, cy: box.height / 2, angle: 0, scale };
     context.save();
     context.beginPath();
     context.rect(0, 0, box.width, box.height);
     context.clip();
-
-    const wash = context.createLinearGradient(0, 0, box.width, box.height * .42);
-    wash.addColorStop(0, "#0e2636");
-    wash.addColorStop(.72, "#0b2336");
-    wash.addColorStop(1, "#102637");
-    context.fillStyle = wash;
-    context.globalAlpha = opacity * .72;
-    context.fillRect(0, 0, box.width, box.height);
-
-    const screenTransform = context.getTransform();
-    context.save();
-    context.translate(camera.screenX, camera.screenY);
-    context.rotate(camera.angle);
-    context.scale(scale, scale);
-    context.translate(-camera.x, -camera.y);
-    context.fillStyle = "#254a61";
-    context.globalAlpha = opacity * .43;
-    context.fill(land);
-    context.strokeStyle = blue;
-    context.lineWidth = 1.35 * featureScale;
-    context.globalAlpha = opacity * .54;
-    context.stroke(land);
-
-    const pattern = mapDots(context);
-    if (pattern) {
-      context.save();
-      context.clip(land);
-      context.setTransform(screenTransform);
-      context.fillStyle = pattern;
-      context.globalAlpha = opacity * .55;
-      context.fillRect(0, 0, box.width, box.height);
-      context.restore();
-    }
-    if (layers.rain) rainBand(context, time, opacity * .68, featureScale);
-    if (layers.roads) drawRoads(context, scale, opacity, zoom);
-    if (layers.mobility) drawFlows(context, time, opacity, featureScale);
-    if (layers.poi) {
-      context.fillStyle = amber;
-      for (const { x, y, phase, size } of servicePoints) {
-        const pixel = size * featureScale;
-        context.globalAlpha = opacity * (.47 + .27 * Math.sin(time * 1.25 + phase));
-        context.fillRect(x - pixel / 2, y - pixel / 2, pixel, pixel);
-      }
-    }
-    context.restore();
-    drawCities(context, box, camera, opacity, zoom, language);
+    context.globalAlpha = 1;
+    context.drawImage(drawBase(context, box, camera, options.layers.roads, options.ratio, 1), 0, 0, box.width, box.height);
+    useCamera(context, camera);
+    paintTraffic(context, 1 / scale, { ...options, opacity: 1, detail: true });
     context.restore();
   };
 })();

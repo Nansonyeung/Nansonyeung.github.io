@@ -72,6 +72,10 @@ python3 -m http.server 8080
 
 论文图件的来源和许可见对应项目页面的图注与链接。
 
-首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/portrait-grid.js` 按屏幕尺寸生成细网格。向下滚动时像素散开，再在固定底板的右半边聚成蓝色肖像。左半边由 `assets/portfolio/bay-area-scene.js` 将湾区缩放到广州、东莞和深圳。地理轮廓参考[香港教育局大湾区地图](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/info_sheet_16-GBA-eng.pdf#page=1)。主干通道参考[湾区基建地图](https://www.bayarea.gov.hk/en/connectivity/map.html)和[深圳市交通运输局高速公路资料](https://jtys.sz.gov.cn/zwgk/ggqsydw/gsgl/index.html)。街道纹理、流线、服务点位和降雨带均为主题示意。
+首页照片向下滚动时散为细像素，并聚合到右下角头像。点击头像回到个人简介。研究、论文、简历与摄影卡片采用半透明底色，悬停或聚焦时高亮边框。
 
-在研究卡片区的「动效设置」中可切换地图图层或暂停循环动画。开启系统「减少动态效果」时，肖像、地图和研究示意保持静态。摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。
+首页背景展示粤港澳大湾区 11 座城市。海岸及河道参考 [Natural Earth 1:50m 公开地理数据](https://www.naturalearthdata.com/downloads/50m-physical-vectors/)。主干路网及跨江通道参考[大湾区基建地图](https://www.bayarea.gov.hk/en/connectivity/map.html)与[深圳市高速公路资料](https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html)。路网经概化绘制，街巷纹理、业务线路、雨带和服务响应为情景示意。地铁货运图层展示概念情景。
+
+右下角的「查看湾区地图」可切换常态流动、降雨增强、暴雨扰动和雨后恢复。物流包含末端配送、外卖配送、货车运输和地铁货运情景，医疗包含居民就医、跨院转诊和急救转运。暴雨阶段用断点、时钟和双轮廓服务圈呈现中断、延迟和范围收缩。深圳外卖局部图共用相同情景。路网、物流、医疗和降雨图层可单独切换。研究区「动效设置」可暂停全站循环动画。开启系统「减少动态效果」时，可手动比较各静态情景。
+
+摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。

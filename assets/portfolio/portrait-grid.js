@@ -93,7 +93,7 @@
   function makeGlints(data, pitch) {
     const random = seededRandom(13521);
     const glints = [];
-    const attempts = 1050;
+    const attempts = 92;
     for (let i = 0; i < attempts; i++) {
       const col = Math.floor(random() * data.width);
       const row = Math.floor(random() * data.height);
@@ -109,98 +109,83 @@
   }
 
   function portraitCrop(width, height, aspect) {
-    const photoWidth = Math.max(width * 1.34, height * aspect * 1.52);
+    const photoWidth = Math.max(width, height * aspect) * 1.72;
     const photoHeight = photoWidth / aspect;
-    const focusX = width / height < .43 ? .81 : .69;
     return {
-      x: clamp(width * focusX - photoWidth * .635, width - photoWidth, 0),
-      y: clamp(height * .43 - photoHeight * .455, height - photoHeight, 0),
+      x: clamp(width * .50 - photoWidth * .635, width - photoWidth, 0),
+      y: clamp(height * .52 - photoHeight * .438, height - photoHeight, 0),
       width: photoWidth, height: photoHeight
     };
   }
 
-  window.createPortraitGrid = function createPortraitGrid(portrait) {
+  window.createPortraitGrid = function createPortraitGrid(portrait, avatar) {
+    const avatarInk = avatar.getContext("2d");
     let cached;
     let geometry;
 
     function fit(viewWidth, viewHeight, bounds, pixelRatio) {
-      if (!portrait.naturalWidth || !viewWidth || !viewHeight || !bounds?.width) return;
-      const key = [viewWidth, viewHeight, bounds.width, bounds.height, pixelRatio, portrait.currentSrc].join("/");
+      const width = avatar.clientWidth, height = avatar.clientHeight;
+      if (!avatarInk || !portrait.naturalWidth || !viewWidth || !viewHeight || !bounds?.width || !width || !height) return;
+      const key = [viewWidth, viewHeight, bounds.width, bounds.height, width, height, pixelRatio, portrait.currentSrc].join("/");
       if (key === geometry) return;
       geometry = key;
-      // Screen-space pitch keeps the enlarged portrait finer than the former 36-column texture.
-      const tile = Math.max(1, Math.floor(Math.min(2.55, viewWidth / 340) * pixelRatio));
+      const tile = Math.max(1, Math.floor(Math.min(2.35, Math.max(1.4, viewWidth / 420)) * pixelRatio));
       const pitch = tile / pixelRatio;
-      const half = Math.round(viewWidth * pixelRatio / 2) / pixelRatio;
-      const rightWidth = viewWidth - half;
-      const crop = portraitCrop(rightWidth, viewHeight, portrait.naturalWidth / portrait.naturalHeight);
+      const crop = portraitCrop(width, height, portrait.naturalWidth / portrait.naturalHeight);
       try {
-        const zoomed = sample(portrait, rightWidth, viewHeight, pitch, crop);
+        const dockPitch = 1 / pixelRatio;
+        const dock = sample(portrait, width, height, dockPitch, crop);
         const hero = sample(portrait, bounds.width, bounds.height, pitch, {
           x: 0, y: 0, width: bounds.width, height: bounds.height
         });
-        if (!zoomed || !hero) return;
+        if (!dock || !hero) return;
         const mosaic = squareTexture(hero, tile, (r, g, b, col, row) => {
           const x = (col + .5) / hero.width, y = (row + .5) / hero.height;
           const edge = smooth(0, .18, x) * (1 - smooth(.8, 1, x)) * smooth(0, .17, y) * (1 - smooth(.66, 1, y));
           return [r * .78 + 12, g * .80 + 16, b * .74 + 33, .92 * edge];
         });
-        const texture = squareTexture(zoomed, tile, (r, g, b, col) => {
+        const texture = squareTexture(dock, 1, (r, g, b) => {
           const light = lightness(r, g, b);
-          const level = Math.pow(clamp((light - .075) / .62), .85);
-          const [red, green, blue] = blueTones(level);
-          const blend = .23 + .77 * smooth(0, .19, col / zoomed.width);
-          return [red, green, blue, (.40 + level * .60) * blend];
+          const level = Math.pow(clamp((light - .043) / .67), .84);
+          return [...blueTones(level), .54 + level * .46];
         });
-        if (mosaic && texture) {
-          cached = {
-            viewWidth, viewHeight, half, rightWidth, pitch, pixelRatio, crop, mosaic, texture,
-            scatter: makeScatter(hero), glints: makeGlints(zoomed, pitch)
-          };
-        }
+        if (!mosaic || !texture) return;
+        avatar.width = Math.round(width * pixelRatio);
+        avatar.height = Math.round(height * pixelRatio);
+        avatarInk.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        cached = {
+          viewWidth, viewHeight, width, height, pitch, pixelRatio, crop, mosaic, texture,
+          scatter: makeScatter(hero), glints: makeGlints(dock, dockPitch)
+        };
+        avatar.classList.add("has-texture");
       } catch {
-        // A cross-origin image without pixel access should keep the original portrait visible.
         cached = undefined;
+        avatar.classList.remove("has-texture");
       }
     }
 
-    function paintTexture(context, opacity, time, animated) {
-      const { half, rightWidth, viewHeight, pitch, pixelRatio, texture, glints } = cached;
+    function paintAvatar(opacity, time, animated) {
+      const { width, height, pitch, pixelRatio, texture, glints } = cached;
+      avatarInk.clearRect(0, 0, width, height);
       if (opacity <= 0) return;
-      context.save();
-      context.beginPath();
-      context.rect(half, 0, rightWidth, viewHeight);
-      context.clip();
-
-      const wash = context.createLinearGradient(half, 0, half + rightWidth, 0);
-      wash.addColorStop(0, "rgba(12, 36, 58, 0)");
-      wash.addColorStop(.31, "rgba(15, 36, 62, .56)");
-      wash.addColorStop(1, "rgba(12, 29, 50, .72)");
-      context.globalAlpha = opacity;
-      context.fillStyle = wash;
-      context.fillRect(half, 0, rightWidth, viewHeight);
-      context.imageSmoothingEnabled = false;
-      context.drawImage(texture, half, 0, texture.width / pixelRatio, texture.height / pixelRatio);
-
-      if (animated) {
-        context.fillStyle = "#90d1ff";
-        for (const point of glints) {
-          const pulse = smooth(.72, 1, Math.sin(time * point.speed + point.phase));
-          if (!pulse) continue;
-          const x = half + point.x + Math.cos(point.phase + time * .69) * pitch * .29;
-          const y = point.y + Math.sin(point.phase + time * .42) * pitch * .36;
-          context.globalAlpha = opacity * pulse * point.energy * .49;
-          context.fillRect(x, y, pitch * .66, pitch * .66);
-        }
+      avatarInk.globalAlpha = opacity * .86;
+      avatarInk.imageSmoothingEnabled = false;
+      avatarInk.drawImage(texture, 0, 0, texture.width / pixelRatio, texture.height / pixelRatio);
+      if (!animated) return;
+      avatarInk.fillStyle = "#a9d9ff";
+      for (const point of glints) {
+        const pulse = smooth(.79, 1, Math.sin(time * point.speed + point.phase));
+        if (!pulse) continue;
+        avatarInk.globalAlpha = opacity * pulse * point.energy * .55;
+        avatarInk.fillRect(point.x, point.y, Math.max(.65, pitch * .58), Math.max(.65, pitch * .58));
       }
-      context.restore();
     }
 
-    function paint(context, bounds, progress, time, opacity, reduced) {
-      if (!cached || progress <= 0) return;
-      const { viewWidth, viewHeight, half, pitch, pixelRatio, crop, mosaic, scatter } = cached;
-      const landing = reduced ? 1 : smooth(.59, .98, progress);
-      paintTexture(context, .54 * opacity * landing, time, !reduced);
+    function paint(context, bounds, target, progress, time, reduced) {
+      if (!cached || !target || progress <= 0) return;
+      const { viewWidth, viewHeight, pitch, pixelRatio, crop, mosaic, scatter } = cached;
+      const landing = reduced ? 1 : smooth(.52, .98, progress);
+      paintAvatar(reduced ? 1 : smooth(.65, .99, progress), time, !reduced);
       if (reduced || progress >= .98) return;
 
       const mosaicOpacity = smooth(.015, .22, progress) * (1 - smooth(.21, .47, progress));
@@ -210,9 +195,9 @@
         context.drawImage(mosaic, bounds.left, bounds.top, mosaic.width / pixelRatio, mosaic.height / pixelRatio);
       }
 
-      const spread = smooth(.17, .62, progress);
+      const spread = smooth(.15, .54, progress);
       const sweep = Math.sin(Math.PI * spread);
-      const visible = smooth(.105, .34, progress) * (1 - smooth(.64, .98, progress));
+      const visible = smooth(.105, .34, progress) * (1 - smooth(.72, 1, progress));
       for (const point of scatter) {
         const alpha = point.opacity * visible;
         if (alpha < .013) continue;
@@ -220,8 +205,8 @@
         const fromY = bounds.top + point.y * bounds.height;
         const middleX = mix(fromX, point.fieldX * viewWidth, spread) + sweep * Math.cos(point.phase) * 91;
         const middleY = mix(fromY, point.fieldY * viewHeight, spread) + sweep * Math.sin(point.phase) * 71;
-        const targetX = half + crop.x + point.x * crop.width;
-        const targetY = crop.y + point.y * crop.height;
+        const targetX = target.left + clamp(crop.x + point.x * crop.width, 0, target.width);
+        const targetY = target.top + clamp(crop.y + point.y * crop.height, 0, target.height);
         const x = mix(middleX, targetX, landing) + spread * (1 - landing) * Math.sin(time + point.phase) * 6;
         const y = mix(middleY, targetY, landing);
         const size = pitch * point.size;

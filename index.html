@@ -13,18 +13,20 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css?v=ec9272865b53">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=b9cad3e66091">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js?v=ec9272865b53"></script>
-  <script defer src="./assets/portfolio/bay-area-scene.js?v=ec9272865b53"></script>
-  <script defer src="./assets/portfolio/portrait-grid.js?v=ec9272865b53"></script>
-  <script defer src="./assets/portfolio/scene.js?v=ec9272865b53"></script>
-  <script defer src="./assets/portfolio/research-scenes.js?v=ec9272865b53"></script>
+  <script defer src="./assets/portfolio/site.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/bay-area-geography.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/bay-area-flows.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/portrait-grid.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/scene.js?v=b9cad3e66091"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=b9cad3e66091"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -89,9 +91,8 @@
         <details class="research-display" data-motion-settings hidden>
     <summary class="button button-small button-quiet"><span data-copy="zh">动效设置</span><span lang="en" data-copy="en">Motion settings</span></summary>
     <div class="research-display-panel">
-      <p id="background-legend"><span data-copy="zh">粤港澳大湾区 · 广深走廊示意</span><span lang="en" data-copy="en">Greater Bay Area · Guangzhou–Shenzhen corridor</span></p>
-      <div class="landscape-layers" role="group" aria-labelledby="background-legend">
-        <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="mobility" aria-pressed="true"><span data-copy="zh">人群流动</span><span lang="en" data-copy="en">Human mobility</span></button><button type="button" data-bay-layer="poi" aria-pressed="true"><span data-copy="zh">服务点位</span><span lang="en" data-copy="en">Service POIs</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
+      <div class="landscape-layers" role="group" aria-label="湾区图层" data-aria-label-zh="湾区图层" data-aria-label-en="Bay Area layers">
+        <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="logistics" aria-pressed="true"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Urban logistics</span></button><button type="button" data-bay-layer="healthcare" aria-pressed="true"><span data-copy="zh">医疗出行</span><span lang="en" data-copy="en">Healthcare travel</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
       </div>
       <button class="button button-small button-quiet research-motion" type="button" data-research-motion aria-controls="research-projects" hidden>
         <span data-motion-pause><span data-copy="zh">暂停循环动画</span><span lang="en" data-copy="en">Pause animations</span></span>
@@ -482,6 +483,44 @@
     </li></ul>
   </section>
     </main>
+    <div class="atlas-dock" data-atlas-dock hidden inert>
+    <button type="button" class="atlas-open" data-atlas-open aria-haspopup="dialog" aria-controls="bay-area-map">
+      <span class="atlas-open-title"><span data-copy="zh">查看湾区地图</span><span lang="en" data-copy="en">Explore Bay Area map</span></span>
+      <span class="atlas-dock-phase" aria-hidden="true"><span data-atlas-phase="0"><span data-copy="zh">常态流动</span><span lang="en" data-copy="en">Normal flow</span></span><span data-atlas-phase="1" hidden><span data-copy="zh">降雨增强</span><span lang="en" data-copy="en">Rain intensifies</span></span><span data-atlas-phase="2" hidden><span data-copy="zh">暴雨扰动</span><span lang="en" data-copy="en">Rain disruption</span></span><span data-atlas-phase="3" hidden><span data-copy="zh">雨后恢复</span><span lang="en" data-copy="en">Recovery</span></span></span>
+    </button>
+    <a class="atlas-portrait" href="#about" aria-label="回到个人简介" data-aria-label-zh="回到个人简介" data-aria-label-en="Back to profile">
+      <canvas data-portrait-dock aria-hidden="true"></canvas><img src="./assets/portfolio/media/linzhen-yang-portrait-casual-small.webp" alt="" width="48" height="48" loading="lazy">
+    </a>
+  </div>
+  <dialog class="atlas-explorer" id="bay-area-map" data-atlas-explorer aria-labelledby="atlas-title" aria-describedby="atlas-note">
+    <div class="atlas-panel">
+      <div class="atlas-heading">
+        <h2 id="atlas-title"><span data-copy="zh">大湾区交通与服务网络</span><span lang="en" data-copy="en">Bay Area transport and services</span></h2>
+        <button class="icon-button" type="button" data-atlas-close aria-label="关闭地图" data-aria-label-zh="关闭地图" data-aria-label-en="Close map" autofocus>×</button>
+      </div>
+      <div class="atlas-timeline" role="group" aria-label="降雨情景" data-aria-label-zh="降雨情景" data-aria-label-en="Rainfall sequence">
+        <button type="button" data-atlas-stage="0" aria-pressed="false"><span data-copy="zh">常态流动</span><span lang="en" data-copy="en">Normal flow</span></button><button type="button" data-atlas-stage="1" aria-pressed="false"><span data-copy="zh">降雨增强</span><span lang="en" data-copy="en">Rain intensifies</span></button><button type="button" data-atlas-stage="2" aria-pressed="false"><span data-copy="zh">暴雨扰动</span><span lang="en" data-copy="en">Rain disruption</span></button><button type="button" data-atlas-stage="3" aria-pressed="false"><span data-copy="zh">雨后恢复</span><span lang="en" data-copy="en">Recovery</span></button>
+        <button type="button" data-atlas-auto aria-pressed="true"><span data-copy="zh">自动循环</span><span lang="en" data-copy="en">Auto cycle</span></button>
+      </div>
+      <p class="atlas-explanation"><span data-atlas-phase="0"><span data-copy="zh">包裹、外卖和货运沿路网流动，就医与转诊连接社区和医院。</span><span lang="en" data-copy="en">Freight and deliveries move across the network while care trips connect communities and hospitals.</span></span><span data-atlas-phase="1" hidden><span data-copy="zh">雨带推进，部分路线开始减速，服务范围缩小。</span><span lang="en" data-copy="en">As the rain band moves, some trips slow and service areas begin to contract.</span></span><span data-atlas-phase="2" hidden><span data-copy="zh">路线出现断点与延迟。实线服务圈向内收缩，虚线标记常态范围。</span><span lang="en" data-copy="en">Some links break and trips slow. The solid rings contract within the dashed normal-service areas.</span></span><span data-atlas-phase="3" hidden><span data-copy="zh">受阻路线逐步恢复通行，服务圈向外扩展。</span><span lang="en" data-copy="en">Disrupted links gradually reopen, and service areas expand.</span></span></p>
+      <div class="landscape-layers atlas-layers" role="group" aria-label="湾区图层" data-aria-label-zh="湾区图层" data-aria-label-en="Bay Area layers">
+        <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="logistics" aria-pressed="true"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Urban logistics</span></button><button type="button" data-bay-layer="healthcare" aria-pressed="true"><span data-copy="zh">医疗出行</span><span lang="en" data-copy="en">Healthcare travel</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
+      </div>
+    </div>
+    <details class="atlas-legend" data-atlas-legend open>
+      <summary><span data-copy="zh">线路与雨情图例</span><span lang="en" data-copy="en">Routes and rainfall key</span></summary>
+      <div class="atlas-legend-content">
+        <div class="atlas-legend-group"><h3><span data-copy="zh">物流</span><span lang="en" data-copy="en">Logistics</span></h3><ul><li data-atlas-key="parcel"><span data-copy="zh">末端配送</span><span lang="en" data-copy="en">Last-mile parcels</span></li><li data-atlas-key="delivery"><span data-copy="zh">外卖配送</span><span lang="en" data-copy="en">Food delivery</span></li><li data-atlas-key="truck"><span data-copy="zh">货车运输</span><span lang="en" data-copy="en">Truck freight</span></li><li data-atlas-key="rail"><span data-copy="zh">地铁货运情景</span><span lang="en" data-copy="en">Metro freight scenario</span></li></ul></div><div class="atlas-legend-group"><h3><span data-copy="zh">医疗</span><span lang="en" data-copy="en">Healthcare</span></h3><ul><li data-atlas-key="visit"><span data-copy="zh">居民就医</span><span lang="en" data-copy="en">Hospital visits</span></li><li data-atlas-key="referral"><span data-copy="zh">跨院转诊</span><span lang="en" data-copy="en">Hospital referrals</span></li><li data-atlas-key="emergency"><span data-copy="zh">急救转运</span><span lang="en" data-copy="en">Emergency transport</span></li></ul></div>
+        <ul class="atlas-impact-key"><li data-atlas-effect="interrupt"><b aria-hidden="true">×</b><span data-copy="zh">中断</span><span lang="en" data-copy="en">Interrupted</span></li><li data-atlas-effect="delay"><b aria-hidden="true">◷</b><span data-copy="zh">延迟</span><span lang="en" data-copy="en">Delays</span></li><li data-atlas-effect="shrink"><b aria-hidden="true">◎</b><span data-copy="zh">范围收缩</span><span lang="en" data-copy="en">Reduced reach</span></li></ul>
+        <p id="atlas-note"><span data-copy="zh">路线与暴雨响应为情景示意。</span><span lang="en" data-copy="en">Routes and rainfall responses are illustrative.</span></p>
+        <a href="https://www.bayarea.gov.hk/en/connectivity/map.html"><span data-copy="zh">主干路网参考</span><span lang="en" data-copy="en">Road network reference</span></a>
+      </div>
+    </details>
+    <figure class="atlas-delivery" data-atlas-delivery>
+      <figcaption><span data-copy="zh">深圳外卖配送 · 放大</span><span lang="en" data-copy="en">Shenzhen food delivery · detail</span></figcaption>
+      <canvas data-atlas-delivery-canvas width="310" height="155" aria-hidden="true"></canvas>
+    </figure>
+  </dialog>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="footer-name"><span data-copy="zh">杨林臻</span><span lang="en" data-copy="en">Linzhen Yang</span></span>
