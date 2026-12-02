@@ -13,15 +13,17 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=16cb76f252ee">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js"></script>
-  <script defer src="./assets/portfolio/scene.js"></script>
+  <script defer src="./assets/portfolio/site.js?v=16cb76f252ee"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=16cb76f252ee"></script>
+  <script defer src="./assets/portfolio/scene.js?v=16cb76f252ee"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=16cb76f252ee"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -74,20 +76,40 @@
       <section class="wrap home-section" id="research" data-filter-group aria-labelledby="research-heading">
     <div class="section-heading">
       <h2 id="research-heading"><span data-copy="zh">研究项目</span><span lang="en" data-copy="en">Research projects</span></h2>
-      <div class="filter-bar" role="group" aria-label="按研究方向筛选" data-aria-label-zh="按研究方向筛选" data-aria-label-en="Filter projects by topic" data-enhanced>
-        <button type="button" data-filter="all" aria-pressed="true"><span data-copy="zh">全部</span><span lang="en" data-copy="en">All</span></button>
-        <button type="button" data-filter="health" aria-pressed="false"><span data-copy="zh">医疗服务</span><span lang="en" data-copy="en">Healthcare</span></button>
-        <button type="button" data-filter="logistics" aria-pressed="false"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Logistics</span></button>
-        <button type="button" data-filter="resilience" aria-pressed="false"><span data-copy="zh">城市韧性</span><span lang="en" data-copy="en">Urban resilience</span></button>
-        <button type="button" data-filter="tool" aria-pressed="false"><span data-copy="zh">研究工具</span><span lang="en" data-copy="en">Research tools</span></button>
-        <button type="button" data-filter="mobility" aria-pressed="false"><span data-copy="zh">主动出行</span><span lang="en" data-copy="en">Active mobility</span></button>
+      <div class="research-controls">
+        <div class="filter-bar" role="group" aria-label="按研究方向筛选" data-aria-label-zh="按研究方向筛选" data-aria-label-en="Filter projects by topic" data-enhanced>
+          <button type="button" data-filter="all" aria-pressed="true"><span data-copy="zh">全部</span><span lang="en" data-copy="en">All</span></button>
+          <button type="button" data-filter="health" aria-pressed="false"><span data-copy="zh">医疗服务</span><span lang="en" data-copy="en">Healthcare</span></button>
+          <button type="button" data-filter="logistics" aria-pressed="false"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Logistics</span></button>
+          <button type="button" data-filter="resilience" aria-pressed="false"><span data-copy="zh">城市韧性</span><span lang="en" data-copy="en">Urban resilience</span></button>
+          <button type="button" data-filter="tool" aria-pressed="false"><span data-copy="zh">研究工具</span><span lang="en" data-copy="en">Research tools</span></button>
+          <button type="button" data-filter="mobility" aria-pressed="false"><span data-copy="zh">主动出行</span><span lang="en" data-copy="en">Active mobility</span></button>
+        </div>
+        <details class="research-display" data-motion-settings hidden>
+    <summary class="button button-small button-quiet"><span data-copy="zh">动效设置</span><span lang="en" data-copy="en">Motion settings</span></summary>
+    <div class="research-display-panel">
+      <p id="background-legend"><span data-copy="zh">粤港澳大湾区 · 研究主题示意</span><span lang="en" data-copy="en">Greater Bay Area · Research illustration</span></p>
+      <div class="landscape-layers" role="group" aria-labelledby="background-legend">
+        <button type="button" data-bay-layer="mobility" aria-pressed="true"><span data-copy="zh">人群流动</span><span lang="en" data-copy="en">Human mobility</span></button><button type="button" data-bay-layer="poi" aria-pressed="true"><span data-copy="zh">服务点位</span><span lang="en" data-copy="en">Service POIs</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
+      </div>
+      <button class="button button-small button-quiet research-motion" type="button" data-research-motion aria-controls="research-projects" hidden>
+        <span data-motion-pause><span data-copy="zh">暂停循环动画</span><span lang="en" data-copy="en">Pause animations</span></span>
+        <span data-motion-play hidden><span data-copy="zh">播放循环动画</span><span lang="en" data-copy="en">Play animations</span></span>
+      </button>
+    </div>
+  </details>
       </div>
     </div>
-    <div class="project-grid">
+    <div class="project-grid" id="research-projects">
       <article class="project-card" data-filter-item="health" data-reveal>
     <a href="./research/healthcare-service-continuity/" class="project-link" aria-labelledby="title-healthcare-service-continuity" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/healthcare-continuity.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="healthcare-service-continuity" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">常规就医</span><span lang="en" data-copy="en">Routine care</span></li><li><span data-copy="zh">洪涝中断</span><span lang="en" data-copy="en">Disruption</span></li><li><span data-copy="zh">服务接续</span><span lang="en" data-copy="en">Continuity</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">博士研究 · 进行中</span><span lang="en" data-copy="en">Doctoral research · Ongoing</span></p>
@@ -101,6 +123,11 @@
     <a href="./research/prd-logistics-flood-risk/" class="project-link" aria-labelledby="title-prd-logistics-flood-risk" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/paper-logistics-workflow.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="prd-logistics-flood-risk" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">情景降雨</span><span lang="en" data-copy="en">Rainfall</span></li><li><span data-copy="zh">地表积水</span><span lang="en" data-copy="en">Inundation</span></li><li><span data-copy="zh">设施暴露</span><span lang="en" data-copy="en">Exposure</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">论文 · 已发表</span><span lang="en" data-copy="en">Journal article · Published</span></p>
@@ -114,6 +141,11 @@
     <a href="./research/floodplain-social-vulnerability/" class="project-link" aria-labelledby="title-floodplain-social-vulnerability" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/paper-floodplain.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="floodplain-social-vulnerability" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">洪泛区</span><span lang="en" data-copy="en">Floodplain</span></li><li><span data-copy="zh">人口叠置</span><span lang="en" data-copy="en">Population</span></li><li><span data-copy="zh">脆弱性分析</span><span lang="en" data-copy="en">Vulnerability</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">论文 · 已发表</span><span lang="en" data-copy="en">Journal article · Published</span></p>
@@ -127,6 +159,11 @@
     <a href="./research/shenzhen-healthcare-mobility/" class="project-link" aria-labelledby="title-shenzhen-healthcare-mobility" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/healthcare-mobility.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="shenzhen-healthcare-mobility" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">灾前</span><span lang="en" data-copy="en">Before</span></li><li><span data-copy="zh">灾中</span><span lang="en" data-copy="en">During</span></li><li><span data-copy="zh">灾后</span><span lang="en" data-copy="en">After</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">实证研究 · 进行中</span><span lang="en" data-copy="en">Empirical study · Ongoing</span></p>
@@ -140,6 +177,11 @@
     <a href="./research/knowledge-grounded-healthcare-od/" class="project-link" aria-labelledby="title-knowledge-grounded-healthcare-od" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/paper-healthcare-od.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="knowledge-grounded-healthcare-od" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">检索证据</span><span lang="en" data-copy="en">Evidence</span></li><li><span data-copy="zh">行为推理</span><span lang="en" data-copy="en">Reasoning</span></li><li><span data-copy="zh">概率校准</span><span lang="en" data-copy="en">Calibration</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">预印本 · arXiv</span><span lang="en" data-copy="en">Preprint · arXiv</span></p>
@@ -153,6 +195,11 @@
     <a href="./research/shenzhen-last-mile-delivery/" class="project-link" aria-labelledby="title-shenzhen-last-mile-delivery" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/last-mile.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="shenzhen-last-mile-delivery" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">日常配送</span><span lang="en" data-copy="en">Delivery</span></li><li><span data-copy="zh">网点减损</span><span lang="en" data-copy="en">Disruption</span></li><li><span data-copy="zh">需求再分配</span><span lang="en" data-copy="en">Reallocation</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">网络建模 · 进行中</span><span lang="en" data-copy="en">Network modeling · Ongoing</span></p>
@@ -166,6 +213,11 @@
     <a href="./research/urban-resilience-indicators/" class="project-link" aria-labelledby="title-urban-resilience-indicators" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/resilience-indicators.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="urban-resilience-indicators" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">政策条款</span><span lang="en" data-copy="en">Policy clauses</span></li><li><span data-copy="zh">提取证据</span><span lang="en" data-copy="en">Evidence</span></li><li><span data-copy="zh">指标核验</span><span lang="en" data-copy="en">Verification</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">指标构建 · 进行中</span><span lang="en" data-copy="en">Indicator development · Ongoing</span></p>
@@ -179,6 +231,11 @@
     <a href="./research/shenzhen-jogging-mobility/" class="project-link" aria-labelledby="title-shenzhen-jogging-mobility" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/paper-jogging-focus.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="shenzhen-jogging-mobility" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">GPS 轨迹</span><span lang="en" data-copy="en">GPS tracks</span></li><li><span data-copy="zh">匹配路段</span><span lang="en" data-copy="en">Street match</span></li><li><span data-copy="zh">次数与速度</span><span lang="en" data-copy="en">Volume &amp; speed</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">合作论文 · 已发表</span><span lang="en" data-copy="en">Coauthored journal article · Published</span></p>
@@ -192,6 +249,11 @@
     <a href="./research/shenzhen-flood-workbench/" class="project-link" aria-labelledby="title-shenzhen-flood-workbench" data-site-page>
       <div class="project-cover">
         <img src="./assets/portfolio/media/flood-workbench.webp" width="1200" height="640" alt="" loading="lazy" decoding="async">
+        <div class="project-concept" data-project-concept="shenzhen-flood-workbench" hidden>
+          <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Concept illustration</span></span>
+          <canvas width="720" height="384" aria-hidden="true"></canvas>
+          <ol class="concept-stages" role="list"><li><span data-copy="zh">载入图层</span><span lang="en" data-copy="en">Layers</span></li><li><span data-copy="zh">积水回放</span><span lang="en" data-copy="en">Playback</span></li><li><span data-copy="zh">查询暴露</span><span lang="en" data-copy="en">Query exposure</span></li></ol>
+        </div>
       </div>
       <div class="project-card-body">
         <p class="project-status"><span data-copy="zh">研究工具 · 原型</span><span lang="en" data-copy="en">Research tool · Prototype</span></p>

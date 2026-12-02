@@ -10,7 +10,8 @@
 | --- | --- |
 | 姓名、自我介绍和研究方向 | `name`、`discipline`、`intro`、`role` |
 | 研究摘要和正文 | `projects[].summary`、`overview`、`approach` |
-| 研究焦点图 | `projects[].cover`。用于首页卡片和研究页顶部。可设置 `thumb` 使用独立缩略图、`full` 使用灯箱原图，或设置 `fit: "contain"` 完整显示焦点图。 |
+| 首页研究动图 | `projects[].conceptStages` 填写三个中英文阶段名称。与项目 ID 对应的图形和过渡在 `assets/portfolio/research-scenes.js` 中绘制。 |
+| 研究焦点图 | `projects[].cover`。用于研究页顶部和首页卡片的静态备用图。可设置 `thumb` 使用独立缩略图、`full` 使用灯箱原图，或设置 `fit: "contain"` 完整显示焦点图。 |
 | 项目图组和视频 | `projects[].media`。图片用 `type: "image"`，视频用 `type: "video"`。按展示顺序排列。 |
 | 交互式技术路线 | `projects[].workflow`。每步填写 `title` 和 `detail`。 |
 | 研究拓展段落 | `projects[].sections`。每项含 `title` 与 `paragraphs`，段落可包含中英文。 |
@@ -70,4 +71,6 @@ python3 -m http.server 8080
 
 论文图件的来源和许可见对应项目页面的图注与链接。
 
-首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/scene.js` 从这张图抽取颜色生成像素，向下滚动时扩散为背景粒子。访客开启系统「减少动态效果」时，肖像和背景保持静态。摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。
+首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/scene.js` 从这张图抽取颜色生成像素。向下滚动时像素先散开，再在底板右侧聚成蓝色网格肖像。左侧大湾区概念地图共享这一透明度，地图由 `assets/portfolio/bay-area-scene.js` 绘制，轮廓和城市位置参考[香港教育局大湾区地图](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/info_sheet_16-GBA-eng.pdf#page=1)。流线、服务点位和降雨波带用于说明研究主题。
+
+在研究卡片区的「动效设置」中可切换地图图层或暂停循环动画。开启系统「减少动态效果」时，肖像、地图和研究示意保持静态。摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。

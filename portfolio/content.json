@@ -60,6 +60,11 @@
   "projects": [
     {
       "id": "healthcare-service-continuity",
+      "conceptStages": [
+        { "zh": "常规就医", "en": "Routine care" },
+        { "zh": "洪涝中断", "en": "Disruption" },
+        { "zh": "服务接续", "en": "Continuity" }
+      ],
       "category": "health",
       "status": {
         "zh": "博士研究 · 进行中",
@@ -111,6 +116,11 @@
     },
     {
       "id": "prd-logistics-flood-risk",
+      "conceptStages": [
+        { "zh": "情景降雨", "en": "Rainfall" },
+        { "zh": "地表积水", "en": "Inundation" },
+        { "zh": "设施暴露", "en": "Exposure" }
+      ],
       "category": "logistics",
       "status": {
         "zh": "论文 · 已发表",
@@ -254,6 +264,11 @@
     },
     {
       "id": "floodplain-social-vulnerability",
+      "conceptStages": [
+        { "zh": "洪泛区", "en": "Floodplain" },
+        { "zh": "人口叠置", "en": "Population" },
+        { "zh": "脆弱性分析", "en": "Vulnerability" }
+      ],
       "category": "resilience",
       "status": {
         "zh": "论文 · 已发表",
@@ -324,6 +339,11 @@
     },
     {
       "id": "shenzhen-healthcare-mobility",
+      "conceptStages": [
+        { "zh": "灾前", "en": "Before" },
+        { "zh": "灾中", "en": "During" },
+        { "zh": "灾后", "en": "After" }
+      ],
       "category": "health",
       "status": {
         "zh": "实证研究 · 进行中",
@@ -373,6 +393,11 @@
     },
     {
       "id": "knowledge-grounded-healthcare-od",
+      "conceptStages": [
+        { "zh": "检索证据", "en": "Evidence" },
+        { "zh": "行为推理", "en": "Reasoning" },
+        { "zh": "概率校准", "en": "Calibration" }
+      ],
       "category": "health",
       "status": {
         "zh": "预印本 · arXiv",
@@ -446,6 +471,11 @@
     },
     {
       "id": "shenzhen-last-mile-delivery",
+      "conceptStages": [
+        { "zh": "日常配送", "en": "Delivery" },
+        { "zh": "网点减损", "en": "Disruption" },
+        { "zh": "需求再分配", "en": "Reallocation" }
+      ],
       "category": "logistics",
       "status": {
         "zh": "网络建模 · 进行中",
@@ -494,6 +524,11 @@
     },
     {
       "id": "urban-resilience-indicators",
+      "conceptStages": [
+        { "zh": "政策条款", "en": "Policy clauses" },
+        { "zh": "提取证据", "en": "Evidence" },
+        { "zh": "指标核验", "en": "Verification" }
+      ],
       "category": "resilience",
       "status": {
         "zh": "指标构建 · 进行中",
@@ -545,6 +580,11 @@
     },
     {
       "id": "shenzhen-jogging-mobility",
+      "conceptStages": [
+        { "zh": "GPS 轨迹", "en": "GPS tracks" },
+        { "zh": "匹配路段", "en": "Street match" },
+        { "zh": "次数与速度", "en": "Volume & speed" }
+      ],
       "category": "mobility",
       "status": {
         "zh": "合作论文 · 已发表",
@@ -638,6 +678,11 @@
     },
     {
       "id": "shenzhen-flood-workbench",
+      "conceptStages": [
+        { "zh": "载入图层", "en": "Layers" },
+        { "zh": "积水回放", "en": "Playback" },
+        { "zh": "查询暴露", "en": "Query exposure" }
+      ],
       "category": "tool",
       "status": {
         "zh": "研究工具 · 原型",
