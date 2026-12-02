@@ -13,15 +13,15 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/paper-logistics-workflow.webp">
   <title>珠三角物流设施的暴雨内涝风险 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=6d64569cb301">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=6d64569cb301"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=6d64569cb301"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -59,6 +59,21 @@
         <h1><span data-copy="zh">珠三角物流设施的暴雨内涝风险</span><span lang="en" data-copy="en">Flood risk to logistics facilities in the Pearl River Delta</span></h1>
         <p class="project-deck"><span data-copy="zh">模拟多种降雨历时与重现期下的积水过程，识别物流设施的风险变化和空间热点。</span><span lang="en" data-copy="en">Simulating inundation across storm durations and return periods to characterize changing risk and spatial hotspots for logistics facilities.</span></p>
       </div>
+      <section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
+    <div class="explainer-heading">
+      <h2 id="explainer-heading"><span data-copy="zh">一分钟科普</span><span lang="en" data-copy="en">Research in a minute</span></h2>
+      <p class="explainer-meta"><span data-copy="zh">58 秒 · 中英文字幕</span><span lang="en" data-copy="en">58 sec · Chinese and English subtitles</span></p>
+    </div>
+    <figure class="video-figure">
+    <video controls preload="none" playsinline aria-label="一场暴雨，会淹到哪些物流设施？" data-aria-label-zh="一场暴雨，会淹到哪些物流设施？" data-aria-label-en="Which logistics facilities flood in an extreme storm?" poster="../../assets/portfolio/video/logistics-poster.webp">
+      <source src="../../assets/portfolio/video/logistics-explainer.mp4" type="video/mp4">
+      <track kind="subtitles" src="../../assets/portfolio/video/logistics-zh.vtt" srclang="zh-CN" label="中文">
+      <track kind="subtitles" src="../../assets/portfolio/video/logistics-en.vtt" srclang="en" label="English">
+      <a href="../../assets/portfolio/video/logistics-explainer.mp4"><span data-copy="zh">一场暴雨，会淹到哪些物流设施？</span><span lang="en" data-copy="en">Which logistics facilities flood in an extreme storm?</span></a>
+    </video>
+    <figcaption><span data-copy="zh">一场暴雨，会淹到哪些物流设施？</span><span lang="en" data-copy="en">Which logistics facilities flood in an extreme storm?</span></figcaption>
+  </figure>
+  </section>
       <div data-gallery>
         <figure class="focus-image contain-photo">
     <a class="photo-link" href="../../assets/portfolio/media/paper-logistics-workflow.webp" data-photo>
@@ -71,11 +86,12 @@
       <div class="project-layout">
         <aside class="project-outline">
           <nav aria-label="项目内容" data-aria-label-zh="项目内容" data-aria-label-en="On this page">
+            <a href="#explainer" data-nav="explainer"><span data-copy="zh">科普视频</span><span lang="en" data-copy="en">Research video</span></a>
             <a href="#question" data-nav="question"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></a>
             <a href="#approach" data-nav="approach"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></a>
             <a href="#workflow" data-nav="workflow"><span data-copy="zh">技术路线</span><span lang="en" data-copy="en">Workflow</span></a>
             <a href="#section-1" data-nav="section-1"><span data-copy="zh">关键结论</span><span lang="en" data-copy="en">Key findings</span></a>
-            <a href="#media" data-nav="media"><span data-copy="zh">图文与视频</span><span lang="en" data-copy="en">Figures and video</span></a>
+            <a href="#media" data-nav="media"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></a>
             <a href="#references" data-nav="references"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></a>
           </nav>
         </aside>
@@ -116,7 +132,7 @@
 
           </section>
           <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
-            <h2 id="media-heading"><span data-copy="zh">研究图文与视频</span><span lang="en" data-copy="en">Research figures and video</span></h2>
+            <h2 id="media-heading"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></h2>
             <div class="photo-grid project-media-grid" data-gallery><figure class="photo-figure contain-photo">
     <a class="photo-link" href="../../assets/portfolio/media/paper-logistics-result.webp" data-photo>
       <img src="../../assets/portfolio/media/paper-logistics-result.webp" alt="100 年一遇、180 分钟情景下，约五分之一的物流设施模拟积水超过 300 毫米" data-alt-zh="100 年一遇、180 分钟情景下，约五分之一的物流设施模拟积水超过 300 毫米" data-alt-en="About one fifth of facilities exceed 300 mm of modeled inundation after 180 minutes in the 100-year scenario" loading="lazy" decoding="async">

@@ -116,6 +116,30 @@
     },
     {
       "id": "prd-logistics-flood-risk",
+      "explainer": {
+        "src": "assets/portfolio/video/logistics-explainer.mp4",
+        "mime": "video/mp4",
+        "poster": "assets/portfolio/video/logistics-poster.webp",
+        "seconds": 58,
+        "title": {
+          "zh": "一场暴雨，会淹到哪些物流设施？",
+          "en": "Which logistics facilities flood in an extreme storm?"
+        },
+        "captions": [
+          {
+            "src": "assets/portfolio/video/logistics-zh.vtt",
+            "language": "zh-CN",
+            "title": "中文",
+            "kind": "subtitles"
+          },
+          {
+            "src": "assets/portfolio/video/logistics-en.vtt",
+            "language": "en",
+            "title": "English",
+            "kind": "subtitles"
+          }
+        ]
+      },
       "conceptStages": [
         { "zh": "情景降雨", "en": "Rainfall" },
         { "zh": "地表积水", "en": "Inundation" },
@@ -264,6 +288,30 @@
     },
     {
       "id": "floodplain-social-vulnerability",
+      "explainer": {
+        "src": "assets/portfolio/video/floodplain-explainer.mp4",
+        "mime": "video/mp4",
+        "poster": "assets/portfolio/video/floodplain-poster.webp",
+        "seconds": 58,
+        "title": {
+          "zh": "谁住在洪泛区？",
+          "en": "Who lives on China's floodplains?"
+        },
+        "captions": [
+          {
+            "src": "assets/portfolio/video/floodplain-zh.vtt",
+            "language": "zh-CN",
+            "title": "中文",
+            "kind": "subtitles"
+          },
+          {
+            "src": "assets/portfolio/video/floodplain-en.vtt",
+            "language": "en",
+            "title": "English",
+            "kind": "subtitles"
+          }
+        ]
+      },
       "conceptStages": [
         { "zh": "洪泛区", "en": "Floodplain" },
         { "zh": "人口叠置", "en": "Population" },
@@ -393,6 +441,30 @@
     },
     {
       "id": "knowledge-grounded-healthcare-od",
+      "explainer": {
+        "src": "assets/portfolio/video/healthcare-explainer.mp4",
+        "mime": "video/mp4",
+        "poster": "assets/portfolio/video/healthcare-poster.webp",
+        "seconds": 58,
+        "title": {
+          "zh": "居民就医，会选哪家医院？",
+          "en": "How do people choose a hospital in Shenzhen?"
+        },
+        "captions": [
+          {
+            "src": "assets/portfolio/video/healthcare-zh.vtt",
+            "language": "zh-CN",
+            "title": "中文",
+            "kind": "subtitles"
+          },
+          {
+            "src": "assets/portfolio/video/healthcare-en.vtt",
+            "language": "en",
+            "title": "English",
+            "kind": "subtitles"
+          }
+        ]
+      },
       "conceptStages": [
         { "zh": "检索证据", "en": "Evidence" },
         { "zh": "行为推理", "en": "Reasoning" },

@@ -13,15 +13,15 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/paper-healthcare-od.webp">
   <title>知识引导的就医出行预测 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=6d64569cb301">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=6d64569cb301"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=6d64569cb301"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -59,6 +59,21 @@
         <h1><span data-copy="zh">知识引导的就医出行预测</span><span lang="en" data-copy="en">Knowledge-grounded healthcare OD prediction</span></h1>
         <p class="project-deck"><span data-copy="zh">以城市知识图谱和行为推理预测居民选择医疗机构的概率。</span><span lang="en" data-copy="en">Using an urban knowledge graph and behavioral reasoning to predict the probability of choosing a healthcare destination.</span></p>
       </div>
+      <section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
+    <div class="explainer-heading">
+      <h2 id="explainer-heading"><span data-copy="zh">一分钟科普</span><span lang="en" data-copy="en">Research in a minute</span></h2>
+      <p class="explainer-meta"><span data-copy="zh">58 秒 · 中英文字幕</span><span lang="en" data-copy="en">58 sec · Chinese and English subtitles</span></p>
+    </div>
+    <figure class="video-figure">
+    <video controls preload="none" playsinline aria-label="居民就医，会选哪家医院？" data-aria-label-zh="居民就医，会选哪家医院？" data-aria-label-en="How do people choose a hospital in Shenzhen?" poster="../../assets/portfolio/video/healthcare-poster.webp">
+      <source src="../../assets/portfolio/video/healthcare-explainer.mp4" type="video/mp4">
+      <track kind="subtitles" src="../../assets/portfolio/video/healthcare-zh.vtt" srclang="zh-CN" label="中文">
+      <track kind="subtitles" src="../../assets/portfolio/video/healthcare-en.vtt" srclang="en" label="English">
+      <a href="../../assets/portfolio/video/healthcare-explainer.mp4"><span data-copy="zh">居民就医，会选哪家医院？</span><span lang="en" data-copy="en">How do people choose a hospital in Shenzhen?</span></a>
+    </video>
+    <figcaption><span data-copy="zh">居民就医，会选哪家医院？</span><span lang="en" data-copy="en">How do people choose a hospital in Shenzhen?</span></figcaption>
+  </figure>
+  </section>
       <div data-gallery>
         <figure class="focus-image contain-photo">
     <a class="photo-link" href="../../assets/portfolio/media/paper-healthcare-od.webp" data-photo>
@@ -71,10 +86,10 @@
       <div class="project-layout">
         <aside class="project-outline">
           <nav aria-label="项目内容" data-aria-label-zh="项目内容" data-aria-label-en="On this page">
+            <a href="#explainer" data-nav="explainer"><span data-copy="zh">科普视频</span><span lang="en" data-copy="en">Research video</span></a>
             <a href="#question" data-nav="question"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></a>
             <a href="#approach" data-nav="approach"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></a>
             <a href="#section-1" data-nav="section-1"><span data-copy="zh">深圳测试</span><span lang="en" data-copy="en">Shenzhen evaluation</span></a>
-            <a href="#media" data-nav="media"><span data-copy="zh">图文与视频</span><span lang="en" data-copy="en">Figures and video</span></a>
             <a href="#references" data-nav="references"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></a>
           </nav>
         </aside>
@@ -94,13 +109,7 @@
             <p><span data-copy="zh">预印本在涵盖 137 家医院、6,341 个预测任务的深圳样本上报告 CPC 为 0.5449，Top-1 命中率为 66.19%。</span><span lang="en" data-copy="en">On the Shenzhen sample of 137 hospitals and 6,341 prediction tasks, the preprint reports a CPC of 0.5449 and a top-1 hit rate of 66.19%.</span></p>
 
           </section>
-          <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
-            <h2 id="media-heading"><span data-copy="zh">研究图文与视频</span><span lang="en" data-copy="en">Research figures and video</span></h2>
-            <div class="media-empty ">
-    <div class="media-empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div><p class="empty-title"><span data-copy="zh">研究图组与视频待补充</span><span lang="en" data-copy="en">Research figures and videos to come</span></p><p><span data-copy="zh">此处留作展示地图、图表和演示。</span><span lang="en" data-copy="en">Space for maps, figures and demonstrations.</span></p></div>
-  </div>
-          </section>
+
           <section class="story-section" id="references" aria-labelledby="references-heading">
             <h2 id="references-heading"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></h2>
             <ul class="related-links"><li><a class="button button-quiet" href="https://arxiv.org/abs/2607.21906"><span data-copy="zh">阅读 arXiv 预印本</span><span lang="en" data-copy="en">Read the arXiv preprint</span></a></li></ul>

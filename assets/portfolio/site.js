@@ -13,6 +13,7 @@
     Array.from(document.querySelectorAll(`[data-${name}-en]`), (element) => ({ element, name }))
   );
   const languageButtons = [...document.querySelectorAll("[data-language-option]")];
+  const explainerVideos = [...document.querySelectorAll("[data-research-explainer] video")];
 
   function renderLanguage(language) {
     root.dataset.language = language;
@@ -25,6 +26,12 @@
 
     for (const button of languageButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.languageOption === language));
+    }
+
+    for (const video of explainerVideos) {
+      for (const track of Array.from(video.textTracks)) {
+        track.mode = language === "en" && track.language === "en" ? "showing" : "disabled";
+      }
     }
 
     for (const { link, href } of linkedPages) {

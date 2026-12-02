@@ -100,8 +100,8 @@ function header(prefix, activeNav) {
   </header>`;
 }
 
-function htmlPage({ prefix, title, description, path, previewImage, body, activeNav = "" }) {
-  const version = path === "" ? homeAssetVersion : "";
+function htmlPage({ prefix, title, description, path, previewImage, body, activeNav = "", versionedAssets = false }) {
+  const version = path === "" || versionedAssets ? homeAssetVersion : "";
   const scripts = path === "" ? homeScripts : ["site.js", "scene.js"];
   return `<!doctype html>
 ${marker}
@@ -383,15 +383,25 @@ function imageFigure(item, prefix, isCover = false) {
   </figure>`;
 }
 
-function videoFigure(item, prefix) {
+function videoFigure(item, prefix, preload = "metadata") {
   return `<figure class="video-figure">
-    <video controls preload="metadata" playsinline ${attributes("aria-label", item.title)}${item.poster ? ` poster="${url(item.poster, prefix)}"` : ""}>
-      <source src="${url(item.src, prefix)}">
-      ${(item.captions || []).map(({ src, language, title }) => `<track kind="captions" src="${url(src, prefix)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
+    <video controls preload="${preload}" playsinline ${attributes("aria-label", item.title)}${item.poster ? ` poster="${url(item.poster, prefix)}"` : ""}>
+      <source src="${url(item.src, prefix)}"${item.mime ? ` type="${escape(item.mime)}"` : ""}>
+      ${(item.captions || []).map(({ src, language, title, kind = "captions" }) => `<track kind="${escape(kind)}" src="${url(src, prefix)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
       <a href="${url(item.src, prefix)}">${label(item.title)}</a>
     </video>
     <figcaption>${label(item.title)}${item.caption ? `<span class="photo-credit">${label(item.caption)}</span>` : ""}</figcaption>
   </figure>`;
+}
+
+function explainerSection(video, prefix) {
+  return `<section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
+    <div class="explainer-heading">
+      <h2 id="explainer-heading">${label(bilingual("一分钟科普", "Research in a minute"))}</h2>
+      <p class="explainer-meta">${label(bilingual(`${video.seconds} 秒 · 中英文字幕`, `${video.seconds} sec · Chinese and English subtitles`))}</p>
+    </div>
+    ${videoFigure(video, prefix, "none")}
+  </section>`;
 }
 
 function gallery() {
@@ -453,9 +463,14 @@ function projectPage(project, index) {
   const links = project.links || [];
   const media = project.media || [];
   const workflow = project.workflow || [];
+  const explainer = project.explainer;
+  const mediaHeading = explainer ? bilingual("研究图件", "Research figures") : bilingual("研究图文与视频", "Research figures and video");
+  const showMedia = media.length || !explainer;
   const outline = [...sections.slice(0, 2)];
+  if (explainer) outline.unshift({ id: "explainer", title: bilingual("科普视频", "Research video") });
   if (workflow.length) outline.push({ id: "workflow", title: bilingual("技术路线", "Workflow") });
-  outline.push(...sections.slice(2), { id: "media", title: bilingual("图文与视频", "Figures and video") });
+  outline.push(...sections.slice(2));
+  if (showMedia) outline.push({ id: "media", title: explainer ? mediaHeading : bilingual("图文与视频", "Figures and video") });
   if (links.length) outline.push({ id: "references", title: bilingual("相关链接", "Related links") });
 
   return htmlPage({
@@ -465,13 +480,14 @@ function projectPage(project, index) {
     path: `research/${project.id}/`,
     previewImage: project.cover?.src || data.defaultPreviewImage,
     activeNav: "research",
+    versionedAssets: Boolean(explainer),
     body: `<main id="main" class="project-main wrap" tabindex="-1">
       <div class="project-intro">
         <p class="breadcrumb"><a href="${prefix}#research" data-site-page>${label(bilingual("研究项目", "Research projects"))}</a><span aria-hidden="true">/</span><span>${label(data.categories[project.category])}</span></p>
         <p class="project-status">${label(project.status)}</p>
         <h1>${label(project.title)}</h1>
         <p class="project-deck">${label(project.summary)}</p>
-      </div>
+      </div>${explainer ? `\n      ${explainerSection(explainer, prefix)}` : ""}
       <div data-gallery>
         ${project.cover?.src
           ? imageFigure(project.cover, prefix, true)
@@ -489,11 +505,11 @@ function projectPage(project, index) {
             ${paragraphs.map((paragraph) => `<p>${label(paragraph)}</p>`).join("\n            ")}
             ${id === "approach" ? tags(project.methods) : ""}
           </section>${id === "approach" && workflow.length ? workflowSection(workflow) : ""}`).join("\n          ")}
-          <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
-            <h2 id="media-heading">${label(bilingual("研究图文与视频", "Research figures and video"))}</h2>
+          ${showMedia ? `<section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
+            <h2 id="media-heading">${label(mediaHeading)}</h2>
             ${media.length ? `<div class="photo-grid project-media-grid" data-gallery>${media.map((item) => item.type === "video" ? videoFigure(item, prefix) : imageFigure(item, prefix)).join("\n")}</div>`
               : emptyMedia(bilingual("研究图组与视频待补充", "Research figures and videos to come"), bilingual("此处留作展示地图、图表和演示。", "Space for maps, figures and demonstrations."))}
-          </section>
+          </section>` : ""}
           ${links.length ? `<section class="story-section" id="references" aria-labelledby="references-heading">
             <h2 id="references-heading">${label(bilingual("相关链接", "Related links"))}</h2>
             <ul class="related-links">${links.map((item) => `<li><a class="button button-quiet" href="${item.project ? projectPath(item.project, prefix) : url(item.url, prefix)}"${item.project ? " data-site-page" : ""}>${label(item.label)}</a></li>`).join("")}</ul>

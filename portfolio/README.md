@@ -12,6 +12,7 @@
 | 研究摘要和正文 | `projects[].summary`、`overview`、`approach` |
 | 首页研究动图 | `projects[].conceptStages` 填写三个中英文阶段名称。与项目 ID 对应的图形和过渡在 `assets/portfolio/research-scenes.js` 中绘制。 |
 | 研究焦点图 | `projects[].cover`。用于研究页顶部和首页卡片的静态备用图。可设置 `thumb` 使用独立缩略图、`full` 使用灯箱原图，或设置 `fit: "contain"` 完整显示焦点图。 |
+| 一分钟科普 | `projects[].explainer`。填 `src`、`mime`、`poster`、`seconds`、双语 `title` 和 VTT 字幕。播放器在对应研究详情页顶部显示。 |
 | 项目图组和视频 | `projects[].media`。图片用 `type: "image"`，视频用 `type: "video"`。按展示顺序排列。 |
 | 交互式技术路线 | `projects[].workflow`。每步填写 `title` 和 `detail`。 |
 | 研究拓展段落 | `projects[].sections`。每项含 `title` 与 `paragraphs`，段落可包含中英文。 |
