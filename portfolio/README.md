@@ -72,6 +72,6 @@ python3 -m http.server 8080
 
 论文图件的来源和许可见对应项目页面的图注与链接。
 
-首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/scene.js` 从这张图抽取颜色生成像素。向下滚动时像素先散开，再在底板右侧聚成蓝色网格肖像。左侧大湾区概念地图共享这一透明度，地图由 `assets/portfolio/bay-area-scene.js` 绘制，轮廓和城市位置参考[香港教育局大湾区地图](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/info_sheet_16-GBA-eng.pdf#page=1)。流线、服务点位和降雨波带用于说明研究主题。
+首页肖像基于本人提供的照片调整神态、背景与构图。`assets/portfolio/portrait-grid.js` 按屏幕尺寸生成细网格。向下滚动时像素散开，再在固定底板的右半边聚成蓝色肖像。左半边由 `assets/portfolio/bay-area-scene.js` 将湾区缩放到广州、东莞和深圳。地理轮廓参考[香港教育局大湾区地图](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/info_sheet_16-GBA-eng.pdf#page=1)。主干通道参考[湾区基建地图](https://www.bayarea.gov.hk/en/connectivity/map.html)和[深圳市交通运输局高速公路资料](https://jtys.sz.gov.cn/zwgk/ggqsydw/gsgl/index.html)。街道纹理、流线、服务点位和降雨带均为主题示意。
 
 在研究卡片区的「动效设置」中可切换地图图层或暂停循环动画。开启系统「减少动态效果」时，肖像、地图和研究示意保持静态。摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。

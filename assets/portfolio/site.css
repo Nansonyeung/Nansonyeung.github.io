@@ -145,6 +145,7 @@ main:focus { outline: none; }
   position: absolute;
   inset: 0;
   content: "";
+  opacity: calc(1 - .76 * var(--backdrop-reveal, 0));
   mask-image: radial-gradient(ellipse at 74% 33%, #000 16%, transparent 80%);
   background-image:
     linear-gradient(to right, rgba(116, 186, 194, .13) 1px, transparent 1px),
@@ -152,6 +153,15 @@ main:focus { outline: none; }
   background-size: 40px 40px;
 }
 .site-backdrop canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.site-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: var(--backdrop-reveal, 0);
+  background:
+    linear-gradient(90deg, transparent 43%, rgba(8, 18, 27, .20) 48%, rgba(8, 18, 27, .49) 50%, rgba(8, 18, 27, .29) 52%, transparent 61%),
+    linear-gradient(180deg, rgba(8, 18, 27, .22), transparent 17%, transparent 82%, rgba(8, 18, 27, .20));
+}
 
 .hero {
   position: relative;
@@ -272,6 +282,8 @@ html[data-language="en"] .hero h1 { font-size: clamp(3.1rem, 5.92vw, 5.9rem); }
   font-size: .83rem;
 }
 .landscape-layers button::before { content: ""; width: 7px; height: 7px; background: var(--layer-color); }
+[data-bay-layer="roads"] { --layer-color: #9bd5df; }
+[data-bay-layer="roads"]::before { width: 11px; height: 2px; }
 [data-bay-layer="mobility"] { --layer-color: #7ce7cd; }
 [data-bay-layer="mobility"]::before { border-radius: 50%; }
 [data-bay-layer="poi"] { --layer-color: #f6bf75; }

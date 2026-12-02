@@ -13,17 +13,18 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css?v=6d64569cb301">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=ec9272865b53">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js?v=6d64569cb301"></script>
-  <script defer src="./assets/portfolio/bay-area-scene.js?v=6d64569cb301"></script>
-  <script defer src="./assets/portfolio/scene.js?v=6d64569cb301"></script>
-  <script defer src="./assets/portfolio/research-scenes.js?v=6d64569cb301"></script>
+  <script defer src="./assets/portfolio/site.js?v=ec9272865b53"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=ec9272865b53"></script>
+  <script defer src="./assets/portfolio/portrait-grid.js?v=ec9272865b53"></script>
+  <script defer src="./assets/portfolio/scene.js?v=ec9272865b53"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=ec9272865b53"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -88,9 +89,9 @@
         <details class="research-display" data-motion-settings hidden>
     <summary class="button button-small button-quiet"><span data-copy="zh">动效设置</span><span lang="en" data-copy="en">Motion settings</span></summary>
     <div class="research-display-panel">
-      <p id="background-legend"><span data-copy="zh">粤港澳大湾区 · 研究主题示意</span><span lang="en" data-copy="en">Greater Bay Area · Research illustration</span></p>
+      <p id="background-legend"><span data-copy="zh">粤港澳大湾区 · 广深走廊示意</span><span lang="en" data-copy="en">Greater Bay Area · Guangzhou–Shenzhen corridor</span></p>
       <div class="landscape-layers" role="group" aria-labelledby="background-legend">
-        <button type="button" data-bay-layer="mobility" aria-pressed="true"><span data-copy="zh">人群流动</span><span lang="en" data-copy="en">Human mobility</span></button><button type="button" data-bay-layer="poi" aria-pressed="true"><span data-copy="zh">服务点位</span><span lang="en" data-copy="en">Service POIs</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
+        <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="mobility" aria-pressed="true"><span data-copy="zh">人群流动</span><span lang="en" data-copy="en">Human mobility</span></button><button type="button" data-bay-layer="poi" aria-pressed="true"><span data-copy="zh">服务点位</span><span lang="en" data-copy="en">Service POIs</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
       </div>
       <button class="button button-small button-quiet research-motion" type="button" data-research-motion aria-controls="research-projects" hidden>
         <span data-motion-pause><span data-copy="zh">暂停循环动画</span><span lang="en" data-copy="en">Pause animations</span></span>
