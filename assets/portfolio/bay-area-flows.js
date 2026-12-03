@@ -10,11 +10,11 @@
   const phases = [0, 5, 11, 20, 28];
   const phaseSamples = [2.5, 8.7, 15, 23.8];
   const kinds = {
-    parcel: { group: "logistics", color: "#75ebbe", width: 1.35, dash: [2.4, 3.4], speed: .24, shape: "square" },
+    parcel: { group: "logistics", color: "#75ebbe", shape: "square" },
     delivery: { group: "logistics", color: "#ffdb84", width: 2.65, dash: [], speed: .36, shape: "diamond" },
     truck: { group: "logistics", color: "#6abaff", width: 1.85, dash: [], speed: .14, shape: "vehicle" },
     rail: { group: "logistics", color: "#c4a8ff", width: 1.55, dash: [6, 4], speed: .19, shape: "train" },
-    visit: { group: "healthcare", color: "#8eeef4", width: 1.20, dash: [], speed: .22, shape: "dot" },
+    visit: { group: "healthcare", color: "#8eeef4", shape: "dot" },
     referral: { group: "healthcare", color: "#f3a5df", width: 1.6, dash: [5, 4], speed: .17, shape: "chevron" },
     emergency: { group: "healthcare", color: "#ff9b8e", width: 2.15, dash: [], speed: .28, shape: "cross" }
   };
@@ -22,14 +22,6 @@
   // Routes and nodes below are constructed examples of service relationships. Coordinates place
   // them on the regional diagram, without identifying actual facilities or customer origins.
   const routes = [
-    ["parcel", "", [[112.51, 23.05], [112.57, 23.04], [112.64, 23.08], [112.67, 23.12]]],
-    ["parcel", "delay", [[113.08, 23.05], [113.02, 23.01], [113.05, 22.95], [113.12, 22.96], [113.16, 22.91]]],
-    ["parcel", "interrupt", [[112.96, 22.62], [113.02, 22.61], [113.08, 22.59], [113.08, 22.54], [113.18, 22.53]]],
-    ["parcel", "shrink", [[113.39, 22.56], [113.32, 22.54], [113.29, 22.50], [113.23, 22.49]]],
-    ["parcel", "", [[113.77, 23.04], [113.82, 23.03], [113.90, 22.99], [113.91, 22.96], [113.97, 22.94]]],
-    ["parcel", "", [[114.46, 23.14], [114.51, 23.13], [114.56, 23.09], [114.62, 23.09]]],
-    ["parcel", "", [[113.54, 22.24], [113.50, 22.22], [113.51, 22.16], [113.45, 22.13]]],
-
     ["delivery", "shrink", [[114.05, 22.55], [114.052, 22.576], [114.082, 22.585], [114.120, 22.577], [114.148, 22.600]]],
     ["delivery", "shrink", [[114.05, 22.55], [114.021, 22.557], [113.994, 22.542], [113.956, 22.541], [113.931, 22.566]]],
     ["delivery", "delay", [[114.05, 22.55], [114.081, 22.537], [114.119, 22.543], [114.149, 22.532]]],
@@ -45,16 +37,6 @@
     ["rail", "delay", [[113.23, 23.12], [113.27, 23.118], [113.32, 23.110], [113.37, 23.112], [113.42, 23.125], [113.47, 23.126]]],
     ["rail", "", [[113.88, 22.57], [113.93, 22.55], [113.98, 22.54], [114.02, 22.535], [114.07, 22.54], [114.12, 22.55]]],
 
-    ["visit", "shrink", [[113.09, 23.19], [113.12, 23.16], [113.17, 23.145], [113.23, 23.135], [113.27, 23.14]]],
-    ["visit", "shrink", [[113.18, 23.24], [113.22, 23.21], [113.24, 23.18], [113.27, 23.14]]],
-    ["visit", "", [[113.15, 23.07], [113.20, 23.08], [113.24, 23.11], [113.27, 23.14]]],
-    ["visit", "shrink", [[114.22, 22.71], [114.20, 22.67], [114.16, 22.62], [114.13, 22.60], [114.10, 22.57]]],
-    ["visit", "shrink", [[114.23, 22.58], [114.18, 22.56], [114.14, 22.56], [114.10, 22.57]]],
-    ["visit", "", [[114.05, 22.61], [114.07, 22.60], [114.10, 22.57]]],
-    ["visit", "", [[113.66, 23.03], [113.72, 23.01], [113.76, 22.99], [113.80, 22.97]]],
-    ["visit", "", [[113.36, 22.27], [113.47, 22.28], [113.52, 22.29], [113.58, 22.30]]],
-    ["visit", "", [[114.57, 23.02], [114.50, 23.04], [114.42, 23.08]]],
-    ["visit", "", [[114.23, 22.28], [114.19, 22.30], [114.15, 22.29]]],
 
     ["referral", "delay", [[113.80, 22.97], [113.73, 23.00], [113.58, 23.06], [113.44, 23.10], [113.34, 23.11], [113.27, 23.14]]],
     ["referral", "delay", [[114.42, 23.08], [114.34, 23.03], [114.26, 22.92], [114.23, 22.82], [114.19, 22.70], [114.12, 22.63], [114.10, 22.57]]],
@@ -67,10 +49,7 @@
 
   const centers = [
     ["delivery", [114.05, 22.55], .135],
-    ["delivery", [113.30, 23.13], .097],
-    ["visit", [113.27, 23.14], .160],
-    ["visit", [114.10, 22.57], .150],
-    ["parcel", [113.39, 22.56], .117]
+    ["delivery", [113.30, 23.13], .097]
   ];
 
   function weather(time, enabled, heldPhase) {
@@ -194,22 +173,136 @@
     context.restore();
   }
 
+  weather.period = phases.at(-1);
   window.bayAreaWeather = weather;
   window.createBayAreaTraffic = function createBayAreaTraffic(project) {
     const paths = routes.map(([type, response, points], index) => ({
       ...linearRoute(points, project), type, response, offset: (index * .617) % 1,
       mark: type === "emergency" || type === "truck" || type === "referral" || (type === "delivery" && response === "interrupt")
     }));
-    const facilities = [...new Map(routes.filter(([type]) => type === "visit" || type === "emergency" || type === "referral")
+    const facilities = [...new Map(routes.filter(([type]) => type === "emergency" || type === "referral")
       .map(([, , points]) => [points.at(-1).join(","), project(points.at(-1))])).values()];
+    const frameCache = new WeakMap();
+
+    function serviceFrame(model) {
+      if (frameCache.has(model)) return frameCache.get(model);
+      const cells = [], services = [], stations = [], hospitals = [];
+
+      function addFlow(a, b, type, amount, alternative, phase) {
+        const first = project(a), last = project(b);
+        const delta = [last[0] - first[0], last[1] - first[1]];
+        if (Math.hypot(...delta) < .8) return;
+        const bend = type === "parcel" ? .13 : -.19;
+        const middle = [
+          (first[0] + last[0]) / 2 + delta[1] * bend,
+          (first[1] + last[1]) / 2 - delta[0] * bend
+        ];
+        services.push({ route: linearRoute([first, middle, last], (point) => point), type, amount, alternative, phase });
+      }
+
+      for (const region of model.models) {
+        for (const result of region.cells) {
+          const { cell, unmet, parcels, care } = result;
+          const [x, y] = project(cell.point);
+          const [right, bottom] = project([cell.point[0] + cell.pitch * .46, cell.point[1] - cell.pitch * .46]);
+          cells.push({ x, y, rx: right - x, ry: bottom - y, unmet: unmet / cell.parcels });
+          const phase = cell.id * .617 % 1;
+          for (const flow of parcels) {
+            if ((!flow.alternative && cell.id % 4 !== 0) || flow.amount < cell.parcels * .07) continue;
+            addFlow(flow.point, cell.point, "parcel", flow.amount / cell.parcels, flow.alternative, phase);
+          }
+          if (care && cell.id % 3 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, false, phase);
+        }
+        for (const depot of region.depots) stations.push({ point: project(depot.point), available: depot.available });
+        hospitals.push(...region.clinics.map(project));
+      }
+      const prepared = { cells, services, stations, hospitals };
+      frameCache.set(model, prepared);
+      return prepared;
+    }
+
+    function drawServiceCells(context, cells, opacity, unit) {
+      context.lineWidth = .62 * unit;
+      for (const { x, y, rx, ry, unmet } of cells) {
+        if (unmet < .025) {
+          context.strokeStyle = "#7ee4c3";
+          context.globalAlpha = opacity * .052;
+          context.strokeRect(x - rx, y - ry, rx * 2, ry * 2);
+          continue;
+        }
+        context.fillStyle = unmet < .67 ? "#f5af62" : "#f48159";
+        context.strokeStyle = "#ffb781";
+        context.globalAlpha = opacity * (.16 + .36 * unmet);
+        context.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+        if (unmet < .50) continue;
+        context.globalAlpha = opacity * (.20 + .30 * unmet);
+        context.beginPath();
+        context.moveTo(x - rx, y + ry * .32); context.lineTo(x + rx * .32, y - ry);
+        context.moveTo(x - rx * .32, y + ry); context.lineTo(x + rx, y - ry * .32);
+        context.stroke();
+      }
+    }
+
+    function paintServiceFlows(context, model, unit, opacity, movingTime, layers) {
+      const { cells, services, stations, hospitals } = serviceFrame(model);
+      if (layers.logistics) drawServiceCells(context, cells, opacity, unit);
+      context.setLineDash([]);
+      for (const { route, type, amount, alternative, phase } of services) {
+        if (!layers[kinds[type].group]) continue;
+        const color = alternative ? "#ffd08a" : kinds[type].color;
+        context.lineWidth = unit * (alternative ? 1.58 : .53 + .82 * amount);
+        context.globalAlpha = opacity * (alternative ? .51 + .32 * amount : .22 + .28 * amount);
+        context.strokeStyle = color;
+        trace(context, route);
+        const speed = type === "parcel" ? .28 : .23;
+        const along = (movingTime * speed + phase) % 1;
+        const size = unit * (1.05 + .68 * amount);
+        const alpha = opacity * (.38 + .62 * amount) * (.44 + .56 * Math.sin(along * Math.PI));
+        paintMover(context, kinds[type].shape, position(route, along), unit, size, alpha, color);
+      }
+      if (layers.logistics) {
+        for (const { point, available } of stations) {
+          const [x, y] = point, radius = 4.3 * unit;
+          context.globalAlpha = opacity;
+          context.fillStyle = "#122b36";
+          context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+          context.strokeStyle = available < .05 ? "#ff8a73" : available < .56 ? "#f9c47a" : "#89e9c9";
+          context.lineWidth = 1.18 * unit;
+          context.strokeRect(x - radius, y - radius, radius * 2, radius * 2);
+          if (available < .05) {
+            context.beginPath();
+            context.moveTo(x - radius * .54, y - radius * .54); context.lineTo(x + radius * .54, y + radius * .54);
+            context.moveTo(x - radius * .54, y + radius * .54); context.lineTo(x + radius * .54, y - radius * .54);
+            context.stroke();
+          } else {
+            context.fillStyle = context.strokeStyle;
+            context.fillRect(x - radius * .57, y - radius * .50, radius * 1.14 * available, radius);
+          }
+        }
+      }
+      if (layers.healthcare) {
+        for (const [x, y] of hospitals) {
+          context.globalAlpha = opacity;
+          context.fillStyle = "#143744";
+          context.fillRect(x - 4.5 * unit, y - 4.5 * unit, 9 * unit, 9 * unit);
+          context.strokeStyle = "#8eeef4";
+          context.lineWidth = unit;
+          context.strokeRect(x - 4.5 * unit, y - 4.5 * unit, 9 * unit, 9 * unit);
+          context.fillStyle = "#b0f7fd";
+          context.fillRect(x - 2.8 * unit, y - .65 * unit, 5.6 * unit, 1.3 * unit);
+          context.fillRect(x - .65 * unit, y - 2.8 * unit, 1.3 * unit, 5.6 * unit);
+        }
+      }
+    }
     const catches = centers.map(([type, point, radius]) => ({ type, point: project(point), radius: Math.abs(project([point[0] + radius, point[1]])[0] - project(point)[0]) }));
 
-    return function paintTraffic(context, unit, { time, weather, opacity, layers, detail = false }) {
+    return function paintTraffic(context, unit, { time, weather, model, opacity, layers, detail = false }) {
       const { severity, accumulated } = weather;
       const markers = [];
       context.save();
       context.lineCap = "round";
       context.lineJoin = "round";
+      if (model && !detail) paintServiceFlows(context, model, unit, opacity, time - .43 * accumulated, layers);
       for (const { type, point, radius } of catches) {
         if (!layers[kinds[type].group] || (detail && type !== "delivery")) continue;
         context.save();
@@ -237,8 +330,7 @@
         const impact = response ? severity : 0;
         const blocked = response === "interrupt" && impact > .46;
         const shrink = response === "shrink" ? impact * .43 : 0;
-        const first = type === "visit" ? shrink : 0;
-        const last = type === "visit" ? 1 : 1 - shrink;
+        const last = 1 - shrink;
         const cut = type === "truck" ? .46 : .57;
         const gap = .085 * ease((impact - .46) / .54);
         context.lineWidth = unit * kind.width * (detail ? 1.2 : 1);
@@ -252,7 +344,7 @@
           context.setLineDash(kind.dash.map((length) => length * unit));
         }
         context.globalAlpha = alpha;
-        trace(context, route, first, blocked ? cut - gap : last);
+        trace(context, route, 0, blocked ? cut - gap : last);
         if (blocked) {
           context.globalAlpha = alpha * .27;
           trace(context, route, cut + gap, 1);
@@ -271,7 +363,7 @@
         const number = type === "truck" || type === "delivery" ? 3 : 2;
         for (let i = 0; i < number; i++) {
           const fraction = (1 + head - i / number) % 1;
-          const travel = first + fraction * ((blocked ? cut - gap : last) - first);
+          const travel = fraction * (blocked ? cut - gap : last);
           const size = unit * (type === "delivery" ? 2.35 : type === "emergency" ? 2.85 : 1.95) * (detail ? 1.25 : 1);
           const fade = .30 + .70 * Math.sin(fraction * Math.PI);
           paintMover(context, kind.shape, position(route, travel), unit, size, opacity * fade, kind.color);

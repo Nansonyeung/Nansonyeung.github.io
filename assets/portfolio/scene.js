@@ -17,7 +17,11 @@
   const mapButton = dock?.querySelector("[data-atlas-open]");
   const explorer = document.querySelector("[data-atlas-explorer]");
   const panel = explorer?.querySelector(".atlas-panel");
-  const legend = explorer?.querySelector("[data-atlas-legend]");
+  const monitor = explorer?.querySelector(".atlas-metrics");
+  const attribution = document.querySelector("[data-atlas-attribution]");
+  const metricLabels = [...document.querySelectorAll("[data-atlas-metric]")];
+  const trend = explorer?.querySelector("[data-atlas-trend]");
+  const chart = trend?.getContext("2d");
   const delivery = explorer?.querySelector("[data-atlas-delivery]");
   const inset = explorer?.querySelector("[data-atlas-delivery-canvas]");
   const insetContext = inset?.getContext("2d");
@@ -26,9 +30,8 @@
   const phaseLabels = [...document.querySelectorAll("[data-atlas-phase]")];
   const layerButtons = [...document.querySelectorAll("[data-bay-layer]")];
   const hasMap = Boolean(hero && window.drawBayAreaScene && window.bayAreaWeather);
-  const layers = { roads: true, logistics: true, healthcare: true, rain: true };
+  const layers = { roads: true, logistics: true, healthcare: true, rain: true, relief: true, boundaries: true };
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const compactExplorer = window.matchMedia("(max-width: 700px), (max-height: 710px)");
   const clamp = (value) => Math.max(0, Math.min(1, value));
 
   function smoothStep(start, end, value) {
@@ -58,6 +61,8 @@
   let sceneOpacity = 0;
   let mapZoom = 0;
   let mapInsets;
+  let serviceModel;
+  let lastTrend;
   let progress = 0;
   let loopTime = 0;
   let mapTime = 0;
@@ -105,6 +110,8 @@
       dock.inert = !showDock;
     }
 
+    if (attribution) attribution.hidden = !showDock || inspecting;
+
     if (stage) {
       bounds = stage.getBoundingClientRect();
       portraitGrid?.fit(viewportWidth, viewportHeight, bounds, pixelRatio);
@@ -116,7 +123,10 @@
     sceneOpacity = inspecting ? 1 : .96 * reveal;
     mapZoom = inspecting || reduced ? 1 : smoothStep(.19, .98, progress);
     mapInsets = inspecting && viewportWidth <= 700
-      ? { top: panel.getBoundingClientRect().bottom + 12, bottom: delivery.hidden ? 60 : delivery.offsetHeight + 18 }
+      ? {
+        top: panel.getBoundingClientRect().bottom + 12,
+        bottom: Math.max((delivery.hidden ? 0 : delivery.offsetHeight), monitor.offsetHeight + 34) + 35
+      }
       : undefined;
     backdrop.style.setProperty("--backdrop-reveal", reveal.toFixed(3));
   }
@@ -155,16 +165,73 @@
     window.drawBayDeliveryDetail(insetContext, { width, height }, options);
   }
 
+  function drawMetrics(sample, weather) {
+    if (!explorer?.open) return;
+    const values = {
+      delivery: 1 - sample.unserved, visits: sample.visits, rerouted: sample.rerouted, unserved: sample.unserved
+    };
+    for (const label of metricLabels) {
+      const value = Math.round(values[label.dataset.atlasMetric] * 100) + "%";
+      if (value !== label.textContent) label.textContent = value;
+    }
+
+    const width = trend?.clientWidth, height = trend?.clientHeight;
+    if (!chart || !width || !height) return;
+    const clock = layers.rain ? weather.clock : 0;
+    const key = [width, height, pixelRatio, Math.round(clock * 5), values.delivery, values.visits].join(":");
+    if (key === lastTrend) return;
+    lastTrend = key;
+    const w = Math.round(width * pixelRatio), h = Math.round(height * pixelRatio);
+    if (trend.width !== w || trend.height !== h) {
+      trend.width = w;
+      trend.height = h;
+    }
+    chart.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    chart.clearRect(0, 0, width, height);
+    const y = (value) => 7 + (1 - clamp(value)) * (height - 12) / .65;
+    const inset = 4;
+    chart.strokeStyle = "#41596c";
+    chart.lineWidth = 1;
+    chart.setLineDash([2.5, 3.5]);
+    chart.beginPath();
+    chart.moveTo(inset, y(1));
+    chart.lineTo(width - inset, y(1));
+    chart.stroke();
+    chart.setLineDash([]);
+
+    for (const [name, color] of [["delivery", "#81e9c5"], ["visits", "#89c9ff"]]) {
+      chart.beginPath();
+      serviceModel.series.forEach((snapshot, index) => {
+        const x = inset + index * (width - inset * 2) / (serviceModel.series.length - 1);
+        const level = Math.min(height - 4, y(snapshot[name]));
+        if (index === 0) chart.moveTo(x, level);
+        else chart.lineTo(x, level);
+      });
+      chart.strokeStyle = color;
+      chart.lineWidth = 1.55;
+      chart.stroke();
+      chart.fillStyle = color;
+      chart.beginPath();
+      chart.arc(inset + clock / serviceModel.period * (width - inset * 2), Math.min(height - 4, y(values[name])), 2.8, 0, Math.PI * 2);
+      chart.fill();
+    }
+  }
+
   function drawLandscape() {
     const pausedByPreference = motion.matches && heldPhase === null;
     const weather = window.bayAreaWeather(mapTime, layers.rain, pausedByPreference ? 2 : heldPhase);
     syncPhase(weather.phase);
     const language = document.documentElement.dataset.language === "en" ? "en" : "zh";
+    if (!serviceModel && window.createBayAreaServiceModel) {
+      serviceModel = window.createBayAreaServiceModel(window.bayAreaGeography, window.bayAreaWeather);
+    }
+    const model = serviceModel?.sample(weather);
     const options = {
-      zoom: mapZoom, time: mapTime, weather, opacity: sceneOpacity, layers, language, ratio: pixelRatio, inspecting: Boolean(explorer?.open), insets: mapInsets
+      zoom: mapZoom, time: mapTime, weather, model, opacity: sceneOpacity, layers, language, ratio: pixelRatio, insets: mapInsets
     };
     window.drawBayAreaScene(context, { width: viewportWidth, height: viewportHeight }, options);
     drawInset(options);
+    if (model) drawMetrics(model, weather);
   }
 
   function paint(now) {
@@ -229,12 +296,12 @@
   }
 
   window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("portfolio-map-data", updateLayout);
   if (hero) window.addEventListener("scroll", updateLayout, { passive: true });
   if (portrait) portrait.addEventListener("load", updateLayout);
   if (hasMap && mapButton && explorer && typeof explorer.showModal === "function") {
     dock.hidden = false;
     mapButton.addEventListener("click", () => {
-      legend.open = !compactExplorer.matches;
       explorer.showModal();
       document.body.classList.add("atlas-inspect");
       resize();

@@ -74,8 +74,12 @@ python3 -m http.server 8080
 
 首页照片向下滚动时散为细像素，并聚合到右下角头像。点击头像回到个人简介。研究、论文、简历与摄影卡片采用半透明底色，悬停或聚焦时高亮边框。
 
-首页背景展示粤港澳大湾区 11 座城市。海岸及河道参考 [Natural Earth 1:50m 公开地理数据](https://www.naturalearthdata.com/downloads/50m-physical-vectors/)。主干路网及跨江通道参考[大湾区基建地图](https://www.bayarea.gov.hk/en/connectivity/map.html)与[深圳市高速公路资料](https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html)。路网经概化绘制，街巷纹理、业务线路、雨带和服务响应为情景示意。地铁货运图层展示概念情景。
+首页背景使用 WGS84 地理数据。海岸、河湖、建成区、路网和铁路从 [Natural Earth 1:10m 矢量数据](https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19)裁切，路网版本为 5.0.0。山体纹理使用 [Natural Earth I 1:50m 彩色晕渲](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/)，裁切后重新配色。地图采用适合区域浏览的比例尺。
 
-右下角的「查看湾区地图」可切换常态流动、降雨增强、暴雨扰动和雨后恢复。物流包含末端配送、外卖配送、货车运输和地铁货运情景，医疗包含居民就医、跨院转诊和急救转运。暴雨阶段用断点、时钟和双轮廓服务圈呈现中断、延迟和范围收缩。深圳外卖局部图共用相同情景。路网、物流、医疗和降雨图层可单独切换。研究区「动效设置」可暂停全站循环动画。开启系统「减少动态效果」时，可手动比较各静态情景。
+九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并后简化。边界数据署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。本站提供归并后的 [地图边界数据](../assets/portfolio/bay-area-boundaries.js)，数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)使用。
+
+右下角的「查看湾区地图」可比较常态流动、降雨增强、暴雨扰动和雨后恢复。模型对广州、东莞和深圳示例网格计算站点减容、邻近站点改派和剩余未送达需求。未送达和改派比例以同一批网格的常态配送需求为分母。就医流量随降雨期间的出行意愿和通行距离变化，以常态流量为 100%。流线、站点、降雨和百分比均为情景模拟。底图和业务情景可分别切换。
+
+物流与医疗动图还展示外卖配送、货车运输、地铁货运、转诊和急救示例，深圳外卖局部图共用同一时间轴。研究区「动效设置」可暂停全站循环动画。开启系统「减少动态效果」时，可手动对比各静态情景。
 
 摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。
