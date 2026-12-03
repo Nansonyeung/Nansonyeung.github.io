@@ -13,15 +13,15 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/pearl-river-delta.webp">
   <title>暨南大学 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=5168e532f120">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=5168e532f120"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=5168e532f120"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -55,9 +55,14 @@
   <main id="main" class="project-main education-main wrap" tabindex="-1">
       <div class="project-intro education-intro">
         <p class="breadcrumb"><a href="../../#experience" data-site-page><span data-copy="zh">经历与简历</span><span lang="en" data-copy="en">Experience &amp; CV</span></a><span aria-hidden="true">/</span><span><span data-copy="zh">教育经历</span><span lang="en" data-copy="en">Education</span></span></p>
-        <p class="project-status">2019.09 – 2023.06</p>
-        <h1><span data-copy="zh">暨南大学</span><span lang="en" data-copy="en">Jinan University</span></h1>
-        <p class="project-deck"><span data-copy="zh">深圳旅游学院 · 风景园林工学学士</span><span lang="en" data-copy="en">Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture</span></p>
+        <div class="education-identity">
+          <img class="education-emblem" src="../../assets/portfolio/media/jnu-emblem.webp" width="112" height="112" alt="" decoding="async">
+          <div>
+            <p class="project-status">2019.09 – 2023.06</p>
+            <h1><span data-copy="zh">暨南大学</span><span lang="en" data-copy="en">Jinan University</span></h1>
+            <p class="project-deck"><span data-copy="zh">深圳旅游学院 · 风景园林工学学士</span><span lang="en" data-copy="en">Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture</span></p>
+          </div>
+        </div>
       </div>
       <div class="project-layout education-layout">
         <aside class="project-outline">

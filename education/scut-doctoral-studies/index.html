@@ -13,15 +13,15 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/pearl-river-delta.webp">
   <title>华南理工大学 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=5168e532f120">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=5168e532f120"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=5168e532f120"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -55,9 +55,14 @@
   <main id="main" class="project-main education-main wrap" tabindex="-1">
       <div class="project-intro education-intro">
         <p class="breadcrumb"><a href="../../#experience" data-site-page><span data-copy="zh">经历与简历</span><span lang="en" data-copy="en">Experience &amp; CV</span></a><span aria-hidden="true">/</span><span><span data-copy="zh">教育经历</span><span lang="en" data-copy="en">Education</span></span></p>
-        <p class="project-status"><span data-copy="zh">在读</span><span lang="en" data-copy="en">In progress</span></p>
-        <h1><span data-copy="zh">华南理工大学</span><span lang="en" data-copy="en">South China University of Technology</span></h1>
-        <p class="project-deck"><span data-copy="zh">建筑学院 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">School of Architecture · Doctoral studies in Urban and Rural Planning</span></p>
+        <div class="education-identity">
+          <img class="education-emblem" src="../../assets/portfolio/media/scut-emblem.webp" width="112" height="112" alt="" decoding="async">
+          <div>
+            <p class="project-status"><span data-copy="zh">在读</span><span lang="en" data-copy="en">In progress</span></p>
+            <h1><span data-copy="zh">华南理工大学</span><span lang="en" data-copy="en">South China University of Technology</span></h1>
+            <p class="project-deck"><span data-copy="zh">建筑学院 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">School of Architecture · Doctoral studies in Urban and Rural Planning</span></p>
+          </div>
+        </div>
       </div>
       <div class="project-layout education-layout">
         <aside class="project-outline">
@@ -90,6 +95,9 @@
             <h2 id="honors-heading"><span data-copy="zh">获奖与荣誉</span><span lang="en" data-copy="en">Awards and honors</span></h2>
             <ul class="award-list"><li>
     <strong><span data-copy="zh">华南理工大学国家奖学金</span><span lang="en" data-copy="en">National Scholarship, South China University of Technology</span></strong><span class="record-date">2026</span>
+
+  </li><li>
+    <strong><a href="https://www.gzns.gov.cn/zwgk/tzgg/content/post_10662352.html"><span data-copy="zh">南沙湾城市设计国际竞赛青年组三等奖</span><span lang="en" data-copy="en">Third Prize, Youth Group, International Urban Design Competition for Nansha Bay</span></a></strong><span class="record-date">2026</span>
 
   </li></ul>
           </section>

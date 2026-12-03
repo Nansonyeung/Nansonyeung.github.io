@@ -175,7 +175,7 @@
 
   weather.period = phases.at(-1);
   window.bayAreaWeather = weather;
-  window.createBayAreaTraffic = function createBayAreaTraffic(project) {
+  window.createBayAreaTraffic = function createBayAreaTraffic(project, divisions, land) {
     const paths = routes.map(([type, response, points], index) => ({
       ...linearRoute(points, project), type, response, offset: (index * .617) % 1,
       mark: type === "emergency" || type === "truck" || type === "referral" || (type === "delivery" && response === "interrupt")
@@ -188,7 +188,7 @@
       const region = city && model.models.find((area) => area.city === city);
       const key = region || model;
       if (frameCache.has(key)) return frameCache.get(key);
-      const cells = [], services = [], stations = [], hospitals = [];
+      const grids = [], services = [], stations = [], hospitals = [];
 
       function addFlow(a, b, type, amount, alternative, phase) {
         const first = project(a), last = project(b);
@@ -203,6 +203,7 @@
       }
 
       for (const area of region ? [region] : model.models) {
+        const cells = [];
         for (const result of area.cells) {
           const { cell, unmet, parcels, care } = result;
           const [x, y] = project(cell.point);
@@ -210,44 +211,53 @@
           cells.push({ x, y, rx: right - x, ry: bottom - y, unmet: unmet / cell.parcels });
           const phase = cell.id * .617 % 1;
           for (const flow of parcels) {
-            if ((!flow.alternative && cell.id % 4 !== 0) || flow.amount < cell.parcels * .07) continue;
+            const stride = flow.alternative ? 11 : 29;
+            if (cell.id % stride !== 0 || flow.amount < cell.parcels * .07) continue;
             addFlow(flow.point, cell.point, "parcel", flow.amount / cell.parcels, flow.alternative, phase);
           }
-          if (care && cell.id % 3 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, false, phase);
+          if (care && cell.id % 23 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, false, phase);
         }
+        grids.push({ cells, boundary: divisions[area.city] });
         for (const depot of area.depots) stations.push({ point: project(depot.point), available: depot.available });
         hospitals.push(...area.clinics.map(project));
       }
-      const prepared = { cells, services, stations, hospitals };
+      const prepared = { grids, services, stations, hospitals };
       frameCache.set(key, prepared);
       return prepared;
     }
 
-    function drawServiceCells(context, cells, opacity, unit) {
-      context.lineWidth = .62 * unit;
-      for (const { x, y, rx, ry, unmet } of cells) {
-        if (unmet < .025) {
-          context.strokeStyle = "#7ee4c3";
-          context.globalAlpha = opacity * .052;
-          context.strokeRect(x - rx, y - ry, rx * 2, ry * 2);
-          continue;
+    function drawServiceCells(context, grids, opacity, unit) {
+      context.save();
+      context.clip(land, "evenodd");
+      for (const { cells, boundary } of grids) {
+        context.save();
+        context.clip(boundary, "evenodd");
+        for (const { x, y, rx, ry, unmet } of cells) {
+          if (unmet < .02) {
+            context.fillStyle = "#84ead0";
+            context.globalAlpha = opacity * .06;
+          } else {
+            context.fillStyle = unmet < .56 ? "#ffc275" : "#ff8868";
+            context.globalAlpha = opacity * (.16 + .72 * Math.sqrt(unmet));
+          }
+          context.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+          if (unmet < .56 || Math.min(rx, ry) < 2.4 * unit) continue;
+          context.strokeStyle = "#ffd2a2";
+          context.globalAlpha = opacity * .58;
+          context.lineWidth = .54 * unit;
+          context.beginPath();
+          context.moveTo(x - rx, y + ry);
+          context.lineTo(x + rx, y - ry);
+          context.stroke();
         }
-        context.fillStyle = unmet < .67 ? "#f5af62" : "#f48159";
-        context.strokeStyle = "#ffb781";
-        context.globalAlpha = opacity * (.16 + .36 * unmet);
-        context.fillRect(x - rx, y - ry, rx * 2, ry * 2);
-        if (unmet < .50) continue;
-        context.globalAlpha = opacity * (.20 + .30 * unmet);
-        context.beginPath();
-        context.moveTo(x - rx, y + ry * .32); context.lineTo(x + rx * .32, y - ry);
-        context.moveTo(x - rx * .32, y + ry); context.lineTo(x + rx, y - ry * .32);
-        context.stroke();
+        context.restore();
       }
+      context.restore();
     }
 
     function paintServiceFlows(context, model, unit, opacity, movingTime, layers, city) {
-      const { cells, services, stations, hospitals } = serviceFrame(model, city);
-      if (layers.logistics) drawServiceCells(context, cells, opacity, unit);
+      const { grids, services, stations, hospitals } = serviceFrame(model, city);
+      if (layers.logistics) drawServiceCells(context, grids, opacity, unit);
       context.setLineDash([]);
       for (const { route, type, amount, alternative, phase } of services) {
         if (!layers[kinds[type].group]) continue;

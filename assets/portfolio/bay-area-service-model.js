@@ -6,6 +6,7 @@
     { city: "dongguan", center: [113.755, 23.020], cols: 9, rows: 7, pitch: .021, depots: [[-3, -1, .46], [0, 1, 1], [3, -1, .34]], clinics: [[-2, 0], [2, -1]] },
     { city: "shenzhen", center: [114.050, 22.609], cols: 11, rows: 8, pitch: .022, depots: [[-4, 0, .28], [-2, -2, .86], [1, 0, 1], [3, 1, .82], [4, -2, .36]], clinics: [[-3, -1], [1, -1], [4, 1]] }
   ];
+  const subdivisions = 3;
   function distance(a, b) {
     return Math.hypot((a[0] - b[0]) * .921, a[1] - b[1]);
   }
@@ -31,8 +32,10 @@
     }));
   }
 
-  function makeArea(area, land, urban, id) {
-    const { center, cols, rows, pitch } = area;
+  function makeArea(area, land, urban, boundary, id) {
+    const { center, city } = area;
+    const cols = area.cols * subdivisions, rows = area.rows * subdivisions;
+    const pitch = area.pitch / subdivisions;
     const point = (col, row) => [center[0] + col * pitch, center[1] + row * pitch];
     const cells = [];
     for (let row = 0; row < rows; row++) {
@@ -40,20 +43,24 @@
         const x = col - (cols - 1) / 2;
         const y = row - (rows - 1) / 2;
         const location = point(x, y);
-        if (!contains(land, location)) continue;
+        if (!contains(boundary, location) || !contains(land, location)) continue;
         const built = contains(urban, location);
         const weight = built ? 1 : .46;
-        const activity = weight * (1 + (col * 7 + row * 11 + id * 5) % 8 * .16);
+        const coarseCol = Math.floor(col / subdivisions);
+        const coarseRow = Math.floor(row / subdivisions);
+        const activity = weight * (1 + (coarseCol * 7 + coarseRow * 11 + id * 5) % 8 * .16) / subdivisions ** 2;
         cells.push({ id: row * cols + col, point: location, pitch, built, parcels: 7 * activity, appointments: 4 * activity });
       }
     }
+    if (!cells.length) return;
 
-    // Place sample facilities at cells inside the same land mask, then rank alternatives by proximity.
+    // Snap the existing sites to land inside their own municipality.
     function facility([col, row, vulnerability]) {
-      const location = point(col, row);
+      const location = point(col * subdivisions, row * subdivisions);
       const cell = cells.reduce((best, item) => distance(item.point, location) < distance(best.point, location) ? item : best);
       const [x, y] = cell.point;
-      return { point: [x + pitch * .16, y - pitch * .15], vulnerability, load: 0 };
+      const offset = [x + pitch * .16, y - pitch * .15];
+      return { point: contains(boundary, offset) && contains(land, offset) ? offset : cell.point, vulnerability, load: 0 };
     }
 
     const depots = area.depots.map(facility);
@@ -65,7 +72,7 @@
       depots[cell.delivery[0].id].load += cell.parcels;
     }
     for (const depot of depots) depot.capacity = depot.load * 1.26;
-    return { city: area.city, cells, depots, clinics, parcelDemand: cells.reduce((total, cell) => total + cell.parcels, 0) };
+    return { city, cells, depots, clinics, parcelDemand: cells.reduce((total, cell) => total + cell.parcels, 0) };
   }
 
   function parcelCapacity(site, wetness) {
@@ -130,31 +137,50 @@
   window.createBayAreaServiceModel = function createBayAreaServiceModel(geography, weatherAt) {
     const land = prepare(geography.land);
     const urban = prepare(geography.urban);
-    const regions = areas.map((area, id) => makeArea(area, land, urban, id));
+    const regions = areas.map((area, id) => {
+      const boundary = prepare(window.bayAreaBoundaries?.[area.city] || []);
+      return makeArea(area, land, urban, boundary, id);
+    }).filter(Boolean);
     const cache = new Map();
 
-    function simulate(weather) {
-      const { severity, phase } = weather;
+    const baseline = { models: regions.map((area) => simulateArea(area, 0, 0)) };
+    const normalVisits = baseline.models.map((model) => model.metrics.visits);
+    for (const { metrics } of baseline.models) metrics.visits = 1;
+    let lastStep = 0;
+    let latest = baseline;
+
+    function simulate(area, index, { severity, phase }) {
       const wetness = phase === 3 ? severity ** .65 : severity;
-      return regions.map((area, i) => simulateArea(area, severity * (.88 + i * .06), wetness * (.86 + i * .07)));
+      const result = simulateArea(area, severity * (.88 + index * .06), wetness * (.86 + index * .07));
+      result.metrics.visits /= normalVisits[index];
+      return result;
     }
 
-    const normalVisits = simulate(weatherAt(0, true, null)).map((area) => area.metrics.visits);
-    function atClock(clock) {
+    function sample({ clock, severity }) {
+      if (severity <= 0) return baseline;
       const step = Math.round(clock * 5);
-      if (!cache.has(step)) {
-        const models = simulate(weatherAt(step / 5, true, null));
-        for (const [index, model] of models.entries()) model.metrics.visits /= normalVisits[index];
-        cache.set(step, { models });
+      if (step !== lastStep) {
+        const weather = weatherAt(step / 5, true, null);
+        latest = { models: regions.map((area, index) => simulate(area, index, weather)) };
+        lastStep = step;
       }
-      return cache.get(step);
+      return latest;
     }
 
     const period = weatherAt.period;
-    const baseline = atClock(0);
-    const series = Object.fromEntries(areas.map(({ city }, index) => [
-      city, Array.from({ length: period * 2 + 1 }, (_, sample) => atClock(sample / 2).models[index].metrics)
-    ]));
-    return { sample: ({ clock, severity }) => severity > 0 ? atClock(clock) : baseline, series, period };
+    const samples = Math.ceil(period);
+    function trend(city) {
+      if (cache.has(city)) return cache.get(city);
+      const index = regions.findIndex((area) => area.city === city);
+      if (index < 0) return;
+      const series = Array.from({ length: samples + 1 }, (_, step) => {
+        const weather = weatherAt(step * period / samples, true, null);
+        return simulate(regions[index], index, weather).metrics;
+      });
+      cache.set(city, series);
+      return series;
+    }
+
+    return { sample, trend, period };
   };
 })();

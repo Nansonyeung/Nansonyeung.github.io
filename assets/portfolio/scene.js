@@ -9,12 +9,10 @@
   const hero = document.querySelector(".hero");
   const stage = document.querySelector("[data-portrait-stage]");
   const portrait = stage?.querySelector("img");
-  const avatar = document.querySelector("[data-portrait-dock]");
-  const portraitGrid = portrait && avatar && window.createPortraitGrid?.(portrait, avatar);
+  const portraitGrid = portrait && window.createPortraitGrid?.(portrait);
   const settings = document.querySelector("[data-motion-settings]");
   const loopControl = settings?.querySelector("[data-research-motion]");
-  const dock = document.querySelector("[data-atlas-dock]");
-  const mapButton = dock?.querySelector("[data-atlas-open]");
+  const mapButton = document.querySelector("[data-atlas-open]");
   const explorer = document.querySelector("[data-atlas-explorer]");
   const attribution = document.querySelector("[data-atlas-attribution]");
   const cityExplorer = window.createBayCityExplorer?.(explorer, updateLayout);
@@ -97,13 +95,7 @@
     progress = clamp((window.scrollY - 10) / distance);
     const reduced = motion.matches;
     const inspecting = Boolean(explorer?.open);
-    const showDock = progress > .60;
-    if (dock) {
-      dock.classList.toggle("is-visible", showDock);
-      dock.inert = !showDock;
-    }
-
-    if (attribution) attribution.hidden = !showDock || inspecting;
+    if (attribution) attribution.hidden = progress <= .60 || inspecting;
 
     if (stage) {
       bounds = stage.getBoundingClientRect();
@@ -174,8 +166,8 @@
         context.clearRect(0, 0, viewportWidth, viewportHeight);
         if (sceneOpacity < .86) drawAmbient();
         if (hasMap && sceneOpacity > .015) drawLandscape();
-        if (portraitGrid && !explorer?.open) {
-          portraitGrid.paint(context, bounds, avatar.getBoundingClientRect(), progress, loopTime, motion.matches);
+        if (portraitGrid && !explorer?.open && !motion.matches) {
+          portraitGrid.paint(context, bounds, progress, loopTime);
         }
         context.globalAlpha = 1;
       }
@@ -223,7 +215,7 @@
   if (hero) window.addEventListener("scroll", updateLayout, { passive: true });
   if (portrait) portrait.addEventListener("load", updateLayout);
   if (hasMap && mapButton && explorer && typeof explorer.showModal === "function") {
-    dock.hidden = false;
+    mapButton.hidden = false;
     mapButton.addEventListener("click", () => {
       explorer.showModal();
       document.body.classList.add("atlas-inspect");

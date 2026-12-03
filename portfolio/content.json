@@ -885,6 +885,7 @@
         "en": "School of Architecture · Doctoral studies in Urban and Rural Planning"
       },
       "id": "scut-doctoral-studies",
+      "emblem": "assets/portfolio/media/scut-emblem.webp",
       "overview": {
         "zh": "在华南理工大学建筑学院攻读城乡规划学博士，关注极端降雨与洪涝对医疗服务网络的扰动，以及城市如何通过规划维持常规医疗服务。",
         "en": "I am pursuing doctoral studies in Urban and Rural Planning at South China University of Technology’s School of Architecture. My research examines flood disruption to healthcare networks and how planning can help sustain routine services."
@@ -903,6 +904,14 @@
             "en": "National Scholarship, South China University of Technology"
           },
           "date": "2026"
+        },
+        {
+          "name": {
+            "zh": "南沙湾城市设计国际竞赛青年组三等奖",
+            "en": "Third Prize, Youth Group, International Urban Design Competition for Nansha Bay"
+          },
+          "date": "2026",
+          "link": "https://www.gzns.gov.cn/zwgk/tzgg/content/post_10662352.html"
         }
       ],
       "activities": [
@@ -941,6 +950,7 @@
         "en": "Master of Engineering in Urban and Rural Planning"
       },
       "id": "hit-shenzhen-masters",
+      "emblem": "assets/portfolio/media/hit-emblem.webp",
       "overview": {
         "zh": "硕士阶段主要做城市空间数据分析和洪涝模拟，关注极端降雨情景下物流设施的积水风险与空间差异。",
         "en": "My master’s work focused on urban spatial data and flood simulation, with an emphasis on how extreme rainfall exposes logistics facilities to different levels of inundation."
@@ -1008,6 +1018,7 @@
         "en": "Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture"
       },
       "id": "jnu-landscape-architecture",
+      "emblem": "assets/portfolio/media/jnu-emblem.webp",
       "overview": {
         "zh": "本科在暨南大学深圳旅游学院学习风景园林，接触空间设计与实地调研，并在本科创新项目中将参与式 GIS 用于自然保护区研究。",
         "en": "I studied Landscape Architecture at Jinan University’s Shenzhen Tourism College. My undergraduate work included spatial design and field inquiry, and I participated in a public-participation GIS project on nature reserves."
@@ -1054,14 +1065,6 @@
           "date": "2022.11"
         }
       ]
-    }
-  ],
-  "awards": [
-    {
-      "name": {
-        "zh": "南沙湾城市设计国际竞赛三等奖",
-        "en": "Third Prize, Nansha Bay International Urban Design Competition"
-      }
     }
   ],
   "conferences": [

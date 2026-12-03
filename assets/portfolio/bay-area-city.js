@@ -286,7 +286,9 @@
           const value = Math.round(region.metrics[element.dataset.atlasMetric] * 100) + "%";
           if (value !== element.textContent) element.textContent = value;
         }
-        drawTrend(serviceModel.series[selected], serviceModel.period, region.metrics, options.layers.rain ? weather.clock : 0, ratio);
+        if (trend.clientHeight) {
+          drawTrend(serviceModel.trend(selected), serviceModel.period, region.metrics, options.layers.rain ? weather.clock : 0, ratio);
+        }
       }
 
       const outages = local?.outages.filter((event) => weather.severity >= event.intensity) ?? [];

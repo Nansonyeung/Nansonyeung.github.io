@@ -16,10 +16,9 @@
 | 项目图组和视频 | `projects[].media`。图片用 `type: "image"`，视频用 `type: "video"`。按展示顺序排列。 |
 | 交互式技术路线 | `projects[].workflow`。每步填写 `title` 和 `detail`。 |
 | 研究拓展段落 | `projects[].sections`。每项含 `title` 与 `paragraphs`，段落可包含中英文。 |
-| 教育经历、论文 | `education`、`publications`。论文可填 `credit` 与 `indexing`，预印本使用 `kind: "preprint"`。 |
+| 教育经历、论文 | `education[].emblem` 指向本地校徽。期刊论文关联研究填写 `publications[].project`，标题会链接到详情页。预印本使用 `kind: "preprint"`。 |
 | 课程与成绩 | `education[].courses` 含 `name` 和可选 `grade`，`education[].grades` 含 `name` 与 `value`。成绩按原始数值记录，待确认评分制与课程清单后再补充。 |
-| 获奖与学术经历 | `education[].awards` 含 `name`、可选 `date` 和 `description`。 `education[].activities` 含 `title`、`description`，并可链接研究项目。 |
-| 跨学段获奖 | `awards`。竞赛年份或颁奖单位未确认时可留空。 |
+| 获奖与学术经历 | 在对应教育阶段的 `awards` 填 `name` 和可选的 `date`、`description`、`link`。`activities` 含 `title`、`description`，并可链接研究项目。 |
 | 会议报告 | `conferences`。`format` 用 `oral` 或 `poster`，可填写会议链接 `eventUrl` 与关联研究 `project`。 |
 | 摄影作品与生活照片 | `photoProfiles` 为外部作品集入口。`gallery` 添加可公开的作品原图，填写 `alt`、`caption`、`credit`、`creditUrl`，后两项可将署名链接到原作品页。 |
 | 学术邮箱、Google Scholar、ORCID、PDF 简历 | `links`。填入后显示对应入口。 |
@@ -72,13 +71,15 @@ python3 -m http.server 8080
 
 论文图件的来源和许可见对应项目页面的图注与链接。
 
-首页照片向下滚动时散为细像素，并聚合到右下角头像。点击头像回到个人简介。研究、论文、简历与摄影卡片采用半透明底色，悬停或聚焦时高亮边框。
+首页照片向下滚动时散为细像素并淡出，导航平滑移入屏幕底部，保留 LY 标识与置顶入口。研究、论文、简历与摄影卡片采用半透明底色，悬停或聚焦时高亮边框。
+
+教育经历使用学校公布的校徽 [华南理工大学](https://www.scut.edu.cn/new/9017/list.htm)、[哈尔滨工业大学（深圳）](https://www.hitsz.edu.cn/30/list.htm)与[暨南大学](https://120th.jnu.edu.cn/2026/0402/c43915a852962/page.htm)。哈工大图样来自[校方视觉识别手册](https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf#page=4)。
 
 首页背景使用 WGS84 地理数据。海岸、河湖、建成区、路网和铁路从 [Natural Earth 1:10m 矢量数据](https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19)裁切，路网版本为 5.0.0。山体纹理使用 [Natural Earth I 1:50m 彩色晕渲](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/)，裁切后重新配色。地图采用适合区域浏览的比例尺。
 
-九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并后简化。边界数据署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。本站提供归并后的 [地图边界数据](../assets/portfolio/bay-area-boundaries.js)，数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)使用。
+九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并。广深市界保留较细的轮廓，与[广州](https://www.gz.gov.cn/attachment/7/7950/7950670/10612862.pdf#page=4)及[深圳](https://mzj.sz.gov.cn/szmz/pc/bmxx/mzfwzy/xzqh/bmxx/content/post_2925240.html)的区划范围核对。服务网格的边长为原网格的三分之一，网格按所属市界及陆地范围裁切。本站提供归并后的[地图边界数据](../assets/portfolio/bay-area-boundaries.js)，采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
-右下角的「查看湾区地图」可比较常态流动、降雨增强、暴雨扰动和雨后恢复。点击全景地图上的广州或深圳，可打开对应的中心城区放大框。拖动地图可以平移，滚轮与正负按钮可以缩放。两座城市的末端送达率、改派需求、未送达需求与相对就医流量分别在其放大框内显示，随全景雨情切换。配送指标按本市示例网格的常态需求计算，就医流量以本市常态为 100%。
+导航中的「学术概念」可比较常态流动、降雨增强、暴雨扰动和雨后恢复。点击全景地图上的广州或深圳，可打开对应的中心城区放大框。拖动地图可以平移，滚轮与正负按钮可以缩放。两座城市的末端送达率、改派需求、未送达需求与相对就医流量分别在其放大框内显示，随全景雨情切换。配送指标按本市示例网格的常态需求计算，就医流量以本市常态为 100%。
 
 局部街道来自 OpenStreetMap。广州使用 [guangzhou-3d 路网快照](https://github.com/Tsdsj/guangzhou-3d/tree/8e985efd338e85692b78c28c163c77e3daf08342)，深圳使用 [route-plan 收录的 Geofabrik 提取数据](https://github.com/konrad9523/route-plan/tree/e7625412ba6bfd02d5facc2d947e64e828bcf34d)。地铁线形、站点与名称来自 [Metro-Map 的 OpenStreetMap 数据](https://github.com/oer-afk/Metro-Map/tree/a6a931ecfddecd0ccc734dd714a2ecd032765be0)。[广州](../assets/portfolio/cities/guangzhou.json)与[深圳](../assets/portfolio/cities/shenzhen.json)局部数据经过裁切、简化与坐标编码。两份数据均采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 

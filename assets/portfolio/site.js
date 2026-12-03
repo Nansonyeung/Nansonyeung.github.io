@@ -63,6 +63,7 @@
   const menuButton = document.querySelector(".nav-toggle");
   const menu = document.querySelector(".site-nav");
   const header = document.querySelector(".site-header");
+  const canDock = header.hasAttribute("data-site-dock");
 
   function toggleMenu(open) {
     menu.classList.toggle("is-open", open);
@@ -82,7 +83,8 @@
       menuButton.focus();
     }
   });
-  window.matchMedia("(max-width: 700px)").addEventListener("change", () => toggleMenu(false));
+  window.matchMedia("(max-width: 880px)").addEventListener("change", () => toggleMenu(false));
+  header.querySelector(".dock-top")?.addEventListener("click", () => toggleMenu(false));
 
   const trackedLinks = Array.from(document.querySelectorAll("[data-nav]"), (link) => ({
     link,
@@ -90,8 +92,12 @@
   })).filter(({ section }) => section);
   let scrollFrame = 0;
 
-  function updateActiveSection() {
+  function updateNavigation() {
     scrollFrame = 0;
+    if (canDock) {
+      const threshold = header.classList.contains("is-docked") ? 65 : 145;
+      header.classList.toggle("is-docked", window.scrollY >= threshold);
+    }
     let selected = trackedLinks[0];
     const threshold = Math.max(120, Math.min(260, window.innerHeight * .32));
     for (const entry of trackedLinks) {
@@ -106,12 +112,12 @@
   }
 
   if (trackedLinks.length) {
-    const scheduleActiveSection = () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateActiveSection);
+    const scheduleNavigation = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNavigation);
     };
-    window.addEventListener("scroll", scheduleActiveSection, { passive: true });
-    window.addEventListener("resize", scheduleActiveSection);
-    updateActiveSection();
+    window.addEventListener("scroll", scheduleNavigation, { passive: true });
+    window.addEventListener("resize", scheduleNavigation);
+    updateNavigation();
   }
 
   if ("IntersectionObserver" in window && !motion.matches) {

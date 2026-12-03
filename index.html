@@ -13,32 +13,32 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css?v=c29cf3bc1906">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=5168e532f120">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-geography.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-service-model.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-flows.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-scene.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/bay-area-city.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/portrait-grid.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/scene.js?v=c29cf3bc1906"></script>
-  <script defer src="./assets/portfolio/research-scenes.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/site.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-geography.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-service-model.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-flows.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/bay-area-city.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/portrait-grid.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/scene.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=5168e532f120"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
   <div id="top"></div>
 
   <a class="skip-link" href="#main"><span data-copy="zh">跳转到主要内容</span><span lang="en" data-copy="en">Skip to main content</span></a>
-  <header class="site-header">
+  <header class="site-header" data-site-dock>
     <div class="wrap header-inner">
-      <a href="#about" class="brand" data-site-page>
+      <a href="#about" class="brand" data-site-page aria-label="杨林臻主页" data-aria-label-zh="杨林臻主页" data-aria-label-en="Linzhen Yang home">
         <img src="./assets/portfolio/mark.png" width="38" height="38" alt="">
         <span>Linzhen Yang</span>
       </a>
@@ -54,6 +54,8 @@
           <button type="button" lang="zh-CN" aria-pressed="true" data-language-option="zh">中</button>
           <button type="button" lang="en" aria-pressed="false" data-language-option="en">EN</button>
         </div>
+        <button type="button" class="dock-concepts" data-atlas-open aria-haspopup="dialog" aria-controls="bay-area-map" hidden><span data-copy="zh">学术概念</span><span lang="en" data-copy="en">Concepts</span></button>
+        <a class="dock-top" href="#top"><span data-copy="zh">置顶</span><span lang="en" data-copy="en">Top</span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="网站导航" data-aria-label-zh="网站导航" data-aria-label-en="Site navigation" data-enhanced>
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -279,12 +281,12 @@
     <time datetime="2026">2026</time>
     <div class="publication-entry">
       <p class="publication-venue"><span lang="en">Urban Climate, 67, 102896</span></p>
-      <h4 lang="en">Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering</h4>
+      <h4 lang="en"><a class="publication-title" href="./research/prd-logistics-flood-risk/" data-site-page>Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering</a></h4>
       <p class="publication-authors" lang="en"><strong>Linzhen Yang</strong> · Meng Meng · Zuopeng Xiao</p>
       <p class="publication-credit"><span data-copy="zh">第一作者</span><span lang="en" data-copy="en">First author</span> · JCR Q1</p>
       <div class="publication-actions">
         <a class="button button-small button-quiet" href="https://doi.org/10.1016/j.uclim.2026.102896">DOI</a>
-        <a class="button button-small button-quiet" href="./research/prd-logistics-flood-risk/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+
         <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Meng Meng, Zuopeng Xiao. (2026). Extreme-rainfall flood risk to logistics facilities in the Pearl River Delta: A scenario-based modeling, flood risk dynamics, and spatial clustering. Urban Climate, 67, 102896. https://doi.org/10.1016/j.uclim.2026.102896" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
       </div>
     </div>
@@ -293,12 +295,12 @@
     <time datetime="2026">2026</time>
     <div class="publication-entry">
       <p class="publication-venue"><span lang="en">Scientific Reports, 16, 16172</span></p>
-      <h4 lang="en">Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach</h4>
+      <h4 lang="en"><a class="publication-title" href="./research/floodplain-social-vulnerability/" data-site-page>Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach</a></h4>
       <p class="publication-authors" lang="en"><strong>Linzhen Yang</strong> · Ying Zhang · Quanyi Zheng · Mengxiao Jin</p>
       <p class="publication-credit"><span data-copy="zh">第一作者</span><span lang="en" data-copy="en">First author</span> · JCR Q1</p>
       <div class="publication-actions">
         <a class="button button-small button-quiet" href="https://doi.org/10.1038/s41598-026-46528-4">DOI</a>
-        <a class="button button-small button-quiet" href="./research/floodplain-social-vulnerability/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+
         <button class="button button-small button-quiet" type="button" data-copy-text="Linzhen Yang, Ying Zhang, Quanyi Zheng, Mengxiao Jin. (2026). Spatial heterogeneity and drivers of social vulnerability in Chinese floodplains: a PCA-MGWR approach. Scientific Reports, 16, 16172. https://doi.org/10.1038/s41598-026-46528-4" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
       </div>
     </div>
@@ -307,12 +309,12 @@
     <time datetime="2025">2025</time>
     <div class="publication-entry">
       <p class="publication-venue"><span lang="en">ISPRS International Journal of Geo-Information, 14(2), 80</span></p>
-      <h4 lang="en">Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest</h4>
+      <h4 lang="en"><a class="publication-title" href="./research/shenzhen-jogging-mobility/" data-site-page>Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest</a></h4>
       <p class="publication-authors" lang="en">Xiao Yang · Chengbo Zhang · <strong>Linzhen Yang</strong></p>
       <p class="publication-credit"><span data-copy="zh">第三作者</span><span lang="en" data-copy="en">Third author</span> · SCI</p>
       <div class="publication-actions">
         <a class="button button-small button-quiet" href="https://doi.org/10.3390/ijgi14020080">DOI</a>
-        <a class="button button-small button-quiet" href="./research/shenzhen-jogging-mobility/" data-site-page><span data-copy="zh">相关研究</span><span lang="en" data-copy="en">Project</span></a>
+
         <button class="button button-small button-quiet" type="button" data-copy-text="Xiao Yang, Chengbo Zhang, Linzhen Yang. (2025). Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest. ISPRS International Journal of Geo-Information, 14(2), 80. https://doi.org/10.3390/ijgi14020080" data-enhanced><span data-copy="zh">复制引用</span><span lang="en" data-copy="en">Copy citation</span></button>
       </div>
     </div>
@@ -342,63 +344,42 @@
       <h2 id="experience-heading"><span data-copy="zh">经历与简历</span><span lang="en" data-copy="en">Experience &amp; CV</span></h2>
       <div class="cv-actions"><button type="button" class="button button-quiet" data-print data-enhanced><span data-copy="zh">打印 / 另存 PDF</span><span lang="en" data-copy="en">Print / save PDF</span></button></div>
     </div>
-    <div class="experience-grid" data-reveal>
-      <div class="cv-panel">
-        <h3><span data-copy="zh">教育经历</span><span lang="en" data-copy="en">Education</span></h3>
-        <ol class="timeline"><li>
-          <a class="education-link" href="./education/scut-doctoral-studies/" aria-labelledby="degree-scut-doctoral-studies" data-site-page>
-            <div>
-              <span class="timeline-date"><span data-copy="zh">在读</span><span lang="en" data-copy="en">In progress</span></span>
-              <h4 id="degree-scut-doctoral-studies"><span data-copy="zh">华南理工大学</span><span lang="en" data-copy="en">South China University of Technology</span></h4>
-              <p><span data-copy="zh">建筑学院 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">School of Architecture · Doctoral studies in Urban and Rural Planning</span></p>
-            </div>
-            <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="education-link" href="./education/hit-shenzhen-masters/" aria-labelledby="degree-hit-shenzhen-masters" data-site-page>
-            <div>
-              <span class="timeline-date">2023.09 – 2025.06</span>
-              <h4 id="degree-hit-shenzhen-masters"><span data-copy="zh">哈尔滨工业大学（深圳）</span><span lang="en" data-copy="en">Harbin Institute of Technology, Shenzhen</span></h4>
-              <p><span data-copy="zh">城乡规划学工学硕士</span><span lang="en" data-copy="en">Master of Engineering in Urban and Rural Planning</span></p>
-            </div>
-            <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="education-link" href="./education/jnu-landscape-architecture/" aria-labelledby="degree-jnu-landscape-architecture" data-site-page>
-            <div>
-              <span class="timeline-date">2019.09 – 2023.06</span>
-              <h4 id="degree-jnu-landscape-architecture"><span data-copy="zh">暨南大学</span><span lang="en" data-copy="en">Jinan University</span></h4>
-              <p><span data-copy="zh">深圳旅游学院 · 风景园林工学学士</span><span lang="en" data-copy="en">Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture</span></p>
-            </div>
-            <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
-          </a>
-        </li></ol>
-      </div>
-      <section class="cv-panel cv-honors" aria-labelledby="cv-honors-heading">
-        <h3 id="cv-honors-heading"><span data-copy="zh">获奖与荣誉</span><span lang="en" data-copy="en">Awards and honors</span></h3>
-        <ul class="award-list"><li>
-    <strong><span data-copy="zh">华南理工大学国家奖学金</span><span lang="en" data-copy="en">National Scholarship, South China University of Technology</span></strong><span class="record-date">2026</span>
-
-  </li><li>
-    <strong><span data-copy="zh">哈尔滨工业大学硕士一等奖学金</span><span lang="en" data-copy="en">First-Class Master’s Scholarship, Harbin Institute of Technology</span></strong><span class="record-date">2024</span>
-
-  </li><li>
-    <strong><span data-copy="zh">暨南大学优秀学生奖学金</span><span lang="en" data-copy="en">Outstanding Student Scholarship, Jinan University</span></strong><span class="record-date">2019 · 2021 · 2022</span>
-
-  </li><li>
-    <strong><span data-copy="zh">园冶杯荣誉奖</span><span lang="en" data-copy="en">Yuan Ye Cup Honorable Mention</span></strong><span class="record-date">2021</span>
-
-  </li><li>
-    <strong><span data-copy="zh">暨南大学优秀志愿者</span><span lang="en" data-copy="en">Outstanding Volunteer, Jinan University</span></strong>
-
-  </li><li>
-    <strong><span data-copy="zh">南沙湾城市设计国际竞赛三等奖</span><span lang="en" data-copy="en">Third Prize, Nansha Bay International Urban Design Competition</span></strong>
-
-  </li></ul>
-      </section>
-    </div>
+    <section class="cv-panel" aria-labelledby="education-heading" data-reveal>
+      <h3 id="education-heading"><span data-copy="zh">教育经历</span><span lang="en" data-copy="en">Education</span></h3>
+      <ol class="timeline"><li>
+        <a class="education-link" href="./education/scut-doctoral-studies/" aria-labelledby="degree-scut-doctoral-studies" data-site-page>
+          <img class="education-emblem" src="./assets/portfolio/media/scut-emblem.webp" width="56" height="56" alt="" decoding="async">
+          <div class="education-description">
+            <span class="timeline-date"><span data-copy="zh">在读</span><span lang="en" data-copy="en">In progress</span></span>
+            <h4 id="degree-scut-doctoral-studies"><span data-copy="zh">华南理工大学</span><span lang="en" data-copy="en">South China University of Technology</span></h4>
+            <p><span data-copy="zh">建筑学院 · 城乡规划学博士研究生</span><span lang="en" data-copy="en">School of Architecture · Doctoral studies in Urban and Rural Planning</span></p>
+          </div>
+          <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="education-link" href="./education/hit-shenzhen-masters/" aria-labelledby="degree-hit-shenzhen-masters" data-site-page>
+          <img class="education-emblem" src="./assets/portfolio/media/hit-emblem.webp" width="56" height="56" alt="" decoding="async">
+          <div class="education-description">
+            <span class="timeline-date">2023.09 – 2025.06</span>
+            <h4 id="degree-hit-shenzhen-masters"><span data-copy="zh">哈尔滨工业大学（深圳）</span><span lang="en" data-copy="en">Harbin Institute of Technology, Shenzhen</span></h4>
+            <p><span data-copy="zh">城乡规划学工学硕士</span><span lang="en" data-copy="en">Master of Engineering in Urban and Rural Planning</span></p>
+          </div>
+          <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="education-link" href="./education/jnu-landscape-architecture/" aria-labelledby="degree-jnu-landscape-architecture" data-site-page>
+          <img class="education-emblem" src="./assets/portfolio/media/jnu-emblem.webp" width="56" height="56" alt="" decoding="async">
+          <div class="education-description">
+            <span class="timeline-date">2019.09 – 2023.06</span>
+            <h4 id="degree-jnu-landscape-architecture"><span data-copy="zh">暨南大学</span><span lang="en" data-copy="en">Jinan University</span></h4>
+            <p><span data-copy="zh">深圳旅游学院 · 风景园林工学学士</span><span lang="en" data-copy="en">Shenzhen Tourism College · Bachelor of Engineering in Landscape Architecture</span></p>
+          </div>
+          <span class="education-open"><span data-copy="zh">查看详情</span><span lang="en" data-copy="en">Details</span><span aria-hidden="true">+</span></span>
+        </a>
+      </li></ol>
+    </section>
     <section class="cv-panel conference-panel" id="conferences" aria-labelledby="conferences-heading">
     <h3 id="conferences-heading"><span data-copy="zh">学术会议报告</span><span lang="en" data-copy="en">Conference presentations</span></h3>
     <ol class="conference-list"><li class="conference-record">
@@ -486,16 +467,7 @@
     </li></ul>
   </section>
     </main>
-    <div class="atlas-dock" data-atlas-dock hidden inert>
-    <button type="button" class="atlas-open" data-atlas-open aria-haspopup="dialog" aria-controls="bay-area-map">
-      <span class="atlas-open-title"><span data-copy="zh">查看湾区地图</span><span lang="en" data-copy="en">Explore Bay Area map</span></span>
-      <span class="atlas-dock-phase" aria-hidden="true"><span data-atlas-phase="0"><span data-copy="zh">常态流动</span><span lang="en" data-copy="en">Normal flow</span></span><span data-atlas-phase="1" hidden><span data-copy="zh">降雨增强</span><span lang="en" data-copy="en">Rain intensifies</span></span><span data-atlas-phase="2" hidden><span data-copy="zh">暴雨扰动</span><span lang="en" data-copy="en">Rain disruption</span></span><span data-atlas-phase="3" hidden><span data-copy="zh">雨后恢复</span><span lang="en" data-copy="en">Recovery</span></span></span>
-    </button>
-    <a class="atlas-portrait" href="#about" aria-label="回到个人简介" data-aria-label-zh="回到个人简介" data-aria-label-en="Back to profile">
-      <canvas data-portrait-dock aria-hidden="true"></canvas><img src="./assets/portfolio/media/linzhen-yang-portrait-casual-small.webp" alt="" width="48" height="48" loading="lazy">
-    </a>
-  </div>
-  <div class="atlas-attribution" data-atlas-attribution hidden>
+    <div class="atlas-attribution" data-atlas-attribution hidden>
     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a>
   </div>
   <dialog class="atlas-explorer" id="bay-area-map" data-atlas-explorer aria-labelledby="atlas-title" aria-describedby="atlas-city-hint">

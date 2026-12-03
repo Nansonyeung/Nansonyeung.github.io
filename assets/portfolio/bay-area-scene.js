@@ -41,7 +41,13 @@
   const highways = linesPath(geography.highways);
   const roads = linesPath(geography.roads);
   const rail = linesPath(geography.rail);
-  const divisions = (window.bayAreaBoundaries || []).map((region) => linesPath(region, true));
+  const boundaryRings = window.bayAreaBoundaries || {};
+  const divisions = Object.fromEntries(Object.entries(boundaryRings)
+    .map(([city, rings]) => [city, linesPath(rings, true)]));
+  const focusDivisions = [divisions.guangzhou, divisions.shenzhen].filter(Boolean);
+  const cityPoints = cities.map(({ point }) => point);
+  const inspectionPoints = cityPoints.concat(["guangzhou", "shenzhen"]
+    .flatMap((city) => (boundaryRings[city] || []).flat()).map(project));
   const [west, south, east, north] = geography.reliefBounds;
   const reliefOrigin = project([west, north]);
   const reliefExtent = project([east, south]);
@@ -54,18 +60,18 @@
     terrain.src = request.href;
   }
 
-  const paintTraffic = window.createBayAreaTraffic(project);
+  const paintTraffic = window.createBayAreaTraffic(project, divisions, land);
   const cache = new WeakMap();
   const stormFrom = project([113.06, 23.27]);
   const stormTo = project([114.31, 22.58]);
 
-  function cameraFor(box, zoom, insets) {
+  function cameraFor(box, zoom, insets, showWholeCities) {
     const usableWidth = box.width - (insets?.right ?? 0);
     const aspect = usableWidth / box.height;
     const angle = mix(0, 1.042, clamp((.93 - aspect) / .48)) * zoom;
     const anchor = project([113.43, 22.735]);
     const cos = Math.cos(angle), sin = Math.sin(angle);
-    const frame = cities.map(({ point: [x, y] }) => {
+    const frame = (showWholeCities ? inspectionPoints : cityPoints).map(([x, y]) => {
       const dx = x - anchor[0], dy = y - anchor[1];
       return [dx * cos - dy * sin, dx * sin + dy * cos];
     });
@@ -114,7 +120,7 @@
     }
     if (layers.boundaries) {
       context.fillStyle = "rgba(98, 172, 171, .12)";
-      for (const division of divisions) context.fill(division, "evenodd");
+      for (const division of Object.values(divisions)) context.fill(division, "evenodd");
     }
     context.fillStyle = "rgba(106, 162, 165, .19)";
     context.fill(urban, "evenodd");
@@ -128,7 +134,8 @@
     stroke(context, rivers, "#427185", .94 * unit);
     if (layers.boundaries) {
       context.setLineDash([3.4 * unit, 2.8 * unit]);
-      for (const division of divisions) stroke(context, division, "#78aaa9", .91 * unit);
+      for (const division of Object.values(divisions)) stroke(context, division, "#78aaa9", .91 * unit);
+      for (const division of focusDivisions) stroke(context, division, "#a6dbd4", 1.16 * unit);
       context.setLineDash([]);
     }
     if (!layers.roads) return;
@@ -289,7 +296,7 @@
   window.drawBayAreaScene = function drawBayAreaScene(context, box, options) {
     const { zoom, time, weather, opacity, layers, language, ratio, insets, inspect, city } = options;
     if (opacity < .015 || !box.width || !box.height) return;
-    const camera = cameraFor(box, zoom, insets);
+    const camera = cameraFor(box, zoom, insets, inspect && !city);
     const unit = 1 / camera.scale;
     const targets = inspect ? {} : null;
     context.save();
