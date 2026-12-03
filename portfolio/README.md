@@ -77,9 +77,11 @@ python3 -m http.server 8080
 
 首页背景使用 WGS84 地理数据。海岸、河湖、建成区、路网和铁路从 [Natural Earth 1:10m 矢量数据](https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19)裁切，路网版本为 5.0.0。山体纹理使用 [Natural Earth I 1:50m 彩色晕渲](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/)，裁切后重新配色。地图采用适合区域浏览的比例尺。
 
-九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并。广深市界保留较细的轮廓，与[广州](https://www.gz.gov.cn/attachment/7/7950/7950670/10612862.pdf#page=4)及[深圳](https://mzj.sz.gov.cn/szmz/pc/bmxx/mzfwzy/xzqh/bmxx/content/post_2925240.html)的区划范围核对。服务网格的边长为原网格的三分之一，网格按所属市界及陆地范围裁切。本站提供归并后的[地图边界数据](../assets/portfolio/bay-area-boundaries.js)，采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
+九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并。广深市界保留较细的轮廓，与[广州](https://www.gz.gov.cn/attachment/7/7950/7950670/10612862.pdf#page=4)及[深圳](https://mzj.sz.gov.cn/szmz/pc/bmxx/mzfwzy/xzqh/bmxx/content/post_2925240.html)的区划范围核对。本站提供归并后的[地图边界数据](../assets/portfolio/bay-area-boundaries.js)，采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
 导航中的「学术概念」可回放常态流动、降雨增强、暴雨扰动和雨后恢复。拖动情景进度条可暂停并对比不同时间点。多轮雨带按各自的时间和路径移动。示例积水区具有不同的汇水与退水速率，网格、站点和线路依据其位置的雨情与积水变化。橙红色表示配送缺口，青绿色表示该网格的缺口近期缩小。
+
+示例服务区沿广州、东莞和深圳的城市走廊延展，边缘权重随离开样本核心范围和接近常态配送极限逐步减小。样本归属于所在城市的陆地范围。总览将相邻颜色合成为边缘渐淡的斑块，放大后显示由样本点附近生成的不规则 Voronoi 单元。
 
 点击全景地图上的广州或深圳，可打开中心城区放大框。拖动地图可平移，滚轮与正负按钮可缩放。各市的末端送达率、改派需求、未送达需求与相对就医流量随情景时间更新。配送指标按本市示例网格的常态需求计算，就医流量以本市常态为 100%。
 

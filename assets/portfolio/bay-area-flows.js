@@ -157,7 +157,8 @@
     context.restore();
   }
 
-  window.createBayAreaTraffic = function createBayAreaTraffic(project, divisions, land) {
+  window.createBayAreaTraffic = function createBayAreaTraffic(project, land) {
+    const paintImpact = window.createBayAreaImpactLayer(project, land);
     const paths = routes.map(([type, response, points], index) => {
       const path = linearRoute(points, project);
       const geographic = { ...path, points };
@@ -174,7 +175,7 @@
       const region = city && model.models.find((area) => area.city === city);
       const key = region || model;
       if (frameCache.has(key)) return frameCache.get(key);
-      const grids = [], services = [], stations = [], hospitals = [];
+      const services = [], stations = [], hospitals = [];
 
       function addFlow(a, b, type, amount, alternative, phase) {
         const first = project(a), last = project(b);
@@ -189,14 +190,7 @@
       }
 
       for (const area of region ? [region] : model.models) {
-        const cells = [];
-        const previousCells = model.previous?.find(({ city }) => city === area.city)?.cells;
-        for (const [index, result] of area.cells.entries()) {
-          const { cell, unmet, parcels, care } = result;
-          const [x, y] = project(cell.point);
-          const [right, bottom] = project([cell.point[0] + cell.pitch * .46, cell.point[1] - cell.pitch * .46]);
-          const earlier = previousCells?.[index]?.unmet ?? unmet;
-          cells.push({ x, y, rx: right - x, ry: bottom - y, unmet: unmet / cell.parcels, improvement: (earlier - unmet) / cell.parcels });
+        for (const { cell, parcels, care } of area.cells) {
           const phase = cell.id * .617 % 1;
           for (const flow of parcels) {
             const stride = flow.alternative ? 11 : 29;
@@ -205,50 +199,17 @@
           }
           if (care && cell.id % 23 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, care.alternative, phase);
         }
-        grids.push({ cells, boundary: divisions[area.city] });
         for (const depot of area.depots) stations.push({ point: project(depot.point), available: depot.available });
         hospitals.push(...area.clinics.map(project));
       }
-      const prepared = { grids, services, stations, hospitals };
+      const prepared = { services, stations, hospitals };
       frameCache.set(key, prepared);
       return prepared;
     }
 
-    function drawServiceCells(context, grids, opacity, unit) {
-      context.save();
-      context.clip(land, "evenodd");
-      for (const { cells, boundary } of grids) {
-        context.save();
-        context.clip(boundary, "evenodd");
-        for (const { x, y, rx, ry, unmet, improvement } of cells) {
-          if (improvement >= .075 && unmet < .36) {
-            context.fillStyle = "#62f1d6";
-            context.globalAlpha = opacity * (.22 + .58 * clamp(improvement * 1.5));
-          } else if (unmet < .018) {
-            context.fillStyle = "#84ead0";
-            context.globalAlpha = opacity * .042;
-          } else {
-            context.fillStyle = unmet < .56 ? "#ffc26a" : "#ff785a";
-            context.globalAlpha = opacity * (.14 + .77 * Math.sqrt(unmet));
-          }
-          context.fillRect(x - rx, y - ry, rx * 2, ry * 2);
-          if (unmet < .56 || Math.min(rx, ry) < 2.4 * unit) continue;
-          context.strokeStyle = "#ffd2a2";
-          context.globalAlpha = opacity * .58;
-          context.lineWidth = .54 * unit;
-          context.beginPath();
-          context.moveTo(x - rx, y + ry);
-          context.lineTo(x + rx, y - ry);
-          context.stroke();
-        }
-        context.restore();
-      }
-      context.restore();
-    }
-
     function paintServiceFlows(context, model, unit, opacity, movingTime, layers, city) {
-      const { grids, services, stations, hospitals } = serviceFrame(model, city);
-      if (layers.logistics) drawServiceCells(context, grids, opacity, unit);
+      const { services, stations, hospitals } = serviceFrame(model, city);
+      if (layers.logistics) paintImpact(context, model, city, unit, opacity);
       context.setLineDash([]);
       for (const { route, type, amount, alternative, phase } of services) {
         if (!layers[kinds[type].group]) continue;

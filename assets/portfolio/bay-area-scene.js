@@ -60,7 +60,7 @@
     terrain.src = request.href;
   }
 
-  const paintTraffic = window.createBayAreaTraffic(project, divisions, land);
+  const paintTraffic = window.createBayAreaTraffic(project, land);
   const cache = new WeakMap();
 
   function cameraFor(box, zoom, insets, showWholeCities) {

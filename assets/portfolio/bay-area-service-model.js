@@ -2,11 +2,33 @@
   "use strict";
 
   const areas = [
-    { city: "guangzhou", center: [113.290, 23.132], cols: 10, rows: 7, pitch: .023, depots: [[-3, 0, .29], [-1, -1, .91], [1, 1, .75], [3, 0, .33]], clinics: [[-2, -1], [2, 1]] },
-    { city: "dongguan", center: [113.755, 23.020], cols: 9, rows: 7, pitch: .021, depots: [[-3, -1, .46], [0, 1, 1], [3, -1, .34]], clinics: [[-2, 0], [2, -1]] },
-    { city: "shenzhen", center: [114.050, 22.609], cols: 11, rows: 8, pitch: .022, depots: [[-4, 0, .28], [-2, -2, .86], [1, 0, 1], [3, 1, .82], [4, -2, .36]], clinics: [[-3, -1], [1, -1], [4, 1]] }
+    {
+      city: "guangzhou", center: [113.290, 23.132], pitch: .023,
+      footprint: [[-2.6, 1.1, 5.25, 4.55], [2.75, .15, 5.25, 4.45], [0, -2.5, 4.1, 3.55]],
+      depots: [[-3, 0, .29], [-1, -1, .91], [1, 1, .75], [3, 0, .33]],
+      clinics: [[-2, -1], [2, 1]]
+    },
+    {
+      city: "dongguan", center: [113.755, 23.020], pitch: .021,
+      footprint: [[-2.45, .9, 4.8, 4.2], [2.15, -1.1, 5.15, 4.45], [1.4, 2.0, 3.55, 4.0]],
+      depots: [[-3, -1, .46], [0, 1, 1], [3, -1, .34]],
+      clinics: [[-2, 0], [2, -1]]
+    },
+    {
+      city: "shenzhen", center: [114.050, 22.609], pitch: .022,
+      footprint: [[-3.75, -.85, 4.9, 4.8], [1.0, -1.9, 5.15, 4.8], [4.9, 1.1, 4.6, 4.7]],
+      depots: [[-4, 0, .28], [-2, -2, .86], [1, 0, 1], [3, 1, .82], [4, -2, .36]],
+      clinics: [[-3, -1], [1, -1], [4, 1]]
+    }
   ];
   const subdivisions = 3;
+  const maximumDeliveryDistance = .132;
+
+  function smooth(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
   function distance(a, b) {
     return Math.hypot((a[0] - b[0]) * .921, a[1] - b[1]);
   }
@@ -33,31 +55,42 @@
   }
 
   function makeArea(area, land, urban, boundary, id) {
-    const { center, city } = area;
-    const cols = area.cols * subdivisions, rows = area.rows * subdivisions;
+    const { center, city, footprint } = area;
     const pitch = area.pitch / subdivisions;
-    const point = (col, row) => [center[0] + col * pitch, center[1] + row * pitch];
-    const cells = [];
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const x = col - (cols - 1) / 2;
-        const y = row - (rows - 1) / 2;
-        const location = point(x, y);
+    const west = Math.floor(Math.min(...footprint.map(([x, , rx]) => x - rx)) * subdivisions);
+    const east = Math.ceil(Math.max(...footprint.map(([x, , rx]) => x + rx)) * subdivisions);
+    const south = Math.floor(Math.min(...footprint.map(([, y, , ry]) => y - ry)) * subdivisions);
+    const north = Math.ceil(Math.max(...footprint.map(([, y, , ry]) => y + ry)) * subdivisions);
+    const point = (col, row) => [center[0] + (col + .5) * pitch, center[1] + (row + .5) * pitch];
+    const candidates = [];
+    for (let row = south; row <= north; row++) {
+      for (let col = west; col <= east; col++) {
+        const x = (col + .5) / subdivisions;
+        const y = (row + .5) / subdivisions;
+        const edge = Math.max(...footprint.map(([cx, cy, rx, ry]) =>
+          1 - Math.hypot((x - cx) / rx, (y - cy) / ry)
+        ));
+        const coverage = smooth(edge / .30);
+        if (coverage < .01) continue;
+        const location = point(col, row);
         if (!contains(boundary, location) || !contains(land, location)) continue;
         const built = contains(urban, location);
         const weight = built ? 1 : .46;
         const coarseCol = Math.floor(col / subdivisions);
         const coarseRow = Math.floor(row / subdivisions);
-        const activity = weight * (1 + (coarseCol * 7 + coarseRow * 11 + id * 5) % 8 * .16) / subdivisions ** 2;
-        cells.push({ id: row * cols + col, point: location, pitch, built, parcels: 7 * activity, appointments: 4 * activity });
+        const variation = (coarseCol * 7 + coarseRow * 11 + id * 5) & 7;
+        const activity = weight * (1 + variation * .16) / subdivisions ** 2;
+        candidates.push({
+          id: (row - south) * (east - west + 1) + col - west, col, row, point: location, pitch, coverage, built, activity
+        });
       }
     }
-    if (!cells.length) return;
+    if (!candidates.length) return;
 
     // Snap the existing sites to land inside their own municipality.
     function facility([col, row, vulnerability]) {
-      const location = point(col * subdivisions, row * subdivisions);
-      const cell = cells.reduce((best, item) => distance(item.point, location) < distance(best.point, location) ? item : best);
+      const location = point(col * subdivisions - .5, row * subdivisions - .5);
+      const cell = candidates.reduce((best, item) => distance(item.point, location) < distance(best.point, location) ? item : best);
       const [x, y] = cell.point;
       const offset = [x + pitch * .16, y - pitch * .15];
       return { point: contains(boundary, offset) && contains(land, offset) ? offset : cell.point, vulnerability, load: 0 };
@@ -65,15 +98,23 @@
 
     const depots = area.depots.map(facility);
     const clinics = area.clinics.map(facility);
-    for (const cell of cells) {
+    const cells = [];
+    for (const { activity, ...cell } of candidates) {
       const distances = (items) => items.map(({ point }, id) => ({
         id, gap: distance(cell.point, point),
         crossing: [(cell.point[0] + point[0]) / 2, (cell.point[1] + point[1]) / 2]
       })).sort((a, b) => a.gap - b.gap);
       cell.delivery = distances(depots);
+      // Taper the sample at the normal delivery limit so the corridor has no abrupt cutoff.
+      cell.coverage *= smooth((maximumDeliveryDistance - cell.delivery[0].gap) / .037);
+      if (cell.coverage < .01) continue;
       cell.care = distances(clinics);
+      cell.parcels = 7 * activity * cell.coverage;
+      cell.appointments = 4 * activity * cell.coverage;
       depots[cell.delivery[0].id].load += cell.parcels;
+      cells.push(cell);
     }
+    if (!cells.length) return;
     for (const depot of depots) depot.capacity = depot.load * 1.26;
     return { city, cells, depots, clinics, parcelDemand: cells.reduce((total, cell) => total + cell.parcels, 0) };
   }
@@ -91,7 +132,7 @@
     const localWater = cells.map(({ point }) => waterAt(point));
     const deliverable = cells.map(({ delivery }, index) => delivery.filter(({ gap, crossing }) => {
       const water = Math.max(localWater[index] * .94, waterAt(crossing));
-      return water < .84 && gap * (1 + 1.4 * water) <= .132;
+      return water < .84 && gap * (1 + 1.4 * water) <= maximumDeliveryDistance;
     }));
     const cellResults = cells.map((cell) => ({ cell, parcels: [], unmet: cell.parcels, care: null }));
 
