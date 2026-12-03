@@ -62,8 +62,6 @@
 
   const paintTraffic = window.createBayAreaTraffic(project, divisions, land);
   const cache = new WeakMap();
-  const stormFrom = project([113.06, 23.27]);
-  const stormTo = project([114.31, 22.58]);
 
   function cameraFor(box, zoom, insets, showWholeCities) {
     const usableWidth = box.width - (insets?.right ?? 0);
@@ -192,43 +190,50 @@
     return entry.canvas;
   }
 
-  function storm(context, { clock, severity }, unit, time, opacity) {
-    if (severity < .02) return;
-    const shift = clamp((clock - 5) / 19);
-    const px = mix(stormFrom[0], stormTo[0], shift), py = mix(stormFrom[1], stormTo[1], shift);
-    const radius = 105 + 56 * severity;
+  function glow(context, { point, radius, level }, opacity, water) {
+    if (level < .025) return;
+    const [x, y] = project(point);
+    const rx = radius[0] * 220, ry = radius[1] * 239;
     context.save();
-    context.translate(px, py);
-    context.rotate(.55);
-    context.scale(1, .63);
-    const rain = context.createRadialGradient(0, 0, 1, 0, 0, radius);
-    rain.addColorStop(0, "rgba(74, 153, 250, .44)");
-    rain.addColorStop(.45, "rgba(65, 116, 231, .30)");
-    rain.addColorStop(.76, "rgba(52, 95, 198, .22)");
-    rain.addColorStop(1, "rgba(29, 69, 151, 0)");
-    context.fillStyle = rain;
-    context.globalAlpha = opacity * severity;
-    context.fillRect(-radius, -radius, radius * 2, radius * 2);
-    context.strokeStyle = "#86aaff";
-    context.lineWidth = 1.20 * unit;
-    for (const distance of [.46, .71, .87]) {
-      context.beginPath();
-      context.ellipse(0, 0, radius * distance, radius * distance, 0, 0, Math.PI * 2);
-      context.globalAlpha = opacity * severity * (1 - distance) * .79;
-      context.stroke();
-    }
-    context.setLineDash([]);
-    context.beginPath();
-    for (let i = 0; i < 120; i++) {
-      const x = ((i * 83) % 211) - 105;
-      const y = ((i * 137 + time * 43) % 212) - 105;
-      if (Math.hypot(x, y) > radius * .77) continue;
-      context.moveTo(x, y);
-      context.lineTo(x - 2.3 * unit, y + 6.5 * unit);
-    }
-    context.globalAlpha = opacity * severity * .49;
-    context.stroke();
+    context.translate(x, y);
+    context.scale(rx, ry);
+    const gradient = context.createRadialGradient(0, 0, 0, 0, 0, 1);
+    gradient.addColorStop(0, water ? "#657eeb" : "#519dff");
+    gradient.addColorStop(.50, water ? "#5b7bdf7a" : "#4b83e878");
+    gradient.addColorStop(1, "#4b78e000");
+    context.fillStyle = gradient;
+    context.globalAlpha = opacity * level;
+    context.fillRect(-1, -1, 2, 2);
     context.restore();
+  }
+
+  function paintWeather(context, weather, unit, time, opacity, local = false) {
+    if (!weather.wet) return;
+    context.save();
+    context.clip(land, "evenodd");
+    for (const pool of weather.pools) glow(context, pool, opacity * .37, true);
+    context.restore();
+
+    for (const band of weather.rain) {
+      glow(context, band, opacity * (local ? .25 : .52), false);
+      if (local || band.level < .075) continue;
+      const [x, y] = project(band.point);
+      const rx = band.radius[0] * 220, ry = band.radius[1] * 239;
+      context.beginPath();
+      for (let i = 0; i < 46; i++) {
+        const dx = ((i * .618) % 1) * 2 - 1;
+        const dy = ((i * .371 + time * .47) % 1) * 2 - 1;
+        if (dx * dx + dy * dy > .77) continue;
+        context.moveTo(x + dx * rx, y + dy * ry);
+        context.lineTo(x + dx * rx - 2 * unit, y + dy * ry + 5 * unit);
+      }
+      context.save();
+      context.strokeStyle = "#9fc9ff";
+      context.lineWidth = .92 * unit;
+      context.globalAlpha = opacity * band.level * .66;
+      context.stroke();
+      context.restore();
+    }
   }
 
   function screenPoint(camera, [x, y]) {
@@ -304,7 +309,7 @@
     context.drawImage(drawBase(context, box, camera, layers, ratio), 0, 0, box.width, box.height);
     context.save();
     useCamera(context, camera);
-    if (layers.rain) storm(context, weather, unit, time, opacity);
+    if (layers.rain) paintWeather(context, weather, unit, time, opacity);
     paintTraffic(context, unit, { ...options, city: null });
     context.restore();
     renderCities(context, box, camera, opacity, language, insets, targets);
@@ -377,7 +382,8 @@
         const paths = convert(path);
         const points = paths[0];
         const a = points[Math.floor((points.length - 1) / 2)], b = points[Math.ceil((points.length - 1) / 2)];
-        return { ...entry, path: linesPath(paths), point: project([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) };
+        const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        return { ...entry, path: linesPath(paths), point: project(middle), samples: [points[0], middle, points.at(-1)] };
       })
     };
   };
@@ -490,13 +496,14 @@
   window.drawBayAreaCity = function drawBayAreaCity(context, box, options, data, view, outages) {
     const camera = localCamera(box, data, view);
     const unit = 1 / camera.scale;
-    const { layers, ratio, language } = options;
+    const { layers, ratio, language, weather, time } = options;
     context.save();
     context.globalAlpha = 1;
     context.drawImage(drawBase(context, box, camera, layers, ratio, data), 0, 0, box.width, box.height);
     context.save();
     useCamera(context, camera);
-    paintTraffic(context, unit, { ...options, opacity: .52, city: data.id });
+    if (layers.rain) paintWeather(context, weather, unit, time, .76, true);
+    paintTraffic(context, unit, { ...options, opacity: .66, city: data.id });
     drawMetro(context, data, unit);
     context.globalAlpha = 1;
     drawLocalOutages(context, outages, unit);

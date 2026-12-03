@@ -66,7 +66,10 @@
     const depots = area.depots.map(facility);
     const clinics = area.clinics.map(facility);
     for (const cell of cells) {
-      const distances = (items) => items.map((site, id) => ({ id, gap: distance(cell.point, site.point) })).sort((a, b) => a.gap - b.gap);
+      const distances = (items) => items.map(({ point }, id) => ({
+        id, gap: distance(cell.point, point),
+        crossing: [(cell.point[0] + point[0]) / 2, (cell.point[1] + point[1]) / 2]
+      })).sort((a, b) => a.gap - b.gap);
       cell.delivery = distances(depots);
       cell.care = distances(clinics);
       depots[cell.delivery[0].id].load += cell.parcels;
@@ -75,16 +78,22 @@
     return { city, cells, depots, clinics, parcelDemand: cells.reduce((total, cell) => total + cell.parcels, 0) };
   }
 
-  function parcelCapacity(site, wetness) {
-    const exposure = site.vulnerability * wetness;
-    return site.capacity * (exposure >= .89 ? 0 : 1 - .91 * exposure ** 1.32);
+  function parcelCapacity(site, water) {
+    const exposure = (.72 + .42 * site.vulnerability) * water;
+    const loss = Math.max(0, Math.min(1, (exposure - .12) / .77));
+    return site.capacity * (1 - loss ** 1.35);
   }
 
-  function simulateArea({ city, cells, depots, clinics, parcelDemand }, rain, wetness) {
-    const supply = depots.map(site => parcelCapacity(site, wetness));
+  function simulateArea({ city, cells, depots, clinics, parcelDemand }, { waterAt, rainAt }) {
+    const supply = depots.map((site) => parcelCapacity(site, waterAt(site.point)));
     const remaining = supply.slice();
-    const cellResults = cells.map(cell => ({ cell, parcels: [], unmet: cell.parcels, care: null }));
-    const threshold = .132 - .063 * wetness;
+    const approaches = clinics.map(({ point }) => waterAt(point));
+    const localWater = cells.map(({ point }) => waterAt(point));
+    const deliverable = cells.map(({ delivery }, index) => delivery.filter(({ gap, crossing }) => {
+      const water = Math.max(localWater[index] * .94, waterAt(crossing));
+      return water < .84 && gap * (1 + 1.4 * water) <= .132;
+    }));
+    const cellResults = cells.map((cell) => ({ cell, parcels: [], unmet: cell.parcels, care: null }));
 
     function allocate(targets, alternative) {
       const requested = new Float64Array(depots.length);
@@ -102,19 +111,26 @@
       });
     }
 
-    allocate(cells.map(cell => cell.delivery[0].gap <= threshold ? cell.delivery[0].id : -1), false);
+    allocate(cells.map(({ delivery }, index) => deliverable[index][0]?.id === delivery[0].id ? delivery[0].id : -1), false);
     for (let stage = 0; stage < 2; stage++) {
-      allocate(cellResults.map(({ cell, unmet }) => (unmet > .001
-        ? cell.delivery.slice(1).find(({ id, gap }) => gap <= threshold && remaining[id] > .001)?.id ?? -1
+      allocate(cellResults.map(({ cell, unmet }, index) => (unmet > .001
+        ? deliverable[index].find(({ id }) => id !== cell.delivery[0].id && remaining[id] > .001)?.id ?? -1
         : -1)), true);
     }
 
-    for (const result of cellResults) {
+    for (const [index, result] of cellResults.entries()) {
       const { cell } = result;
-      const target = cell.care.find(({ gap }) => gap * (1 + wetness * .85) < .148);
-      if (!target) continue;
-      const activity = (1 - rain * (cell.built ? .43 : .53)) * (1 - wetness * Math.min(.37, target.gap * 2.9));
-      result.care = { point: clinics[target.id].point, amount: cell.appointments * activity };
+      const water = localWater[index];
+      const rain = rainAt(cell.point);
+      let bestCost = .148;
+      for (const { id, gap, crossing } of cell.care) {
+        const routeWater = Math.max(.65 * water, waterAt(crossing), .83 * approaches[id]);
+        const travel = gap * (1 + 1.75 * routeWater);
+        if (routeWater > .86 || travel >= bestCost) continue;
+        bestCost = travel;
+        const activity = (1 - rain * (cell.built ? .33 : .44)) * (1 - .39 * water) * (1 - .40 * routeWater);
+        result.care = { point: clinics[id].point, amount: cell.appointments * activity, alternative: id !== cell.care[0].id };
+      }
     }
 
     let unserved = 0, rerouted = 0, visits = 0;
@@ -141,43 +157,52 @@
       const boundary = prepare(window.bayAreaBoundaries?.[area.city] || []);
       return makeArea(area, land, urban, boundary, id);
     }).filter(Boolean);
-    const cache = new Map();
-
-    const baseline = { models: regions.map((area) => simulateArea(area, 0, 0)) };
+    const trends = new Map();
+    const snapshots = new Map();
+    const baseline = { models: regions.map((area) => simulateArea(area, weatherAt(0))) };
     const normalVisits = baseline.models.map((model) => model.metrics.visits);
     for (const { metrics } of baseline.models) metrics.visits = 1;
-    let lastStep = 0;
+    let latestFrame = 0;
     let latest = baseline;
+    const updatesPerSecond = 4;
 
-    function simulate(area, index, { severity, phase }) {
-      const wetness = phase === 3 ? severity ** .65 : severity;
-      const result = simulateArea(area, severity * (.88 + index * .06), wetness * (.86 + index * .07));
+    function simulate(area, index, weather) {
+      const result = simulateArea(area, weather);
       result.metrics.visits /= normalVisits[index];
       return result;
     }
 
-    function sample({ clock, severity }) {
-      if (severity <= 0) return baseline;
-      const step = Math.round(clock * 5);
-      if (step !== lastStep) {
-        const weather = weatherAt(step / 5, true, null);
-        latest = { models: regions.map((area, index) => simulate(area, index, weather)) };
-        lastStep = step;
+    function frameAt(frame) {
+      if (!snapshots.has(frame)) {
+        const weather = weatherAt(frame / updatesPerSecond);
+        if (!weather.wet) return baseline.models;
+        if (snapshots.size >= 16) snapshots.delete(snapshots.keys().next().value);
+        snapshots.set(frame, regions.map((area, index) => simulate(area, index, weather)));
       }
+      return snapshots.get(frame);
+    }
+
+    function sample(weather) {
+      if (!weather.wet) return baseline;
+      const frame = Math.round(weather.clock * updatesPerSecond);
+      if (frame === latestFrame) return latest;
+      latestFrame = frame;
+      // Compare with a fixed earlier instant so scrubbing shows the same recovery as playback.
+      latest = { models: frameAt(frame), previous: frameAt(frame - 3 * updatesPerSecond) };
       return latest;
     }
 
     const period = weatherAt.period;
     const samples = Math.ceil(period);
     function trend(city) {
-      if (cache.has(city)) return cache.get(city);
+      if (trends.has(city)) return trends.get(city);
       const index = regions.findIndex((area) => area.city === city);
       if (index < 0) return;
       const series = Array.from({ length: samples + 1 }, (_, step) => {
-        const weather = weatherAt(step * period / samples, true, null);
+        const weather = weatherAt(step * period / samples);
         return simulate(regions[index], index, weather).metrics;
       });
-      cache.set(city, series);
+      trends.set(city, series);
       return series;
     }
 

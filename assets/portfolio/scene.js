@@ -17,10 +17,13 @@
   const attribution = document.querySelector("[data-atlas-attribution]");
   const cityExplorer = window.createBayCityExplorer?.(explorer, updateLayout);
   const replay = explorer?.querySelector("[data-atlas-auto]");
+  const scrubber = explorer?.querySelector("[data-atlas-progress]");
+  const percent = explorer?.querySelector("[data-atlas-percent]");
   const stages = [...document.querySelectorAll("[data-atlas-stage]")];
   const phaseLabels = [...document.querySelectorAll("[data-atlas-phase]")];
   const layerButtons = [...document.querySelectorAll("[data-bay-layer]")];
-  const hasMap = Boolean(hero && window.drawBayAreaScene && window.bayAreaWeather);
+  const weatherAt = window.bayAreaWeather;
+  const hasMap = Boolean(hero && window.drawBayAreaScene && weatherAt);
   const layers = { roads: true, logistics: true, healthcare: true, rain: true, relief: true, boundaries: true };
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -53,12 +56,12 @@
   let mapZoom = 0;
   let mapInsets;
   let serviceModel;
-  let lastTrend;
   let progress = 0;
   let loopTime = 0;
   let mapTime = 0;
+  let scenarioClock = motion.matches ? weatherAt?.examples[2] ?? 0 : 0;
+  let scenarioPlaying = true;
   let loopsPaused = false;
-  let heldPhase = null;
   let visiblePhase = -1;
   let layoutChanged = true;
   let viewportChanged = true;
@@ -128,21 +131,37 @@
     if (visiblePhase === phase) return;
     visiblePhase = phase;
     for (const label of phaseLabels) label.hidden = Number(label.dataset.atlasPhase) !== phase;
-    for (const button of stages) button.classList.toggle("is-current", Number(button.dataset.atlasStage) === phase);
+    for (const button of stages) {
+      const current = Number(button.dataset.atlasStage) === phase;
+      button.classList.toggle("is-current", current);
+      button.setAttribute("aria-pressed", String(current));
+    }
     if (mapInsets) updateLayout();
   }
 
-  function drawLandscape() {
-    const pausedByPreference = motion.matches && heldPhase === null;
-    const weather = window.bayAreaWeather(mapTime, layers.rain, pausedByPreference ? 2 : heldPhase);
+  function syncTimeline(weather, language) {
     syncPhase(weather.phase);
+    if (!scrubber) return;
+    const value = Math.round(weather.clock / weatherAt.period * 100);
+    const phaseName = stages[weather.phase].querySelector(`[data-copy="${language}"]`).textContent;
+    const description = phaseName + " · " + value + "%";
+    if (scrubber.valueAsNumber !== value) scrubber.valueAsNumber = value;
+    if (scrubber.getAttribute("aria-valuetext") !== description) {
+      scrubber.setAttribute("aria-valuetext", description);
+      percent.textContent = value + "%";
+    }
+  }
+
+  function drawLandscape(elapsed) {
+    const weather = weatherAt(scenarioClock, layers.rain);
     const language = document.documentElement.dataset.language === "en" ? "en" : "zh";
+    syncTimeline(weather, language);
     if (!serviceModel && window.createBayAreaServiceModel) {
-      serviceModel = window.createBayAreaServiceModel(window.bayAreaGeography, window.bayAreaWeather);
+      serviceModel = window.createBayAreaServiceModel(window.bayAreaGeography, weatherAt);
     }
     const model = serviceModel?.sample(weather);
     const options = {
-      zoom: mapZoom, time: mapTime, weather, model, opacity: sceneOpacity, layers, language, ratio: pixelRatio,
+      zoom: mapZoom, time: mapTime, elapsed, weather, model, opacity: sceneOpacity, layers, language, ratio: pixelRatio,
       insets: mapInsets, inspect: Boolean(explorer?.open), city: cityExplorer?.selected
     };
     const targets = window.drawBayAreaScene(context, { width: viewportWidth, height: viewportHeight }, options);
@@ -161,11 +180,13 @@
       const elapsed = moving && previousTick != null ? Math.min((now - previousTick) / 1000, .09) : 0;
       previousTick = moving ? now : undefined;
       loopTime += elapsed;
-      if (sceneOpacity > .06) mapTime += elapsed;
+      const mapElapsed = sceneOpacity > .06 ? elapsed : 0;
+      mapTime += mapElapsed;
+      if (weatherAt && playsScenario() && mapElapsed) scenarioClock = (scenarioClock + mapElapsed) % weatherAt.period;
       if (viewportWidth && viewportHeight) {
         context.clearRect(0, 0, viewportWidth, viewportHeight);
         if (sceneOpacity < .86) drawAmbient();
-        if (hasMap && sceneOpacity > .015) drawLandscape();
+        if (hasMap && sceneOpacity > .015) drawLandscape(mapElapsed);
         if (portraitGrid && !explorer?.open && !motion.matches) {
           portraitGrid.paint(context, bounds, progress, loopTime);
         }
@@ -181,13 +202,20 @@
     for (const button of layerButtons) {
       if (button.dataset.bayLayer === layer) button.setAttribute("aria-pressed", String(enabled));
     }
-    if (layer === "rain" && !enabled && heldPhase !== null) selectStage(0);
     syncReplay();
     updateLayout();
   }
 
+  function playsScenario() {
+    return scenarioPlaying && layers.rain && !loopsPaused && !motion.matches;
+  }
+
   function syncReplay() {
-    if (replay) replay.setAttribute("aria-pressed", String(heldPhase === null && layers.rain && !loopsPaused && !motion.matches));
+    if (!replay) return;
+    const playing = playsScenario();
+    replay.hidden = motion.matches;
+    replay.querySelector("[data-atlas-play]").hidden = playing;
+    replay.querySelector("[data-atlas-pause]").hidden = !playing;
   }
 
   function setPaused(paused) {
@@ -204,9 +232,7 @@
   }
 
   function selectStage(phase) {
-    heldPhase = phase;
-    for (const button of stages) button.setAttribute("aria-pressed", String(Number(button.dataset.atlasStage) === phase));
-    syncReplay();
+    scenarioClock = playsScenario() ? weatherAt.stages[phase] : weatherAt.examples[phase];
     updateLayout();
   }
 
@@ -233,16 +259,23 @@
         selectStage(Number(button.dataset.atlasStage));
       });
     }
-    replay.hidden = motion.matches;
+    syncReplay();
     replay.addEventListener("click", () => {
-      if (heldPhase === null && layers.rain && !loopsPaused) {
-        selectStage(visiblePhase < 0 ? 0 : visiblePhase);
-        return;
+      scenarioPlaying = !playsScenario();
+      if (scenarioPlaying) {
+        if (scenarioClock >= weatherAt.period) scenarioClock = 0;
+        if (!layers.rain) setLayer("rain", true);
+        if (loopsPaused) setPaused(false);
       }
-      mapTime = 0;
+      syncReplay();
+      updateLayout();
+    });
+    scrubber.addEventListener("input", () => {
+      scenarioPlaying = false;
+      scenarioClock = scrubber.valueAsNumber / 100 * weatherAt.period;
       if (!layers.rain) setLayer("rain", true);
-      if (loopsPaused) setPaused(false);
-      selectStage(null);
+      syncReplay();
+      updateLayout();
     });
   }
 
@@ -269,8 +302,8 @@
 
   motion.addEventListener("change", () => {
     if (loopControl) loopControl.hidden = motion.matches;
-    if (replay) replay.hidden = motion.matches;
-    selectStage(heldPhase);
+    syncReplay();
+    updateLayout();
   });
   document.addEventListener("visibilitychange", () => {
     previousTick = undefined;

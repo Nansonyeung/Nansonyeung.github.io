@@ -194,8 +194,13 @@
 
     function insets(width) {
       if (width > 900) return selected ? { right: drawer.offsetWidth + 33 } : undefined;
+      const panelEnd = Math.ceil(panel.getBoundingClientRect().bottom);
+      const inset = panelEnd + "px";
+      if (selected && dialog.style.getPropertyValue("--atlas-panel-end") !== inset) {
+        dialog.style.setProperty("--atlas-panel-end", inset);
+      }
       return {
-        top: panel.getBoundingClientRect().bottom + 14,
+        top: panelEnd + 14,
         bottom: selected ? drawer.offsetHeight + 38 : 79
       };
     }
@@ -291,7 +296,9 @@
         }
       }
 
-      const outages = local?.outages.filter((event) => weather.severity >= event.intensity) ?? [];
+      const outages = local?.outages.filter(({ samples, intensity }) =>
+        samples.some((point) => .91 * weather.waterAt(point) + .24 * weather.rainAt(point) >= intensity)
+      ) ?? [];
       renderEvents(outages, language);
       const width = map.clientWidth, height = map.clientHeight;
       if (!local || !width || !height) return;

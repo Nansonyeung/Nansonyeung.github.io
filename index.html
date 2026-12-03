@@ -13,23 +13,24 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css?v=5168e532f120">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=7a4e020ac293">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-geography.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-service-model.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-flows.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-scene.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/bay-area-city.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/portrait-grid.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/scene.js?v=5168e532f120"></script>
-  <script defer src="./assets/portfolio/research-scenes.js?v=5168e532f120"></script>
+  <script defer src="./assets/portfolio/site.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-geography.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-weather.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-service-model.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-flows.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/bay-area-city.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/portrait-grid.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/scene.js?v=7a4e020ac293"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=7a4e020ac293"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -477,10 +478,22 @@
         <button class="icon-button" type="button" data-atlas-close aria-label="关闭地图" data-aria-label-zh="关闭地图" data-aria-label-en="Close map" autofocus>×</button>
       </div>
       <div class="atlas-timeline" role="group" aria-label="降雨情景" data-aria-label-zh="降雨情景" data-aria-label-en="Rainfall sequence">
-        <button type="button" data-atlas-stage="0" aria-pressed="false"><span data-copy="zh">常态流动</span><span lang="en" data-copy="en">Normal flow</span></button><button type="button" data-atlas-stage="1" aria-pressed="false"><span data-copy="zh">降雨增强</span><span lang="en" data-copy="en">Rain intensifies</span></button><button type="button" data-atlas-stage="2" aria-pressed="false"><span data-copy="zh">暴雨扰动</span><span lang="en" data-copy="en">Rain disruption</span></button><button type="button" data-atlas-stage="3" aria-pressed="false"><span data-copy="zh">雨后恢复</span><span lang="en" data-copy="en">Recovery</span></button>
-        <button type="button" data-atlas-auto aria-pressed="true"><span data-copy="zh">自动循环</span><span lang="en" data-copy="en">Auto cycle</span></button>
+        <button type="button" data-atlas-stage="0" aria-pressed="false"><span data-copy="zh">常态流动</span><span lang="en" data-copy="en">Normal flow</span></button><button type="button" data-atlas-stage="1" aria-pressed="false"><span data-copy="zh">降雨增强</span><span lang="en" data-copy="en">Rain intensifies</span></button><button type="button" data-atlas-stage="2" aria-pressed="false"><span data-copy="zh">暴雨扰动</span><span lang="en" data-copy="en">Storm disruption</span></button><button type="button" data-atlas-stage="3" aria-pressed="false"><span data-copy="zh">雨后恢复</span><span lang="en" data-copy="en">Recovery</span></button>
       </div>
-      <p class="atlas-explanation"><span data-atlas-phase="0"><span data-copy="zh">配送网格由邻近站点覆盖，就医流线连向可达医院。</span><span lang="en" data-copy="en">Nearby depots cover the delivery cells while care trips connect residents to reachable hospitals.</span></span><span data-atlas-phase="1" hidden><span data-copy="zh">部分站点减容，其他站点利用余量接单，就医出行开始减少。</span><span lang="en" data-copy="en">Some depots lose capacity. Nearby depots take on deliveries and hospital visits fall.</span></span><span data-atlas-phase="2" hidden><span data-copy="zh">受损站点停运，橙色网格出现未送达需求。就医流线变少、变细。</span><span lang="en" data-copy="en">Damaged depots suspend service. Orange cells show unmet deliveries, and health-seeking flows thin out.</span></span><span data-atlas-phase="3" hidden><span data-copy="zh">站点逐步恢复供给，未送达网格缩减，就医流量回升。</span><span lang="en" data-copy="en">Depot capacity returns, delivery gaps shrink, and hospital visits rebound.</span></span></p>
+      <div class="atlas-playback" role="group" aria-label="情景回放" data-aria-label-zh="情景回放" data-aria-label-en="Scenario playback">
+        <button type="button" data-atlas-auto>
+          <span data-atlas-pause><span data-copy="zh">暂停</span><span lang="en" data-copy="en">Pause</span></span>
+          <span data-atlas-play hidden><span data-copy="zh">播放</span><span lang="en" data-copy="en">Play</span></span>
+        </button>
+        <input type="range" min="0" max="100" value="0" data-atlas-progress aria-label="情景进度" data-aria-label-zh="情景进度" data-aria-label-en="Scenario progress">
+        <span class="atlas-percent" data-atlas-percent aria-hidden="true">0%</span>
+      </div>
+      <p class="atlas-scenario-key">
+        <span data-copy="zh">情景模拟</span><span lang="en" data-copy="en">Simulated scenario</span>
+        <span class="atlas-grid-gap"><span data-copy="zh">配送受阻</span><span lang="en" data-copy="en">Delivery gap</span></span>
+        <span class="atlas-grid-recovery"><span data-copy="zh">缺口缓解</span><span lang="en" data-copy="en">Gap easing</span></span>
+      </p>
+      <p class="atlas-explanation"><span data-atlas-phase="0"><span data-copy="zh">配送网格由邻近站点覆盖，就医流线连向可达医院。</span><span lang="en" data-copy="en">Nearby depots cover the delivery cells while care trips connect residents to reachable hospitals.</span></span><span data-atlas-phase="1" hidden><span data-copy="zh">雨团先后进入各地，积水和站点减容出现在不同片区。</span><span lang="en" data-copy="en">Rain bands arrive at different times. Ponding and depot capacity losses develop in different neighborhoods.</span></span><span data-atlas-phase="2" hidden><span data-copy="zh">同一时刻，有的片区中断加剧，有的已缓解。后续雨团可让已缓解的片区再次受阻。</span><span lang="en" data-copy="en">Disruption can worsen in one neighborhood as it eases in another. A later rain band can interrupt service again.</span></span><span data-atlas-phase="3" hidden><span data-copy="zh">雨势退去后，积水消退较慢的片区仍可能受阻。</span><span lang="en" data-copy="en">After the rain passes, service can still be disrupted where standing water drains more slowly.</span></span></p>
       <div class="landscape-layers atlas-layers" role="group" aria-label="湾区图层" data-aria-label-zh="湾区图层" data-aria-label-en="Bay Area layers">
         <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="logistics" aria-pressed="true"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Urban logistics</span></button><button type="button" data-bay-layer="healthcare" aria-pressed="true"><span data-copy="zh">医疗出行</span><span lang="en" data-copy="en">Healthcare travel</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
       </div>
@@ -510,7 +523,7 @@
     </div>
     <div class="atlas-city-section atlas-city-interruptions">
       <h4><span data-copy="zh">情景中断</span><span lang="en" data-copy="en">Simulated disruptions</span></h4>
-      <p data-atlas-city-clear hidden><span data-copy="zh">当前阶段没有设定中断。</span><span lang="en" data-copy="en">No closures in this phase.</span></p>
+      <p data-atlas-city-clear hidden><span data-copy="zh">此刻示例区段通行。</span><span lang="en" data-copy="en">The sample segments are open at this point.</span></p>
       <ul data-atlas-city-outages hidden></ul>
     </div>
     <section class="atlas-city-section" aria-labelledby="atlas-metrics-title">
@@ -520,7 +533,7 @@
       </dl>
       <div class="atlas-trend" aria-hidden="true">
         <canvas data-atlas-trend width="438" height="52"></canvas>
-        <div><span data-copy="zh">常态</span><span lang="en" data-copy="en">Normal</span><span data-copy="zh">暴雨</span><span lang="en" data-copy="en">Storm</span><span data-copy="zh">雨后</span><span lang="en" data-copy="en">Recovery</span></div>
+        <div><span data-copy="zh">起始</span><span lang="en" data-copy="en">Start</span><span data-copy="zh">情景进度</span><span lang="en" data-copy="en">Scenario progress</span><span data-copy="zh">结束</span><span lang="en" data-copy="en">End</span></div>
       </div>
       <p class="atlas-city-note"><span data-copy="zh">本市示例网格的情景模拟。就医以常态为 100%。</span><span lang="en" data-copy="en">City scenario using sample cells. Normal visit volume = 100%.</span></p>
     </section>
@@ -529,7 +542,7 @@
       <summary><span data-copy="zh">线路与雨情图例</span><span lang="en" data-copy="en">Map legend</span></summary>
       <div class="atlas-legend-content">
         <div class="atlas-legend-group"><h3><span data-copy="zh">物流</span><span lang="en" data-copy="en">Logistics</span></h3><ul><li data-atlas-key="parcel"><span data-copy="zh">末端配送</span><span lang="en" data-copy="en">Last-mile parcels</span></li><li data-atlas-key="delivery"><span data-copy="zh">外卖配送</span><span lang="en" data-copy="en">Food delivery</span></li><li data-atlas-key="truck"><span data-copy="zh">货车运输</span><span lang="en" data-copy="en">Truck freight</span></li><li data-atlas-key="rail"><span data-copy="zh">地铁货运情景</span><span lang="en" data-copy="en">Metro freight scenario</span></li></ul></div><div class="atlas-legend-group"><h3><span data-copy="zh">医疗</span><span lang="en" data-copy="en">Healthcare</span></h3><ul><li data-atlas-key="visit"><span data-copy="zh">居民就医</span><span lang="en" data-copy="en">Hospital visits</span></li><li data-atlas-key="referral"><span data-copy="zh">跨院转诊</span><span lang="en" data-copy="en">Hospital referrals</span></li><li data-atlas-key="emergency"><span data-copy="zh">急救转运</span><span lang="en" data-copy="en">Emergency transport</span></li></ul></div>
-        <ul class="atlas-impact-key"><li data-atlas-effect="gap"><b aria-hidden="true">▧</b><span data-copy="zh">未送达需求网格</span><span lang="en" data-copy="en">Unmet delivery cells</span></li><li data-atlas-effect="transfer"><b aria-hidden="true">↗</b><span data-copy="zh">改派配送流</span><span lang="en" data-copy="en">Reassigned deliveries</span></li><li data-atlas-effect="interrupt"><b aria-hidden="true">×</b><span data-copy="zh">中断与站点停运</span><span lang="en" data-copy="en">Closures and depot outages</span></li><li data-atlas-effect="delay"><b aria-hidden="true">◷</b><span data-copy="zh">延迟</span><span lang="en" data-copy="en">Delays</span></li><li data-atlas-effect="shrink"><b aria-hidden="true">◎</b><span data-copy="zh">外卖范围收缩</span><span lang="en" data-copy="en">Reduced delivery reach</span></li></ul>
+        <ul class="atlas-impact-key"><li data-atlas-effect="transfer"><b aria-hidden="true">↗</b><span data-copy="zh">改派配送流</span><span lang="en" data-copy="en">Reassigned deliveries</span></li><li data-atlas-effect="care-redirect"><b aria-hidden="true">↗</b><span data-copy="zh">就医改道</span><span lang="en" data-copy="en">Redirected care trips</span></li><li data-atlas-effect="interrupt"><b aria-hidden="true">×</b><span data-copy="zh">中断与站点停运</span><span lang="en" data-copy="en">Closures and depot outages</span></li><li data-atlas-effect="delay"><b aria-hidden="true">◷</b><span data-copy="zh">延迟</span><span lang="en" data-copy="en">Delays</span></li><li data-atlas-effect="shrink"><b aria-hidden="true">◎</b><span data-copy="zh">外卖范围收缩</span><span lang="en" data-copy="en">Reduced delivery reach</span></li></ul>
         <div class="landscape-layers atlas-layers atlas-geography-controls" role="group" aria-label="地理图层" data-aria-label-zh="地理图层" data-aria-label-en="Geographic layers">
           <button type="button" data-bay-layer="relief" aria-pressed="true"><span data-copy="zh">地形</span><span lang="en" data-copy="en">Relief</span></button><button type="button" data-bay-layer="boundaries" aria-pressed="true"><span data-copy="zh">行政边界</span><span lang="en" data-copy="en">City boundaries</span></button>
         </div>

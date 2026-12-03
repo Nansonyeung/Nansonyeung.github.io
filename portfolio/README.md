@@ -79,10 +79,12 @@ python3 -m http.server 8080
 
 九市与两个特别行政区轮廓由 [mapchina 0.1.0](https://github.com/xmc811/mapchina/tree/053136c) 的区县边界归并。广深市界保留较细的轮廓，与[广州](https://www.gz.gov.cn/attachment/7/7950/7950670/10612862.pdf#page=4)及[深圳](https://mzj.sz.gov.cn/szmz/pc/bmxx/mzfwzy/xzqh/bmxx/content/post_2925240.html)的区划范围核对。服务网格的边长为原网格的三分之一，网格按所属市界及陆地范围裁切。本站提供归并后的[地图边界数据](../assets/portfolio/bay-area-boundaries.js)，采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
-导航中的「学术概念」可比较常态流动、降雨增强、暴雨扰动和雨后恢复。点击全景地图上的广州或深圳，可打开对应的中心城区放大框。拖动地图可以平移，滚轮与正负按钮可以缩放。两座城市的末端送达率、改派需求、未送达需求与相对就医流量分别在其放大框内显示，随全景雨情切换。配送指标按本市示例网格的常态需求计算，就医流量以本市常态为 100%。
+导航中的「学术概念」可回放常态流动、降雨增强、暴雨扰动和雨后恢复。拖动情景进度条可暂停并对比不同时间点。多轮雨带按各自的时间和路径移动。示例积水区具有不同的汇水与退水速率，网格、站点和线路依据其位置的雨情与积水变化。橙红色表示配送缺口，青绿色表示该网格的缺口近期缩小。
+
+点击全景地图上的广州或深圳，可打开中心城区放大框。拖动地图可平移，滚轮与正负按钮可缩放。各市的末端送达率、改派需求、未送达需求与相对就医流量随情景时间更新。配送指标按本市示例网格的常态需求计算，就医流量以本市常态为 100%。
 
 局部街道来自 OpenStreetMap。广州使用 [guangzhou-3d 路网快照](https://github.com/Tsdsj/guangzhou-3d/tree/8e985efd338e85692b78c28c163c77e3daf08342)，深圳使用 [route-plan 收录的 Geofabrik 提取数据](https://github.com/konrad9523/route-plan/tree/e7625412ba6bfd02d5facc2d947e64e828bcf34d)。地铁线形、站点与名称来自 [Metro-Map 的 OpenStreetMap 数据](https://github.com/oer-afk/Metro-Map/tree/a6a931ecfddecd0ccc734dd714a2ecd032765be0)。[广州](../assets/portfolio/cities/guangzhou.json)与[深圳](../assets/portfolio/cities/shenzhen.json)局部数据经过裁切、简化与坐标编码。两份数据均采用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，署名 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
-局部地图上的地铁区间和道路中断为暴雨情景的一部分。研究区「动效设置」可暂停全站循环动画。开启系统「减少动态效果」时，可手动对比各静态情景。
+局部地图上的地铁区间和道路在示例区段达到各自的情景阈值时中断，随着积水减轻可重新通行。雨带、积水和服务变化均为学术情景演示。研究区「动效设置」可暂停全站循环动画。开启系统「减少动态效果」时，可在进度条上手动比较不同时间点。
 
 摄影区的广州塔、中山孙文西路、韶关北江桥三图来自本人小红书主页的公开预览，可在 `gallery` 中用原图替换。

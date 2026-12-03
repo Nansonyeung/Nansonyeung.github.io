@@ -7,8 +7,6 @@
     return t * t * (3 - 2 * t);
   }
 
-  const phases = [0, 5, 11, 20, 28];
-  const phaseSamples = [2.5, 8.7, 15, 23.8];
   const kinds = {
     parcel: { group: "logistics", color: "#75ebbe", shape: "square" },
     delivery: { group: "logistics", color: "#ffdb84", width: 2.65, dash: [], speed: .36, shape: "diamond" },
@@ -51,20 +49,6 @@
     ["delivery", [114.05, 22.55], .135],
     ["delivery", [113.30, 23.13], .097]
   ];
-
-  function weather(time, enabled, heldPhase) {
-    const period = phases.at(-1);
-    const cycles = Math.floor(time / period);
-    const clock = heldPhase == null ? time % period : phaseSamples[heldPhase];
-    if (!enabled) return { clock, phase: 0, severity: 0, accumulated: 0 };
-    const phase = clock < phases[1] ? 0 : clock < phases[2] ? 1 : clock < phases[3] ? 2 : 3;
-    const rise = clamp((clock - phases[1]) / (phases[2] - phases[1]));
-    const fall = clamp((clock - phases[3]) / (period - phases[3]));
-    const severity = ease(rise) * (1 - ease(fall));
-    const integral = (t) => t * t * t * (1 - .5 * t);
-    const accumulated = 16 * cycles + 6 * integral(rise) + Math.max(0, Math.min(9, clock - 11)) + 8 * (fall - integral(fall));
-    return { clock, phase, severity, accumulated: heldPhase == null ? accumulated : time * severity };
-  }
 
   function linearRoute(positions, project) {
     const points = positions.map(project);
@@ -173,13 +157,15 @@
     context.restore();
   }
 
-  weather.period = phases.at(-1);
-  window.bayAreaWeather = weather;
   window.createBayAreaTraffic = function createBayAreaTraffic(project, divisions, land) {
-    const paths = routes.map(([type, response, points], index) => ({
-      ...linearRoute(points, project), type, response, offset: (index * .617) % 1,
-      mark: type === "emergency" || type === "truck" || type === "referral" || (type === "delivery" && response === "interrupt")
-    }));
+    const paths = routes.map(([type, response, points], index) => {
+      const path = linearRoute(points, project);
+      const geographic = { ...path, points };
+      const sites = [.28, .44, .60, .76].map((fraction) => ({
+        fraction, point: position(geographic, fraction).slice(0, 2)
+      }));
+      return { ...path, type, response, sites, offset: (index * .617) % 1, distance: 0 };
+    });
     const facilities = [...new Map(routes.filter(([type]) => type === "emergency" || type === "referral")
       .map(([, , points]) => [points.at(-1).join(","), project(points.at(-1))])).values()];
     const frameCache = new WeakMap();
@@ -204,18 +190,20 @@
 
       for (const area of region ? [region] : model.models) {
         const cells = [];
-        for (const result of area.cells) {
+        const previousCells = model.previous?.find(({ city }) => city === area.city)?.cells;
+        for (const [index, result] of area.cells.entries()) {
           const { cell, unmet, parcels, care } = result;
           const [x, y] = project(cell.point);
           const [right, bottom] = project([cell.point[0] + cell.pitch * .46, cell.point[1] - cell.pitch * .46]);
-          cells.push({ x, y, rx: right - x, ry: bottom - y, unmet: unmet / cell.parcels });
+          const earlier = previousCells?.[index]?.unmet ?? unmet;
+          cells.push({ x, y, rx: right - x, ry: bottom - y, unmet: unmet / cell.parcels, improvement: (earlier - unmet) / cell.parcels });
           const phase = cell.id * .617 % 1;
           for (const flow of parcels) {
             const stride = flow.alternative ? 11 : 29;
             if (cell.id % stride !== 0 || flow.amount < cell.parcels * .07) continue;
             addFlow(flow.point, cell.point, "parcel", flow.amount / cell.parcels, flow.alternative, phase);
           }
-          if (care && cell.id % 23 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, false, phase);
+          if (care && cell.id % 23 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, care.alternative, phase);
         }
         grids.push({ cells, boundary: divisions[area.city] });
         for (const depot of area.depots) stations.push({ point: project(depot.point), available: depot.available });
@@ -232,13 +220,16 @@
       for (const { cells, boundary } of grids) {
         context.save();
         context.clip(boundary, "evenodd");
-        for (const { x, y, rx, ry, unmet } of cells) {
-          if (unmet < .02) {
+        for (const { x, y, rx, ry, unmet, improvement } of cells) {
+          if (improvement >= .075 && unmet < .36) {
+            context.fillStyle = "#62f1d6";
+            context.globalAlpha = opacity * (.22 + .58 * clamp(improvement * 1.5));
+          } else if (unmet < .018) {
             context.fillStyle = "#84ead0";
-            context.globalAlpha = opacity * .06;
+            context.globalAlpha = opacity * .042;
           } else {
-            context.fillStyle = unmet < .56 ? "#ffc275" : "#ff8868";
-            context.globalAlpha = opacity * (.16 + .72 * Math.sqrt(unmet));
+            context.fillStyle = unmet < .56 ? "#ffc26a" : "#ff785a";
+            context.globalAlpha = opacity * (.14 + .77 * Math.sqrt(unmet));
           }
           context.fillRect(x - rx, y - ry, rx * 2, ry * 2);
           if (unmet < .56 || Math.min(rx, ry) < 2.4 * unit) continue;
@@ -261,7 +252,7 @@
       context.setLineDash([]);
       for (const { route, type, amount, alternative, phase } of services) {
         if (!layers[kinds[type].group]) continue;
-        const color = alternative ? "#ffd08a" : kinds[type].color;
+        const color = alternative ? (type === "parcel" ? "#ffd08a" : "#cbb8ff") : kinds[type].color;
         context.lineWidth = unit * (alternative ? 1.58 : .53 + .82 * amount);
         context.globalAlpha = opacity * (alternative ? .51 + .32 * amount : .22 + .28 * amount);
         context.strokeStyle = color;
@@ -306,32 +297,36 @@
         }
       }
     }
-    const catches = centers.map(([type, point, radius]) => ({ type, point: project(point), radius: Math.abs(project([point[0] + radius, point[1]])[0] - project(point)[0]) }));
+    const catches = centers.map(([type, point, radius]) => ({
+      type, point, projected: project(point),
+      radius: Math.abs(project([point[0] + radius, point[1]])[0] - project(point)[0])
+    }));
 
-    return function paintTraffic(context, unit, { time, weather, model, opacity, layers, city }) {
-      const { severity, accumulated } = weather;
+    return function paintTraffic(context, unit, { time, elapsed = 0, weather, model, opacity, layers, city }) {
+      const { rainAt, waterAt } = weather;
       const markers = [];
       context.save();
       context.lineCap = "round";
       context.lineJoin = "round";
-      if (model) paintServiceFlows(context, model, unit, opacity, time - .43 * accumulated, layers, city);
+      if (model) paintServiceFlows(context, model, unit, opacity, time, layers, city);
       if (city) {
         context.restore();
         return;
       }
-      for (const { type, point, radius } of catches) {
+      for (const { type, point, projected, radius } of catches) {
         if (!layers[kinds[type].group]) continue;
+        const impact = Math.max(rainAt(point) * .63, waterAt(point));
         context.save();
-        context.translate(...point);
+        context.translate(...projected);
         context.lineWidth = unit * 1.12;
         context.strokeStyle = kinds[type].color;
         context.setLineDash([3.3 * unit, 4 * unit]);
-        context.globalAlpha = opacity * (.25 + .26 * severity);
+        context.globalAlpha = opacity * (.25 + .26 * impact);
         circle(context, radius);
         context.stroke();
         context.setLineDash([]);
-        context.globalAlpha = opacity * (.40 + .38 * severity);
-        circle(context, radius * (1 - severity * .48));
+        context.globalAlpha = opacity * (.40 + .38 * impact);
+        circle(context, radius * (1 - impact * .48));
         context.stroke();
         context.globalAlpha = opacity * .076;
         context.fillStyle = kinds[type].color;
@@ -343,16 +338,23 @@
         const { type, response } = route;
         const kind = kinds[type];
         if (!layers[kind.group]) continue;
-        const impact = response ? severity : 0;
-        const blocked = response === "interrupt" && impact > .46;
+        let impact = 0, cut = .56;
+        if (response) {
+          for (const { point, fraction } of route.sites) {
+            const disruption = clamp(waterAt(point) * .93 + rainAt(point) * .32);
+            if (disruption <= impact) continue;
+            impact = disruption;
+            cut = fraction;
+          }
+        }
+        const blocked = response === "interrupt" && impact > .50;
         const shrink = response === "shrink" ? impact * .43 : 0;
         const last = 1 - shrink;
-        const cut = type === "truck" ? .46 : .57;
-        const gap = .085 * ease((impact - .46) / .54);
+        const gap = .10 * ease((impact - .48) / .37);
         context.lineWidth = unit * kind.width;
         context.strokeStyle = kind.color;
         context.setLineDash(kind.dash.map((length) => length * unit));
-        const alpha = opacity * (type === "delivery" || type === "emergency" ? .65 : .44);
+        const alpha = opacity * (type === "delivery" || type === "emergency" ? .65 : .44) * (1 - .32 * impact);
         if (shrink > .04 || blocked) {
           context.globalAlpha = alpha * .32;
           context.setLineDash([2 * unit, 4 * unit]);
@@ -364,18 +366,18 @@
         if (blocked) {
           context.globalAlpha = alpha * .27;
           trace(context, route, cut + gap, 1);
-          if (route.mark) markers.push([position(route, cut), "interrupt", ease((impact - .46) / .22)]);
+          markers.push([position(route, cut), "interrupt", ease((impact - .50) / .24)]);
         }
         if (response === "delay" && impact > .29) {
           context.setLineDash([2 * unit, 3.5 * unit]);
           context.strokeStyle = "#ffc476";
           context.globalAlpha = alpha * impact * .86;
-          trace(context, route, .42, .68);
-          if (route.mark) markers.push([position(route, .58), "delay", impact]);
+          trace(context, route, cut - .11, cut + .11);
+          if (type === "emergency" || type === "truck" || type === "referral") markers.push([position(route, cut), "delay", impact]);
         }
 
-        const movingTime = time - (response === "delay" ? .70 * accumulated : 0);
-        const head = (movingTime * kind.speed + route.offset) % 1;
+        route.distance = (route.distance + elapsed * kind.speed * (1 - .64 * impact)) % 1;
+        const head = (route.distance + route.offset) % 1;
         const number = type === "truck" || type === "delivery" ? 3 : 2;
         for (let i = 0; i < number; i++) {
           const fraction = (1 + head - i / number) % 1;
