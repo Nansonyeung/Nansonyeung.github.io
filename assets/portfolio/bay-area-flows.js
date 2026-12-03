@@ -184,8 +184,10 @@
       .map(([, , points]) => [points.at(-1).join(","), project(points.at(-1))])).values()];
     const frameCache = new WeakMap();
 
-    function serviceFrame(model) {
-      if (frameCache.has(model)) return frameCache.get(model);
+    function serviceFrame(model, city) {
+      const region = city && model.models.find((area) => area.city === city);
+      const key = region || model;
+      if (frameCache.has(key)) return frameCache.get(key);
       const cells = [], services = [], stations = [], hospitals = [];
 
       function addFlow(a, b, type, amount, alternative, phase) {
@@ -200,8 +202,8 @@
         services.push({ route: linearRoute([first, middle, last], (point) => point), type, amount, alternative, phase });
       }
 
-      for (const region of model.models) {
-        for (const result of region.cells) {
+      for (const area of region ? [region] : model.models) {
+        for (const result of area.cells) {
           const { cell, unmet, parcels, care } = result;
           const [x, y] = project(cell.point);
           const [right, bottom] = project([cell.point[0] + cell.pitch * .46, cell.point[1] - cell.pitch * .46]);
@@ -213,11 +215,11 @@
           }
           if (care && cell.id % 3 === 1) addFlow(cell.point, care.point, "visit", care.amount / cell.appointments, false, phase);
         }
-        for (const depot of region.depots) stations.push({ point: project(depot.point), available: depot.available });
-        hospitals.push(...region.clinics.map(project));
+        for (const depot of area.depots) stations.push({ point: project(depot.point), available: depot.available });
+        hospitals.push(...area.clinics.map(project));
       }
       const prepared = { cells, services, stations, hospitals };
-      frameCache.set(model, prepared);
+      frameCache.set(key, prepared);
       return prepared;
     }
 
@@ -243,8 +245,8 @@
       }
     }
 
-    function paintServiceFlows(context, model, unit, opacity, movingTime, layers) {
-      const { cells, services, stations, hospitals } = serviceFrame(model);
+    function paintServiceFlows(context, model, unit, opacity, movingTime, layers, city) {
+      const { cells, services, stations, hospitals } = serviceFrame(model, city);
       if (layers.logistics) drawServiceCells(context, cells, opacity, unit);
       context.setLineDash([]);
       for (const { route, type, amount, alternative, phase } of services) {
@@ -296,18 +298,22 @@
     }
     const catches = centers.map(([type, point, radius]) => ({ type, point: project(point), radius: Math.abs(project([point[0] + radius, point[1]])[0] - project(point)[0]) }));
 
-    return function paintTraffic(context, unit, { time, weather, model, opacity, layers, detail = false }) {
+    return function paintTraffic(context, unit, { time, weather, model, opacity, layers, city }) {
       const { severity, accumulated } = weather;
       const markers = [];
       context.save();
       context.lineCap = "round";
       context.lineJoin = "round";
-      if (model && !detail) paintServiceFlows(context, model, unit, opacity, time - .43 * accumulated, layers);
+      if (model) paintServiceFlows(context, model, unit, opacity, time - .43 * accumulated, layers, city);
+      if (city) {
+        context.restore();
+        return;
+      }
       for (const { type, point, radius } of catches) {
-        if (!layers[kinds[type].group] || (detail && type !== "delivery")) continue;
+        if (!layers[kinds[type].group]) continue;
         context.save();
         context.translate(...point);
-        context.lineWidth = unit * (detail ? 1.5 : 1.12);
+        context.lineWidth = unit * 1.12;
         context.strokeStyle = kinds[type].color;
         context.setLineDash([3.3 * unit, 4 * unit]);
         context.globalAlpha = opacity * (.25 + .26 * severity);
@@ -326,14 +332,14 @@
       for (const route of paths) {
         const { type, response } = route;
         const kind = kinds[type];
-        if (!layers[kind.group] || (detail && type !== "delivery")) continue;
+        if (!layers[kind.group]) continue;
         const impact = response ? severity : 0;
         const blocked = response === "interrupt" && impact > .46;
         const shrink = response === "shrink" ? impact * .43 : 0;
         const last = 1 - shrink;
         const cut = type === "truck" ? .46 : .57;
         const gap = .085 * ease((impact - .46) / .54);
-        context.lineWidth = unit * kind.width * (detail ? 1.2 : 1);
+        context.lineWidth = unit * kind.width;
         context.strokeStyle = kind.color;
         context.setLineDash(kind.dash.map((length) => length * unit));
         const alpha = opacity * (type === "delivery" || type === "emergency" ? .65 : .44);
@@ -348,14 +354,14 @@
         if (blocked) {
           context.globalAlpha = alpha * .27;
           trace(context, route, cut + gap, 1);
-          if (route.mark || detail) markers.push([position(route, cut), "interrupt", ease((impact - .46) / .22)]);
+          if (route.mark) markers.push([position(route, cut), "interrupt", ease((impact - .46) / .22)]);
         }
         if (response === "delay" && impact > .29) {
           context.setLineDash([2 * unit, 3.5 * unit]);
           context.strokeStyle = "#ffc476";
           context.globalAlpha = alpha * impact * .86;
           trace(context, route, .42, .68);
-          if (route.mark || detail) markers.push([position(route, .58), "delay", impact]);
+          if (route.mark) markers.push([position(route, .58), "delay", impact]);
         }
 
         const movingTime = time - (response === "delay" ? .70 * accumulated : 0);
@@ -364,13 +370,13 @@
         for (let i = 0; i < number; i++) {
           const fraction = (1 + head - i / number) % 1;
           const travel = fraction * (blocked ? cut - gap : last);
-          const size = unit * (type === "delivery" ? 2.35 : type === "emergency" ? 2.85 : 1.95) * (detail ? 1.25 : 1);
+          const size = unit * (type === "delivery" ? 2.35 : type === "emergency" ? 2.85 : 1.95);
           const fade = .30 + .70 * Math.sin(fraction * Math.PI);
           paintMover(context, kind.shape, position(route, travel), unit, size, opacity * fade, kind.color);
         }
       }
 
-      if (layers.healthcare && !detail) {
+      if (layers.healthcare) {
         for (const [x, y] of facilities) {
           context.save();
           context.translate(x, y);

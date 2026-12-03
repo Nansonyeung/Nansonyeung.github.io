@@ -13,22 +13,23 @@
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/linzhen-yang-portrait-casual.webp">
   <title>杨林臻 · 个人学术主页</title>
   <link rel="icon" type="image/png" href="./assets/portfolio/mark.png">
-  <link rel="stylesheet" href="./assets/portfolio/site.css?v=feede2dc4e9d">
+  <link rel="stylesheet" href="./assets/portfolio/site.css?v=c29cf3bc1906">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="./assets/portfolio/site.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/bay-area-geography.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/bay-area-service-model.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/bay-area-flows.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/bay-area-scene.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/portrait-grid.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/scene.js?v=feede2dc4e9d"></script>
-  <script defer src="./assets/portfolio/research-scenes.js?v=feede2dc4e9d"></script>
+  <script defer src="./assets/portfolio/site.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-geography.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-boundaries.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-service-model.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-flows.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-scene.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/bay-area-city.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/portrait-grid.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/scene.js?v=c29cf3bc1906"></script>
+  <script defer src="./assets/portfolio/research-scenes.js?v=c29cf3bc1906"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -497,7 +498,7 @@
   <div class="atlas-attribution" data-atlas-attribution hidden>
     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a>
   </div>
-  <dialog class="atlas-explorer" id="bay-area-map" data-atlas-explorer aria-labelledby="atlas-title" aria-describedby="atlas-note">
+  <dialog class="atlas-explorer" id="bay-area-map" data-atlas-explorer aria-labelledby="atlas-title" aria-describedby="atlas-city-hint">
     <div class="atlas-panel">
       <div class="atlas-heading">
         <h2 id="atlas-title"><span data-copy="zh">大湾区交通与服务网络</span><span lang="en" data-copy="en">Bay Area transport and services</span></h2>
@@ -511,26 +512,48 @@
       <div class="landscape-layers atlas-layers" role="group" aria-label="湾区图层" data-aria-label-zh="湾区图层" data-aria-label-en="Bay Area layers">
         <button type="button" data-bay-layer="roads" aria-pressed="true"><span data-copy="zh">主干路网</span><span lang="en" data-copy="en">Road network</span></button><button type="button" data-bay-layer="logistics" aria-pressed="true"><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Urban logistics</span></button><button type="button" data-bay-layer="healthcare" aria-pressed="true"><span data-copy="zh">医疗出行</span><span lang="en" data-copy="en">Healthcare travel</span></button><button type="button" data-bay-layer="rain" aria-pressed="true"><span data-copy="zh">极端降雨</span><span lang="en" data-copy="en">Extreme rainfall</span></button>
       </div>
+      <p id="atlas-city-hint" class="atlas-city-hint"><span data-copy="zh">点击地图上的广州或深圳查看局部。</span><span lang="en" data-copy="en">Select Guangzhou or Shenzhen on the map to zoom in.</span></p>
     </div>
-    <aside class="atlas-monitor" aria-labelledby="atlas-metrics-title">
-      <section class="atlas-metrics">
-        <div class="atlas-metrics-heading">
-          <h3 id="atlas-metrics-title"><span data-copy="zh">服务量变化</span><span lang="en" data-copy="en">Service flows</span></h3>
-          <span><span data-copy="zh">情景模拟</span><span lang="en" data-copy="en">Simulation</span></span>
-        </div>
-        <dl class="atlas-metrics-values">
-          <div class="atlas-stat-parcel"><dt><span data-copy="zh">末端送达率</span><span lang="en" data-copy="en">Delivery rate</span></dt><dd data-atlas-metric="delivery">100%</dd></div>
-          <div class="atlas-stat-care"><dt><span data-copy="zh">相对就医流量</span><span lang="en" data-copy="en">Visit volume</span></dt><dd data-atlas-metric="visits">100%</dd></div>
-          <div class="atlas-stat-small"><dt><span data-copy="zh">改派需求</span><span lang="en" data-copy="en">Reassigned</span></dt><dd data-atlas-metric="rerouted">0%</dd></div>
-          <div class="atlas-stat-small"><dt><span data-copy="zh">未送达需求</span><span lang="en" data-copy="en">Unmet demand</span></dt><dd data-atlas-metric="unserved">0%</dd></div>
-        </dl>
-        <div class="atlas-trend" aria-hidden="true">
-          <canvas data-atlas-trend width="234" height="57"></canvas>
-          <div><span data-copy="zh">常态</span><span lang="en" data-copy="en">Normal</span><span data-copy="zh">暴雨</span><span lang="en" data-copy="en">Storm</span><span data-copy="zh">雨后</span><span lang="en" data-copy="en">Recovery</span></div>
-        </div>
-        <p id="atlas-note"><span data-copy="zh">广州、东莞、深圳示例网格。就医以常态为 100%。</span><span lang="en" data-copy="en">Guangzhou, Dongguan and Shenzhen examples. Normal visits = 100%.</span></p>
-      </section>
-    <details class="atlas-legend" data-atlas-legend>
+    <div class="atlas-city-targets">
+      <button type="button" class="atlas-city-pin" data-atlas-city-pin="guangzhou" aria-controls="atlas-city-detail" aria-expanded="false" aria-label="查看广州局部地图" data-aria-label-zh="查看广州局部地图" data-aria-label-en="Explore Guangzhou"></button><button type="button" class="atlas-city-pin" data-atlas-city-pin="shenzhen" aria-controls="atlas-city-detail" aria-expanded="false" aria-label="查看深圳局部地图" data-aria-label-zh="查看深圳局部地图" data-aria-label-en="Explore Shenzhen"></button>
+    </div>
+    <aside class="atlas-city-detail" id="atlas-city-detail" data-atlas-city-detail aria-labelledby="atlas-city-title" hidden>
+    <header class="atlas-city-header">
+      <h3 id="atlas-city-title" tabindex="-1"><span data-atlas-city-name="guangzhou" hidden><span data-copy="zh">广州</span><span lang="en" data-copy="en">Guangzhou</span></span><span data-atlas-city-name="shenzhen" hidden><span data-copy="zh">深圳</span><span lang="en" data-copy="en">Shenzhen</span></span></h3>
+      <button class="button button-small button-quiet" type="button" data-atlas-city-close><span data-copy="zh">返回湾区</span><span lang="en" data-copy="en">Back to Bay Area</span></button>
+    </header>
+    <div class="atlas-city-frame">
+      <canvas data-atlas-city-canvas width="560" height="330" role="img" aria-label="局部地铁和街道路网，标记情景中断" data-aria-label-zh="局部地铁和街道路网，标记情景中断" data-aria-label-en="Local metro and street network with scenario disruptions"></canvas>
+      <div class="atlas-city-tools" role="group" aria-label="局部地图缩放" data-aria-label-zh="局部地图缩放" data-aria-label-en="Local map zoom">
+        <button type="button" data-atlas-city-zoom="1" aria-label="放大地图" data-aria-label-zh="放大地图" data-aria-label-en="Zoom in">+</button>
+        <button type="button" data-atlas-city-zoom="-1" aria-label="缩小地图" data-aria-label-zh="缩小地图" data-aria-label-en="Zoom out">−</button>
+        <button type="button" data-atlas-city-zoom="reset"><span data-copy="zh">复位</span><span lang="en" data-copy="en">Reset</span></button>
+      </div>
+      <div class="atlas-city-status" aria-live="polite" data-atlas-city-status>
+        <span data-atlas-city-loading><span data-copy="zh">正在载入街道与地铁</span><span lang="en" data-copy="en">Loading streets and metro</span></span>
+        <span data-atlas-city-error hidden><span data-copy="zh">街道与地铁图层加载失败</span><span lang="en" data-copy="en">Street and metro layers could not load</span>
+          <button type="button" class="button button-small button-quiet" data-atlas-city-retry><span data-copy="zh">重试</span><span lang="en" data-copy="en">Retry</span></button>
+        </span>
+      </div>
+    </div>
+    <div class="atlas-city-section atlas-city-interruptions">
+      <h4><span data-copy="zh">情景中断</span><span lang="en" data-copy="en">Simulated disruptions</span></h4>
+      <p data-atlas-city-clear hidden><span data-copy="zh">当前阶段没有设定中断。</span><span lang="en" data-copy="en">No closures in this phase.</span></p>
+      <ul data-atlas-city-outages hidden></ul>
+    </div>
+    <section class="atlas-city-section" aria-labelledby="atlas-metrics-title">
+      <h4 id="atlas-metrics-title"><span data-copy="zh">本市情景指标</span><span lang="en" data-copy="en">City scenario metrics</span></h4>
+      <dl class="atlas-metrics-values">
+        <div class="atlas-stat-parcel"><dt><span data-copy="zh">末端送达率</span><span lang="en" data-copy="en">Delivery rate</span></dt><dd data-atlas-metric="delivery">—</dd></div><div class="atlas-stat-care"><dt><span data-copy="zh">相对就医流量</span><span lang="en" data-copy="en">Visit volume</span></dt><dd data-atlas-metric="visits">—</dd></div><div class="atlas-stat-small"><dt><span data-copy="zh">改派需求</span><span lang="en" data-copy="en">Reassigned</span></dt><dd data-atlas-metric="rerouted">—</dd></div><div class="atlas-stat-small"><dt><span data-copy="zh">未送达需求</span><span lang="en" data-copy="en">Unmet demand</span></dt><dd data-atlas-metric="unserved">—</dd></div>
+      </dl>
+      <div class="atlas-trend" aria-hidden="true">
+        <canvas data-atlas-trend width="438" height="52"></canvas>
+        <div><span data-copy="zh">常态</span><span lang="en" data-copy="en">Normal</span><span data-copy="zh">暴雨</span><span lang="en" data-copy="en">Storm</span><span data-copy="zh">雨后</span><span lang="en" data-copy="en">Recovery</span></div>
+      </div>
+      <p class="atlas-city-note"><span data-copy="zh">本市示例网格的情景模拟。就医以常态为 100%。</span><span lang="en" data-copy="en">City scenario using sample cells. Normal visit volume = 100%.</span></p>
+    </section>
+  </aside>
+    <details class="atlas-legend atlas-map-key" data-atlas-legend>
       <summary><span data-copy="zh">线路与雨情图例</span><span lang="en" data-copy="en">Map legend</span></summary>
       <div class="atlas-legend-content">
         <div class="atlas-legend-group"><h3><span data-copy="zh">物流</span><span lang="en" data-copy="en">Logistics</span></h3><ul><li data-atlas-key="parcel"><span data-copy="zh">末端配送</span><span lang="en" data-copy="en">Last-mile parcels</span></li><li data-atlas-key="delivery"><span data-copy="zh">外卖配送</span><span lang="en" data-copy="en">Food delivery</span></li><li data-atlas-key="truck"><span data-copy="zh">货车运输</span><span lang="en" data-copy="en">Truck freight</span></li><li data-atlas-key="rail"><span data-copy="zh">地铁货运情景</span><span lang="en" data-copy="en">Metro freight scenario</span></li></ul></div><div class="atlas-legend-group"><h3><span data-copy="zh">医疗</span><span lang="en" data-copy="en">Healthcare</span></h3><ul><li data-atlas-key="visit"><span data-copy="zh">居民就医</span><span lang="en" data-copy="en">Hospital visits</span></li><li data-atlas-key="referral"><span data-copy="zh">跨院转诊</span><span lang="en" data-copy="en">Hospital referrals</span></li><li data-atlas-key="emergency"><span data-copy="zh">急救转运</span><span lang="en" data-copy="en">Emergency transport</span></li></ul></div>
@@ -542,11 +565,6 @@
         <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
       </div>
     </details>
-    </aside>
-    <figure class="atlas-delivery" data-atlas-delivery>
-      <figcaption><span data-copy="zh">深圳外卖配送 · 放大</span><span lang="en" data-copy="en">Shenzhen food delivery · detail</span></figcaption>
-      <canvas data-atlas-delivery-canvas width="310" height="155" aria-hidden="true"></canvas>
-    </figure>
     <p class="atlas-map-credits"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
   </dialog>
   <footer class="site-footer">

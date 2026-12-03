@@ -2,9 +2,9 @@
   "use strict";
 
   const areas = [
-    { center: [113.290, 23.132], cols: 10, rows: 7, pitch: .023, depots: [[-3, 0, .29], [-1, -1, .91], [1, 1, .75], [3, 0, .33]], clinics: [[-2, -1], [2, 1]] },
-    { center: [113.755, 23.020], cols: 9, rows: 7, pitch: .021, depots: [[-3, -1, .46], [0, 1, 1], [3, -1, .34]], clinics: [[-2, 0], [2, -1]] },
-    { center: [114.050, 22.609], cols: 11, rows: 8, pitch: .022, depots: [[-4, 0, .28], [-2, -2, .86], [1, 0, 1], [3, 1, .82], [4, -2, .36]], clinics: [[-3, -1], [1, -1], [4, 1]] }
+    { city: "guangzhou", center: [113.290, 23.132], cols: 10, rows: 7, pitch: .023, depots: [[-3, 0, .29], [-1, -1, .91], [1, 1, .75], [3, 0, .33]], clinics: [[-2, -1], [2, 1]] },
+    { city: "dongguan", center: [113.755, 23.020], cols: 9, rows: 7, pitch: .021, depots: [[-3, -1, .46], [0, 1, 1], [3, -1, .34]], clinics: [[-2, 0], [2, -1]] },
+    { city: "shenzhen", center: [114.050, 22.609], cols: 11, rows: 8, pitch: .022, depots: [[-4, 0, .28], [-2, -2, .86], [1, 0, 1], [3, 1, .82], [4, -2, .36]], clinics: [[-3, -1], [1, -1], [4, 1]] }
   ];
   function distance(a, b) {
     return Math.hypot((a[0] - b[0]) * .921, a[1] - b[1]);
@@ -65,7 +65,7 @@
       depots[cell.delivery[0].id].load += cell.parcels;
     }
     for (const depot of depots) depot.capacity = depot.load * 1.26;
-    return { cells, depots, clinics };
+    return { city: area.city, cells, depots, clinics, parcelDemand: cells.reduce((total, cell) => total + cell.parcels, 0) };
   }
 
   function parcelCapacity(site, wetness) {
@@ -73,7 +73,7 @@
     return site.capacity * (exposure >= .89 ? 0 : 1 - .91 * exposure ** 1.32);
   }
 
-  function simulateArea({ cells, depots, clinics }, rain, wetness) {
+  function simulateArea({ city, cells, depots, clinics, parcelDemand }, rain, wetness) {
     const supply = depots.map(site => parcelCapacity(site, wetness));
     const remaining = supply.slice();
     const cellResults = cells.map(cell => ({ cell, parcels: [], unmet: cell.parcels, care: null }));
@@ -110,47 +110,51 @@
       result.care = { point: clinics[target.id].point, amount: cell.appointments * activity };
     }
 
-    return { cells: cellResults, depots: depots.map((depot, i) => ({ point: depot.point, available: depot.capacity ? supply[i] / depot.capacity : 0 })), clinics: clinics.map(({ point }) => point) };
+    let unserved = 0, rerouted = 0, visits = 0;
+    for (const result of cellResults) {
+      unserved += result.unmet;
+      visits += result.care?.amount ?? 0;
+      for (const flow of result.parcels) {
+        if (flow.alternative) rerouted += flow.amount;
+      }
+    }
+    return {
+      city,
+      cells: cellResults,
+      depots: depots.map((depot, i) => ({ point: depot.point, available: depot.capacity ? supply[i] / depot.capacity : 0 })),
+      clinics: clinics.map(({ point }) => point),
+      metrics: { delivery: 1 - unserved / parcelDemand, unserved: unserved / parcelDemand, rerouted: rerouted / parcelDemand, visits }
+    };
   }
 
   window.createBayAreaServiceModel = function createBayAreaServiceModel(geography, weatherAt) {
     const land = prepare(geography.land);
     const urban = prepare(geography.urban);
     const regions = areas.map((area, id) => makeArea(area, land, urban, id));
-    const parcelDemand = regions.reduce((sum, region) => sum + region.cells.reduce((total, cell) => total + cell.parcels, 0), 0);
     const cache = new Map();
 
     function simulate(weather) {
       const { severity, phase } = weather;
       const wetness = phase === 3 ? severity ** .65 : severity;
-      const models = regions.map((area, i) => simulateArea(area, severity * (.88 + i * .06), wetness * (.86 + i * .07)));
-      let unserved = 0, rerouted = 0, visits = 0;
-      for (const region of models) {
-        for (const result of region.cells) {
-          unserved += result.unmet;
-          visits += result.care?.amount ?? 0;
-          for (const flow of result.parcels) {
-            if (flow.alternative) rerouted += flow.amount;
-          }
-        }
-      }
-      return { models, unserved: unserved / parcelDemand, rerouted: rerouted / parcelDemand, visits };
+      return regions.map((area, i) => simulateArea(area, severity * (.88 + i * .06), wetness * (.86 + i * .07)));
     }
 
-    const normal = simulate(weatherAt(0, true, null));
+    const normalVisits = simulate(weatherAt(0, true, null)).map((area) => area.metrics.visits);
     function atClock(clock) {
       const step = Math.round(clock * 5);
       if (!cache.has(step)) {
-        const scenario = simulate(weatherAt(step / 5, true, null));
-        scenario.visits /= normal.visits;
-        cache.set(step, scenario);
+        const models = simulate(weatherAt(step / 5, true, null));
+        for (const [index, model] of models.entries()) model.metrics.visits /= normalVisits[index];
+        cache.set(step, { models });
       }
       return cache.get(step);
     }
 
-    const baseline = { ...normal, visits: 1 };
     const period = weatherAt.period;
-    const series = Array.from({ length: period * 2 + 1 }, (_, i) => atClock(i / 2)).map(({ unserved, visits }) => ({ delivery: 1 - unserved, visits }));
+    const baseline = atClock(0);
+    const series = Object.fromEntries(areas.map(({ city }, index) => [
+      city, Array.from({ length: period * 2 + 1 }, (_, sample) => atClock(sample / 2).models[index].metrics)
+    ]));
     return { sample: ({ clock, severity }) => severity > 0 ? atClock(clock) : baseline, series, period };
   };
 })();
