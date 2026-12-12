@@ -118,12 +118,13 @@
       "id": "prd-logistics-flood-risk",
       "explainer": {
         "src": "assets/portfolio/video/logistics-explainer.mp4",
+        "version": 2,
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/logistics-poster.webp",
         "seconds": 58,
         "title": {
-          "zh": "一场暴雨，会淹到哪些物流设施？",
-          "en": "Which logistics facilities flood in an extreme storm?"
+          "zh": "暴雨下了三小时，物流设施还好吗？",
+          "en": "How many logistics sites face high risk after three hours of rain?"
         },
         "captions": [
           {
@@ -290,12 +291,13 @@
       "id": "floodplain-social-vulnerability",
       "explainer": {
         "src": "assets/portfolio/video/floodplain-explainer.mp4",
+        "version": 2,
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/floodplain-poster.webp",
         "seconds": 58,
         "title": {
-          "zh": "谁住在洪泛区？",
-          "en": "Who lives on China's floodplains?"
+          "zh": "河水漫上岸，谁需要帮助？",
+          "en": "When rivers overflow, who needs help evacuating?"
         },
         "captions": [
           {

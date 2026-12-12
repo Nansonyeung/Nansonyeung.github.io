@@ -1,35 +1,61 @@
 WEBVTT
 
-00:00:00.190 --> 00:00:05.850
-How might an extreme storm disrupt warehouses, sorting
-and deliveries?
+00:00:00.000 --> 00:00:05.650
+How many logistics sites face high risk
+after three hours of extreme rain?
 
-00:00:06.190 --> 00:00:13.850
-The study combines 1,927 facility locations in nine Pearl
-River Delta cities with 30 m terrain and land-cover data.
+00:00:05.650 --> 00:00:08.150
+1,927 sites in nine Pearl
+River Delta cities.
 
-00:00:14.190 --> 00:00:22.850
-Four design storms feed a runoff and routing model.
-Simulated water depth is then matched to facility
-locations.
+00:00:08.150 --> 00:00:10.550
+The model tested four storm scenarios.
 
-00:00:23.190 --> 00:00:31.850
-After 180 minutes in the 100-year storm scenario, about
-20% of facilities exceed 30 cm of simulated water depth.
+00:00:10.550 --> 00:00:12.580
+How much rain runs off the surface?
 
-00:00:32.190 --> 00:00:40.850
-In stronger storms, risk rises fastest at 90–120 minutes.
-Hotspots cluster in Guangzhou, the Dongguan–Shenzhen
-corridor and Zhuhai.
+00:00:12.580 --> 00:00:15.050
+A 30 m grid models how deep water gets.
 
-00:00:41.190 --> 00:00:47.350
-Scenario maps can help prioritize site checks and
-emergency preparations.
+00:00:15.050 --> 00:00:17.870
+At 30 cm, a site is classed as high risk.
 
-00:00:47.690 --> 00:00:53.350
-Future work could add flood sensors and test how facility
-inundation affects the wider delivery network.
+00:00:17.870 --> 00:00:20.450
+Forklifts and power systems may fail.
 
-00:00:53.690 --> 00:00:57.850
-Linzhen Yang · South China University of Technology.
-Published in Urban Climate.
+00:00:20.450 --> 00:00:23.620
+100-year storm simulation: no
+high-risk sites in hour one.
+
+00:00:23.620 --> 00:00:26.050
+By minute 90, 34 sites reached high risk.
+
+00:00:26.050 --> 00:00:30.270
+By minute 120, the count rose to 200.
+That’s 166 more in half an hour.
+
+00:00:30.270 --> 00:00:33.830
+After three hours, 366 sites hit high risk.
+
+00:00:33.830 --> 00:00:37.310
+Of 1,927 sites, 366 are
+orange for high risk.
+
+00:00:37.310 --> 00:00:41.040
+That’s about one in five sites.
+
+00:00:41.040 --> 00:00:46.680
+Inspections could start with equipment
+and access points at high-risk sites.
+
+00:00:46.680 --> 00:00:50.050
+If a depot closes, which
+neighborhoods might lose deliveries?
+
+00:00:50.050 --> 00:00:53.550
+Could nearby depots take
+over those deliveries?
+
+00:00:53.550 --> 00:00:58.000
+Linzhen Yang, South China University
+of Technology. Urban Climate, 2026.

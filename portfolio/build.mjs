@@ -525,11 +525,15 @@ function imageFigure(item, prefix, isCover = false) {
 }
 
 function videoFigure(item, prefix, preload = "metadata") {
+  const assetUrl = (path) => {
+    const src = url(path, prefix);
+    return item.version && !/^https?:/i.test(src) ? `${src}?v=${encodeURIComponent(item.version)}` : src;
+  };
   return `<figure class="video-figure">
-    <video controls preload="${preload}" playsinline ${attributes("aria-label", item.title)}${item.poster ? ` poster="${url(item.poster, prefix)}"` : ""}>
-      <source src="${url(item.src, prefix)}"${item.mime ? ` type="${escape(item.mime)}"` : ""}>
-      ${(item.captions || []).map(({ src, language, title, kind = "captions" }) => `<track kind="${escape(kind)}" src="${url(src, prefix)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
-      <a href="${url(item.src, prefix)}">${label(item.title)}</a>
+    <video controls preload="${preload}" playsinline ${attributes("aria-label", item.title)}${item.poster ? ` poster="${assetUrl(item.poster)}"` : ""}>
+      <source src="${assetUrl(item.src)}"${item.mime ? ` type="${escape(item.mime)}"` : ""}>
+      ${(item.captions || []).map(({ src, language, title, kind = "captions" }) => `<track kind="${escape(kind)}" src="${assetUrl(src)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
+      <a href="${assetUrl(item.src)}">${label(item.title)}</a>
     </video>
     <figcaption>${label(item.title)}${item.caption ? `<span class="photo-credit">${label(item.caption)}</span>` : ""}</figcaption>
   </figure>`;
