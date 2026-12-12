@@ -61,9 +61,18 @@
     {
       "id": "healthcare-service-continuity",
       "conceptStages": [
-        { "zh": "常规就医", "en": "Routine care" },
-        { "zh": "洪涝中断", "en": "Disruption" },
-        { "zh": "服务接续", "en": "Continuity" }
+        {
+          "zh": "常规就医",
+          "en": "Routine care"
+        },
+        {
+          "zh": "潜在中断",
+          "en": "Potential loss"
+        },
+        {
+          "zh": "服务接续",
+          "en": "Continuity"
+        }
       ],
       "category": "health",
       "status": {
@@ -75,8 +84,8 @@
         "en": "Healthcare continuity under flooding"
       },
       "summary": {
-        "zh": "将就医需求、设施供给与空间连接放在同一框架中，研究洪涝下常规医疗服务如何维持。",
-        "en": "Bringing care-seeking demand, facility supply and spatial connections together to study the continuity of routine healthcare during floods."
+        "zh": "如果道路受淹，哪些片区的常规就医最难维持？比较地面和低空运力怎样接续服务。",
+        "en": "Where could routine care become hardest to reach when roads flood? This project compares ground and aerial support."
       },
       "cover": {
         "src": "assets/portfolio/media/healthcare-continuity.webp",
@@ -112,7 +121,219 @@
           "project": "shenzhen-healthcare-mobility"
         }
       ],
-      "media": []
+      "media": [],
+      "frames": [
+        {
+          "value": {
+            "zh": "需求",
+            "en": "Demand"
+          },
+          "detail": {
+            "zh": "从就医访问联系中识别日常往来密切的片区和机构。",
+            "en": "Identify areas and facilities linked by routine visits."
+          }
+        },
+        {
+          "value": {
+            "zh": "暴露",
+            "en": "Exposure"
+          },
+          "detail": {
+            "zh": "叠加道路积水和设施运行情景，检验哪些联系可能中断。",
+            "en": "Overlay flooded roads and facility scenarios to locate potentially disrupted links."
+          }
+        },
+        {
+          "value": {
+            "zh": "协同",
+            "en": "Coordination"
+          },
+          "detail": {
+            "zh": "比较道路与低空协同方案的任务完成率、响应时间和覆盖率。",
+            "en": "Compare task completion, response time and coverage under joint ground and air operations."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shenzhen-healthcare-mobility",
+      "conceptStages": [
+        {
+          "zh": "降雨前",
+          "en": "Before"
+        },
+        {
+          "zh": "降雨期间",
+          "en": "During"
+        },
+        {
+          "zh": "降雨后",
+          "en": "After"
+        }
+      ],
+      "category": "health",
+      "status": {
+        "zh": "论文手稿 · 深圳",
+        "en": "Manuscript · Shenzhen"
+      },
+      "title": {
+        "zh": "暴雨前后，深圳的就医社区如何变化？",
+        "en": "Health-seeking communities in Shenzhen’s heavy rain"
+      },
+      "summary": {
+        "zh": "降雨期间访问量下降的 31 个就医社区中，25 个在雨后回到或超过原有水平。来自哪些居住区的访问发生了变化？",
+        "en": "Of 31 communities where visits fell during the rain, 25 regained or exceeded earlier volumes. Did the same neighbourhoods return?"
+      },
+      "cover": {
+        "src": "assets/portfolio/media/healthcare-mobility.webp",
+        "alt": {
+          "zh": "出发地与医疗机构之间不同尺度的出行连接示意",
+          "en": "Illustration of travel connections from origins to healthcare facilities at different scales"
+        },
+        "caption": {
+          "zh": "就医出行网络概念示意",
+          "en": "Concept illustration of a healthcare mobility network"
+        }
+      },
+      "overview": {
+        "zh": "2025 年 9 月 1—16 日，深圳的就医出行经历了一轮下降和回升。我们把经常共享医疗目的地的居住格网和医疗机构称为就医网络社区（HSNC）。社区根据访问联系划分，可以跨越行政边界。这里关心的是两件事，访问量何时回到事件前水平，以及构成社区的居住格网是否仍然相同。",
+        "en": "From 1 to 16 September 2025, visits to health facilities in Shenzhen fell and then rose. A health-seeking network community (HSNC) links residential grids that share healthcare destinations with the facilities they visit. These ties can cross administrative boundaries. We tracked both the number of visits and the set of origins behind them."
+      },
+      "approach": {
+        "zh": "从位置服务数据中推断出 622,457 次访问，按访问次数将 500 米居住格网与 805 家医疗机构连接成加权二部网络。以 9 月 7 日 09:00 和 10 日 18:00（北京时间）为界，分三期、按直线距离识别社区。跨期匹配同时考虑格网与机构的重合程度。",
+        "en": "We inferred 622,457 visits from location-based service data and weighted each link between a 500 m residential grid and one of 805 facilities by its visit count. We detected communities by straight-line distance in three phases, separated at 09:00 on 7 September and 18:00 on 10 September (UTC+8). Matching across phases considered overlap in both origins and facilities."
+      },
+      "methods": [
+        "GIS",
+        "OD",
+        {
+          "zh": "二部网络",
+          "en": "Bipartite networks"
+        },
+        {
+          "zh": "社区发现",
+          "en": "Community detection"
+        }
+      ],
+      "links": [],
+      "media": [],
+      "explainer": {
+        "src": "assets/portfolio/video/hsnc-explainer.mp4",
+        "version": 1,
+        "mime": "video/mp4",
+        "poster": "assets/portfolio/video/hsnc-poster.webp",
+        "seconds": 57,
+        "title": {
+          "zh": "访问量回升，还是原来的就医社区吗？",
+          "en": "Visits rebound. Do the same origins return?"
+        },
+        "captions": [
+          {
+            "src": "assets/portfolio/video/hsnc-zh.vtt",
+            "language": "zh-CN",
+            "title": "中文",
+            "kind": "subtitles"
+          },
+          {
+            "src": "assets/portfolio/video/hsnc-en.vtt",
+            "language": "en",
+            "title": "English",
+            "kind": "subtitles"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "zh": "近距离社区的变化",
+            "en": "Inside nearby communities"
+          },
+          "paragraphs": [
+            {
+              "zh": "在 0–3 公里范围，90.51% 的可比格网在三期内始终归属同一社区。与此同时，降雨前与降雨期间配对的 26 个社区中，有 19 个访问量下降、平均就医距离增加。社区边界相对稳定时，内部的出行也会改变。",
+              "en": "Within 3 km, 90.51% of comparable grids kept the same affiliation in all three phases. Yet 19 of the 26 communities matched before and during the event saw fewer visits and a longer mean distance. Travel patterns changed even within relatively stable communities."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "南山的两个格网",
+            "en": "Two grids in Nanshan"
+          },
+          "paragraphs": [
+            {
+              "zh": "在 3–5 公里距离带，南山区一对格网流向原社区 B 所含机构的访问占比从 33.2% 升至 53.7%，之后回落至 41.3%。两格网的社区归属从 A 转为 B，随后回到 A。这是一个局部案例。",
+              "en": "In one 3–5 km example, the share of visits from two Nanshan grids to facilities originally in community B rose from 33.2% to 53.7%, then fell to 41.3%. Both grids moved from A to B and back to A. This is a local example."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "访问量回升之后",
+            "en": "After visits rebounded"
+          },
+          "paragraphs": [
+            {
+              "zh": "在 10 公里以内三个距离带合计可连续追踪的 50 个社区中，31 个在降雨期间访问量下降，其中 25 个在雨后回到或超过原有水平。这 25 个社区的前后来源格网 Jaccard 重合指数介于 0.710 与 1.000，中位数为 0.888。指数为 1，表示可比范围内的来源格网完全相同。",
+              "en": "Across the three bands within 10 km, 31 of 50 communities tracked through all phases lost visits during the event. Of those, 25 regained or exceeded their earlier volume. Their pre/post origin overlap ranged from 0.710 to 1.000, with a median Jaccard index of 0.888. A value of 1 means identical origin sets among comparable grids."
+            },
+            {
+              "zh": "位置记录可以反映访问联系，无法确认个体是否完成诊疗。较远距离带的社区划分对抽样更敏感，跨期差异也可能来自期内波动。10–30 公里仅用于诊断。",
+              "en": "Location records describe visits and cannot establish whether care was completed. Longer-distance partitions were more sensitive to sampling. Within-phase variation may account for some differences across phases. The 10–30 km band was used for diagnostics only."
+            }
+          ]
+        }
+      ],
+      "persistence": [
+        [
+          "0–3",
+          "3,236",
+          90.51
+        ],
+        [
+          "3–5",
+          "2,491",
+          83.3
+        ],
+        [
+          "5–10",
+          "2,675",
+          77.72
+        ]
+      ],
+      "manuscript": "Distance and the spatial reorganization of health-seeking networks during and after extreme rainfall in Shenzhen",
+      "frames": [
+        {
+          "value": {
+            "zh": "35,965.5",
+            "en": "35,965.5"
+          },
+          "detail": {
+            "zh": "全市各期取周一、周二的日均访问量。降雨前的数值作为比较基准。",
+            "en": "Mean daily visits on matched Mondays and Tuesdays across Shenzhen. The pre-event phase sets the baseline."
+          }
+        },
+        {
+          "value": {
+            "zh": "33,468.5",
+            "en": "33,468.5"
+          },
+          "detail": {
+            "zh": "降雨期间日均访问量比事件前低 6.94%，平均直线距离由 5.946 增至 6.042 公里。",
+            "en": "Mean daily visits fell 6.94% from baseline as mean straight-line distance rose from 5.946 to 6.042 km."
+          }
+        },
+        {
+          "value": {
+            "zh": "39,678.5",
+            "en": "39,678.5"
+          },
+          "detail": {
+            "zh": "雨后日均访问量比事件前高 10.32%，平均直线距离回落至 5.919 公里。",
+            "en": "Mean daily visits exceeded baseline by 10.32%. Mean distance fell to 5.919 km."
+          }
+        }
+      ]
     },
     {
       "id": "prd-logistics-flood-risk",
@@ -142,9 +363,18 @@
         ]
       },
       "conceptStages": [
-        { "zh": "情景降雨", "en": "Rainfall" },
-        { "zh": "地表积水", "en": "Inundation" },
-        { "zh": "设施暴露", "en": "Exposure" }
+        {
+          "zh": "情景降雨",
+          "en": "Rainfall"
+        },
+        {
+          "zh": "地表积水",
+          "en": "Inundation"
+        },
+        {
+          "zh": "设施暴露",
+          "en": "Exposure"
+        }
       ],
       "category": "logistics",
       "status": {
@@ -156,8 +386,8 @@
         "en": "Flood risk to logistics facilities in the Pearl River Delta"
       },
       "summary": {
-        "zh": "模拟多种降雨历时与重现期下的积水过程，识别物流设施的风险变化和空间热点。",
-        "en": "Simulating inundation across storm durations and return periods to characterize changing risk and spatial hotspots for logistics facilities."
+        "zh": "百年一遇暴雨模拟中，珠三角高风险物流设施从第 90 分钟的 34 处增至第 120 分钟的 200 处。",
+        "en": "In a simulated 100-year storm, the number of high-risk logistics sites rose from 34 at 90 minutes to 200 at 120 minutes."
       },
       "cover": {
         "src": "assets/portfolio/media/paper-logistics-workflow.webp",
@@ -177,12 +407,12 @@
         "creditUrl": "https://doi.org/10.1016/j.uclim.2026.102896"
       },
       "overview": {
-        "zh": "面向珠三角九市，研究不同极端降雨情景下物流设施内涝风险的时空变化，回答风险何时加速上升、在哪些地区形成热点，以及周边建成环境与风险有何关联。",
-        "en": "Across nine Pearl River Delta cities, this study asks when flood risk to logistics facilities accelerates, where hotspots cluster, and how risk is associated with the surrounding built environment."
+        "zh": "珠三角哪些物流设施最早进入高风险等级？如果只看暴雨结束时的积水图，就很难判断风险在哪半小时集中上升。",
+        "en": "Which logistics sites reach high risk first? A map of final depths alone misses when the sharpest rise occurs."
       },
       "approach": {
-        "zh": "先用 Chicago 雨型构建 10、20、50 和 100 年一遇的降雨情景。SCS 模型计算产流，元胞自动机按地形条件推演汇流。再将不同时点的模拟水深与物流设施位置匹配，比较风险等级、空间集聚与道路密度的关联。",
-        "en": "Chicago hyetographs define 10-, 20-, 50- and 100-year rainfall scenarios. The SCS model estimates runoff, and cellular automata route it over the terrain. Modeled water depths at different times are then matched to logistics facilities to assess risk, clustering and associations with road density."
+        "zh": "选取九市 1,927 处物流设施，以 10、20、50、100 年为重现期设计暴雨。用 SCS 估算产流，再通过 30 米网格上的元胞自动机模拟汇流，每隔 30 分钟在设施位置提取水深。",
+        "en": "We simulated storms with 10-, 20-, 50- and 100-year return periods for 1,927 sites in nine cities. SCS estimated runoff and a cellular automaton routed it over a 30 m grid. We sampled water depth at each site every 30 minutes."
       },
       "methods": [
         "SCS–CA",
@@ -271,21 +501,90 @@
       "sections": [
         {
           "title": {
-            "zh": "关键结论",
-            "en": "Key findings"
+            "zh": "热点在哪里？",
+            "en": "Where did high risks cluster?"
           },
           "paragraphs": [
             {
-              "zh": "高重现期情景下，风险在降雨开始后的 90–120 分钟上升较快。100 年一遇情景持续 180 分钟时，约 20% 的研究样本设施模拟积水超过 300 mm。",
-              "en": "Risk rose rapidly in the 90–120 minute window in the higher-return-period scenarios. After 180 minutes in the 100-year scenario, modeled water depth exceeded 300 mm at about 20% of the facilities studied."
+              "zh": "在百年一遇、180 分钟情景下，高风险热点集中于广州、东莞—深圳走廊和珠海。区域总体上，道路密度较高的地方往往积水较深，但这一关联在城市间有差异。",
+              "en": "At 180 minutes in the 100-year scenario, hotspots clustered in Guangzhou, along the Dongguan–Shenzhen corridor and in Zhuhai. Denser road networks tended to coincide with deeper water, with variation among cities."
             },
             {
-              "zh": "100 年一遇、180 分钟情景下，高风险热点集中在广州、东莞—深圳走廊和珠海。道路密度与设施积水深度在区域总体上呈正相关，关联强度随城市而变。",
-              "en": "In the 100-year, 180-minute scenario, high-risk clusters appeared in Guangzhou, the Dongguan–Shenzhen corridor and Zhuhai. Road density was positively associated with facility-level water depth overall, with variation across cities."
+              "zh": "设施处的模拟水深可用于安排排查顺序。判断网点能否继续运营，还需要入口高程、设备位置与现场运行记录。",
+              "en": "Simulated depth can guide site inspections. Assessing actual downtime would also require entrance elevations, equipment locations and operating records."
             }
           ]
         }
-      ]
+      ],
+      "frames": [
+        {
+          "value": {
+            "zh": "4",
+            "en": "4"
+          },
+          "detail": {
+            "zh": "以 10、20、50、100 年一遇的设计暴雨，比较同一设施的积水过程。",
+            "en": "Compare each site under design storms with return periods of 10, 20, 50 and 100 years."
+          }
+        },
+        {
+          "value": {
+            "zh": "90–120 min",
+            "en": "90–120 min"
+          },
+          "detail": {
+            "zh": "高重现期情景中，设施风险在这一时段上升较快。",
+            "en": "Risk rose rapidly during this interval in the rarer storm scenarios."
+          }
+        },
+        {
+          "value": {
+            "zh": "19.0%",
+            "en": "19.0%"
+          },
+          "detail": {
+            "zh": "到第 180 分钟，1,927 处设施中有 366 处达到高风险等级。",
+            "en": "At 180 minutes, 366 of 1,927 facilities reached the high-risk category."
+          }
+        }
+      ],
+      "chart": {
+        "title": {
+          "zh": "百年一遇情景下的高风险设施数",
+          "en": "High-risk sites in the 100-year scenario"
+        },
+        "note": {
+          "zh": "模拟水深达到 300 毫米计入高风险。各时点独立计数，样本共 1,927 处。",
+          "en": "Sites with simulated depth of at least 300 mm, counted separately at each time point. Sample size 1,927."
+        },
+        "max": 400,
+        "rows": [
+          {
+            "name": {
+              "zh": "90 分钟",
+              "en": "90 min"
+            },
+            "value": 34,
+            "display": "34"
+          },
+          {
+            "name": {
+              "zh": "120 分钟",
+              "en": "120 min"
+            },
+            "value": 200,
+            "display": "200"
+          },
+          {
+            "name": {
+              "zh": "180 分钟",
+              "en": "180 min"
+            },
+            "value": 366,
+            "display": "366"
+          }
+        ]
+      }
     },
     {
       "id": "floodplain-social-vulnerability",
@@ -315,9 +614,18 @@
         ]
       },
       "conceptStages": [
-        { "zh": "洪泛区", "en": "Floodplain" },
-        { "zh": "人口叠置", "en": "Population" },
-        { "zh": "脆弱性分析", "en": "Vulnerability" }
+        {
+          "zh": "洪泛区",
+          "en": "Floodplain"
+        },
+        {
+          "zh": "人口叠置",
+          "en": "Population"
+        },
+        {
+          "zh": "脆弱性分析",
+          "en": "Vulnerability"
+        }
       ],
       "category": "resilience",
       "status": {
@@ -329,8 +637,8 @@
         "en": "Social vulnerability in Chinese floodplains"
       },
       "summary": {
-        "zh": "比较全国 361 个城市的洪泛区暴露，分析人口流动、老龄化与社会脆弱性的空间关联。",
-        "en": "Comparing floodplain exposure across 361 cities and mapping how mobility and ageing are associated with social vulnerability."
+        "zh": "重庆的洪泛区暴露人口最多，约 1,969 万人。按洪泛区占全市土地面积的比例看，仙桃和潜江居前。",
+        "en": "Chongqing had the largest estimated floodplain population, at 19.69 million. Xiantao and Qianjiang led by the share of land in floodplains."
       },
       "cover": {
         "src": "assets/portfolio/media/paper-floodplain.webp",
@@ -350,12 +658,12 @@
         "creditUrl": "https://doi.org/10.1038/s41598-026-46528-4"
       },
       "overview": {
-        "zh": "将洪泛区范围与人口资料叠合，辨别城市之间的暴露差异，并考察流动人口和老龄化在哪里与较高的社会脆弱性相伴。",
-        "en": "This study overlays mapped floodplains with population data to compare cities and identify where population mobility and ageing are associated with higher social vulnerability."
+        "zh": "有多少人生活在洪泛区？一座城市有多少土地位于洪泛区？比较中国 361 个城市，前一个问题反映潜在服务规模，后一个问题反映城市避开洪泛区的空间余地。",
+        "en": "Across 361 Chinese cities, the population living on floodplains indicates the scale of potential support needs. The share of city land on floodplains shows how much room there is to avoid exposure."
       },
       "approach": {
-        "zh": "利用 2020 年人口普查和人口格网估算洪泛区内人口，以主成分分析构建脆弱性表征，再以多尺度地理加权回归分析空间差异。",
-        "en": "The analysis combines the 2020 census with population grids to estimate floodplain exposure, uses principal component analysis to characterize vulnerability, and applies multiscale geographically weighted regression to study spatial variation."
+        "zh": "以 2020 年人口普查校准 100 米人口格网，叠加洪泛区范围估算暴露人口。用主成分分析归纳社会经济变量，再用多尺度地理加权回归（MGWR）比较各类因素与相对暴露的空间关联。",
+        "en": "We calibrated a 100 m population grid with the 2020 census and overlaid floodplain boundaries. Principal components summarised socioeconomic variables. Multiscale geographically weighted regression (MGWR) estimated how their associations with relative exposure varied across space."
       },
       "methods": [
         "PCA",
@@ -365,13 +673,17 @@
       "sections": [
         {
           "title": {
-            "zh": "关键结论",
-            "en": "Key findings"
+            "zh": "社会因素的空间尺度",
+            "en": "At what scale do associations vary?"
           },
           "paragraphs": [
             {
-              "zh": "暴露人口总量与洪泛区覆盖比例呈现不同的空间格局。暴露总量排名靠前的多为人口规模较大的城市。分析还显示，不同地区的脆弱性与人口流动、就地老龄化的关联不同。",
-              "en": "The number of people exposed and the share of land within floodplains follow different spatial patterns. Large metropolitan populations dominate the absolute-exposure rankings. The relationships with population mobility and ageing vary across regions."
+              "zh": "流动人口和生计不稳定两个主成分的模型带宽均为 30 个城市，老龄化和教育主成分的带宽均为 358 个城市。前两项关联更具地方性，后两项接近全国尺度。",
+              "en": "The model selected bandwidths of 30 cities for both migration and livelihood instability, compared with 358 for ageing and education. The first two associations varied more locally."
+            },
+            {
+              "zh": "带宽表示估计局部关系时参考的邻近城市数。洪泛区人口是空间叠加估计，不能据此推算某次洪水的实际受灾人数。",
+              "en": "Bandwidth indicates the number of neighbouring cities used to estimate a local relationship. Estimated floodplain populations do not measure casualties or the number affected in a specific flood."
             }
           ]
         }
@@ -385,61 +697,76 @@
           "url": "https://doi.org/10.1038/s41598-026-46528-4"
         }
       ],
-      "media": []
-    },
-    {
-      "id": "shenzhen-healthcare-mobility",
-      "conceptStages": [
-        { "zh": "灾前", "en": "Before" },
-        { "zh": "灾中", "en": "During" },
-        { "zh": "灾后", "en": "After" }
-      ],
-      "category": "health",
-      "status": {
-        "zh": "实证研究 · 进行中",
-        "en": "Empirical study · Ongoing"
-      },
-      "title": {
-        "zh": "极端天气下的深圳就医出行",
-        "en": "Healthcare mobility during extreme weather"
-      },
-      "summary": {
-        "zh": "比较灾前、灾中和灾后的就医出行，分析不同距离带的服务社区如何重组。",
-        "en": "Comparing healthcare trips before, during and after extreme weather to examine how service communities reorganize at different travel distances."
-      },
-      "cover": {
-        "src": "assets/portfolio/media/healthcare-mobility.webp",
-        "alt": {
-          "zh": "出发地与医疗机构之间不同尺度的出行连接示意",
-          "en": "Illustration of travel connections from origins to healthcare facilities at different scales"
-        },
-        "caption": {
-          "zh": "就医出行网络概念示意",
-          "en": "Concept illustration of a healthcare mobility network"
-        }
-      },
-      "overview": {
-        "zh": "以深圳为例，从居民居住地与医疗机构之间的出行联系出发，考察极端天气期间就医活动的变化，以及居民对不同等级医疗机构的选择和组合。",
-        "en": "Using Shenzhen as a case study, this work investigates how extreme weather coincides with changes in healthcare activity and how residents use facilities across hospital tiers."
-      },
-      "approach": {
-        "zh": "以居住格网和医疗机构构建加权二部网络，在不同距离带和事件阶段识别功能社区，再比较出发地归属、服务联系及跨期重组。",
-        "en": "Residential grids and healthcare facilities form a weighted bipartite network. Functional communities are identified by travel distance and event phase, then compared through origin affiliations, service ties and cross-phase reorganization."
-      },
-      "methods": [
-        "GIS",
-        "OD",
+      "media": [],
+      "frames": [
         {
-          "zh": "二部网络",
-          "en": "Bipartite networks"
+          "value": {
+            "zh": "361 城",
+            "en": "361 cities"
+          },
+          "detail": {
+            "zh": "在统一的洪泛区范围内比较城市暴露。",
+            "en": "Compare city exposure using a consistent floodplain delineation."
+          }
         },
         {
-          "zh": "社区发现",
-          "en": "Community detection"
+          "value": {
+            "zh": "2020",
+            "en": "2020"
+          },
+          "detail": {
+            "zh": "普查资料校准人口格网，估计洪泛区内居住的人数。另算洪泛区占全市土地的比例。",
+            "en": "Census-calibrated grids estimate the number of residents on floodplains. Land coverage is calculated separately."
+          }
+        },
+        {
+          "value": {
+            "zh": "空间差异",
+            "en": "Local patterns"
+          },
+          "detail": {
+            "zh": "人口流动、老龄化与社会脆弱性的关联因地区而异。",
+            "en": "Associations with migration and ageing varied geographically."
+          }
         }
       ],
-      "links": [],
-      "media": []
+      "chart": {
+        "title": {
+          "zh": "估计暴露人口最多的三座城市（百万人）",
+          "en": "Largest estimated floodplain populations (millions)"
+        },
+        "note": {
+          "zh": "按城市行政范围统计，保留两位小数。面积覆盖率另以全市土地面积为分母。",
+          "en": "Estimates use administrative boundaries. The separate land coverage ratio uses total city land area as its denominator."
+        },
+        "max": 20,
+        "rows": [
+          {
+            "name": {
+              "zh": "重庆",
+              "en": "Chongqing"
+            },
+            "value": 19.69,
+            "display": "19.69"
+          },
+          {
+            "name": {
+              "zh": "天津",
+              "en": "Tianjin"
+            },
+            "value": 14.96,
+            "display": "14.96"
+          },
+          {
+            "name": {
+              "zh": "上海",
+              "en": "Shanghai"
+            },
+            "value": 13.83,
+            "display": "13.83"
+          }
+        ]
+      }
     },
     {
       "id": "knowledge-grounded-healthcare-od",
@@ -468,9 +795,18 @@
         ]
       },
       "conceptStages": [
-        { "zh": "检索证据", "en": "Evidence" },
-        { "zh": "行为推理", "en": "Reasoning" },
-        { "zh": "概率校准", "en": "Calibration" }
+        {
+          "zh": "检索证据",
+          "en": "Evidence"
+        },
+        {
+          "zh": "行为推理",
+          "en": "Reasoning"
+        },
+        {
+          "zh": "概率校准",
+          "en": "Calibration"
+        }
       ],
       "category": "health",
       "status": {
@@ -482,8 +818,8 @@
         "en": "Knowledge-grounded healthcare OD prediction"
       },
       "summary": {
-        "zh": "以城市知识图谱和行为推理预测居民选择医疗机构的概率。",
-        "en": "Using an urban knowledge graph and behavioral reasoning to predict the probability of choosing a healthcare destination."
+        "zh": "深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。",
+        "en": "The framework identified the most visited hospital in 66.19% of 6,341 Shenzhen tasks. DeepGravity better matched overall flows."
       },
       "cover": {
         "src": "assets/portfolio/media/paper-healthcare-od.webp",
@@ -500,12 +836,12 @@
         "creditUrl": "https://arxiv.org/abs/2607.21906"
       },
       "overview": {
-        "zh": "给定居住格网和日期，预测居民选择各候选医院的概率。研究考察在免于额外监督训练的条件下，结构化城市知识能支持多大程度的就医出行预测。",
-        "en": "Given a residential grid and a date, the framework estimates a probability for each candidate hospital. The study tests how well structured urban knowledge supports prediction without task-specific supervised training."
+        "zh": "给定一个居住格网和日期，哪家医院获得最多访问？各家医院分别获得多少？这两个目标需要用不同指标评价。",
+        "en": "For a given residential grid and day, which hospital receives the most visits? How are visits distributed across all hospitals? The two questions require different metrics."
       },
       "approach": {
-        "zh": "将医疗资源、交通可达性、天气与历史出行等信息组织为知识图谱，依次检索证据、推理就医偏好，并结合历史先验校准概率。",
-        "en": "A knowledge graph organizes healthcare resources, travel accessibility, weather and past mobility. The framework retrieves evidence, reasons about hospital preferences and calibrates probabilities against historical priors."
+        "zh": "在深圳，把 1 公里居住格网与 137 家医院相连。模型从知识图谱检索医疗资源、交通和天气信息，由多个语言模型智能体推理并排序，再用历史出行先验校准概率。预测阶段无需额外监督训练，仍会使用历史数据。",
+        "en": "The Shenzhen study links 1 km residential grids to 137 hospitals. Language-model agents use evidence on facilities, transport and weather from a knowledge graph to rank destinations. Bayesian calibration draws on historical trips without additional supervised training."
       },
       "methods": [
         {
@@ -521,13 +857,17 @@
       "sections": [
         {
           "title": {
-            "zh": "深圳测试",
-            "en": "Shenzhen evaluation"
+            "zh": "首选命中与流量吻合",
+            "en": "Ranking and flow agreement"
           },
           "paragraphs": [
             {
-              "zh": "预印本在涵盖 137 家医院、6,341 个预测任务的深圳样本上报告 CPC 为 0.5449，Top-1 命中率为 66.19%。",
-              "en": "On the Shenzhen sample of 137 hospitals and 6,341 prediction tasks, the preprint reports a CPC of 0.5449 and a top-1 hit rate of 66.19%."
+              "zh": "Top-1 衡量预测排在首位的医院是否与观测首位一致。直接提问的命中率为 27.42%，加入知识检索、推理与校准后为 66.19%，相差 38.77 个百分点。",
+              "en": "Top-1 checks whether the predicted leading hospital matches the observed leader. Accuracy rose from 27.42% with direct prompting to 66.19% with the full framework, a difference of 38.77 percentage points."
+            },
+            {
+              "zh": "CPC 衡量总体流量的重叠程度，越接近 1 越好。完整框架的 CPC 低于 DeepGravity。结果来自深圳短期测试，跨城市表现仍待检验。",
+              "en": "CPC measures the overlap of predicted and observed flows. A value closer to 1 indicates better agreement. DeepGravity led on CPC in this short Shenzhen test. Performance in other cities remains open."
             }
           ]
         }
@@ -541,14 +881,92 @@
           "url": "https://arxiv.org/abs/2607.21906"
         }
       ],
-      "media": []
+      "media": [],
+      "frames": [
+        {
+          "value": {
+            "zh": "137 家医院",
+            "en": "137 hospitals"
+          },
+          "detail": {
+            "zh": "整合医疗资源、交通可达性和天气信息。",
+            "en": "Combine healthcare resources, accessibility and weather conditions."
+          }
+        },
+        {
+          "value": {
+            "zh": "6,341",
+            "en": "6,341"
+          },
+          "detail": {
+            "zh": "在深圳测试任务中，结合每个格网的背景推断候选医院的相对吸引力。",
+            "en": "Infer the relative appeal of candidate hospitals for each origin in the Shenzhen test tasks."
+          }
+        },
+        {
+          "value": {
+            "zh": "66.19%",
+            "en": "66.19%"
+          },
+          "detail": {
+            "zh": "经历史先验校准，预印本报告的首选医院命中率为 66.19%。",
+            "en": "The preprint reports 66.19% top-choice accuracy after calibration with historical priors."
+          }
+        }
+      ],
+      "chart": {
+        "title": {
+          "zh": "总体流量吻合度（CPC）",
+          "en": "Agreement across flows (CPC)"
+        },
+        "note": {
+          "zh": "同一深圳测试集，指标范围为 0–1。Top-1 单独评价首位医院。",
+          "en": "Same Shenzhen test set. CPC ranges from 0 to 1. Top-1 evaluates the leading hospital separately."
+        },
+        "max": 1,
+        "rows": [
+          {
+            "name": {
+              "zh": "直接提问",
+              "en": "Direct LLM"
+            },
+            "value": 0.2908,
+            "display": "0.2908"
+          },
+          {
+            "name": {
+              "zh": "完整框架",
+              "en": "Full model"
+            },
+            "value": 0.5449,
+            "display": "0.5449"
+          },
+          {
+            "name": {
+              "zh": "DeepGravity",
+              "en": "DeepGravity"
+            },
+            "value": 0.6002,
+            "display": "0.6002"
+          }
+        ]
+      }
     },
     {
       "id": "shenzhen-last-mile-delivery",
       "conceptStages": [
-        { "zh": "日常配送", "en": "Delivery" },
-        { "zh": "网点减损", "en": "Disruption" },
-        { "zh": "需求再分配", "en": "Reallocation" }
+        {
+          "zh": "日常配送",
+          "en": "Delivery"
+        },
+        {
+          "zh": "网点减损",
+          "en": "Disruption"
+        },
+        {
+          "zh": "需求再分配",
+          "en": "Reallocation"
+        }
       ],
       "category": "logistics",
       "status": {
@@ -560,8 +978,8 @@
         "en": "Flood vulnerability of last-mile delivery networks"
       },
       "summary": {
-        "zh": "把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。",
-        "en": "Tracing disruption from damaged delivery facilities to unserved demand, then testing spare capacity and reassignment rules."
+        "zh": "当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？",
+        "en": "If flooding reduces a depot’s capacity, which neighbourhoods face shortfalls, and how much can nearby depots absorb?"
       },
       "cover": {
         "src": "assets/portfolio/media/last-mile.webp",
@@ -594,14 +1012,55 @@
         }
       ],
       "links": [],
-      "media": []
+      "media": [],
+      "frames": [
+        {
+          "value": {
+            "zh": "服务联系",
+            "en": "Service links"
+          },
+          "detail": {
+            "zh": "记录各网点承担的居民点需求，建立常态配送基线。",
+            "en": "Use demand served by each depot to establish a baseline."
+          }
+        },
+        {
+          "value": {
+            "zh": "容量缺口",
+            "en": "Shortfall"
+          },
+          "detail": {
+            "zh": "根据网点位置的模拟水深折减容量，估计原有服务范围内的需求缺口。",
+            "en": "Reduce capacity with simulated depth at each depot and estimate uncovered demand."
+          }
+        },
+        {
+          "value": {
+            "zh": "剩余容量",
+            "en": "Spare capacity"
+          },
+          "detail": {
+            "zh": "让附近网点在剩余容量内承接需求，比较缺口和网点负荷。",
+            "en": "Reassign demand within spare capacity and compare residual shortfalls and depot loads."
+          }
+        }
+      ]
     },
     {
       "id": "urban-resilience-indicators",
       "conceptStages": [
-        { "zh": "政策条款", "en": "Policy clauses" },
-        { "zh": "提取证据", "en": "Evidence" },
-        { "zh": "指标核验", "en": "Verification" }
+        {
+          "zh": "政策条款",
+          "en": "Policy clauses"
+        },
+        {
+          "zh": "提取证据",
+          "en": "Evidence"
+        },
+        {
+          "zh": "指标核验",
+          "en": "Verification"
+        }
       ],
       "category": "resilience",
       "status": {
@@ -613,8 +1072,8 @@
         "en": "Indicators for urban resilience"
       },
       "summary": {
-        "zh": "从政策条款提取可追溯的证据，将韧性建设任务转化为有统计口径的候选指标。",
-        "en": "Tracing evidence to policy clauses and turning urban resilience priorities into candidates with measurable definitions."
+        "zh": "从一条防洪或应急服务政策出发，追溯原文，核对统计来源，判断一项城市韧性指标能否实际采集。",
+        "en": "Follow a flood protection or emergency service policy from its original wording to a measurable indicator with a verifiable data source."
       },
       "cover": {
         "src": "assets/portfolio/media/resilience-indicators.webp",
@@ -650,14 +1109,55 @@
         }
       ],
       "links": [],
-      "media": []
+      "media": [],
+      "frames": [
+        {
+          "value": {
+            "zh": "三级政策",
+            "en": "Policy levels"
+          },
+          "detail": {
+            "zh": "按国家、省、市整理政策，保留发文单位、年份和原文位置。",
+            "en": "Record issuer, date and source location for national, provincial and municipal policies."
+          }
+        },
+        {
+          "value": {
+            "zh": "原文段落",
+            "en": "Evidence"
+          },
+          "detail": {
+            "zh": "从条款中识别治理对象、行动要求及适用情景。",
+            "en": "Identify the subject, required action and conditions in each passage."
+          }
+        },
+        {
+          "value": {
+            "zh": "可采集性",
+            "en": "Feasibility"
+          },
+          "detail": {
+            "zh": "核对统计资料、业务台账或监测记录，再交由专家评议。",
+            "en": "Verify a statistical, administrative or monitoring source before expert review."
+          }
+        }
+      ]
     },
     {
       "id": "shenzhen-jogging-mobility",
       "conceptStages": [
-        { "zh": "GPS 轨迹", "en": "GPS tracks" },
-        { "zh": "匹配路段", "en": "Street match" },
-        { "zh": "次数与速度", "en": "Volume & speed" }
+        {
+          "zh": "GPS 轨迹",
+          "en": "GPS tracks"
+        },
+        {
+          "zh": "匹配路段",
+          "en": "Street match"
+        },
+        {
+          "zh": "次数与速度",
+          "en": "Volume & speed"
+        }
       ],
       "category": "mobility",
       "status": {
@@ -669,8 +1169,8 @@
         "en": "Jogging and street environments in Shenzhen"
       },
       "summary": {
-        "zh": "用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。",
-        "en": "Using crowdsourced GPS tracks to compare jogging volume and speed across street segments and relate both to their surroundings."
+        "zh": "深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。",
+        "en": "Across 22,273 Shenzhen street segments, water area and elevation stood out for running frequency. Visual features mattered more for speed."
       },
       "cover": {
         "src": "assets/portfolio/media/paper-jogging-focus.webp",
@@ -687,12 +1187,12 @@
         "creditUrl": "https://doi.org/10.3390/ijgi14020080"
       },
       "overview": {
-        "zh": "慢跑活跃的道路是否也有较快的跑速？合作研究在深圳路段尺度同时考察两项指标，比较不同街道的使用特征。",
-        "en": "Are popular jogging streets also places where runners move faster? This joint study examines volume and speed separately at the road-section level in Shenzhen."
+        "zh": "跑步的人次多，跑速就一定快吗？南山和福田部分休闲道路上，两项指标都高。坪山和龙岗部分路段同样热门，平均跑速却较低。",
+        "en": "Are popular routes always fast? Some recreational streets in Nanshan and Futian ranked high on both measures. Other popular stretches in Pingshan and Longgang recorded lower speeds."
       },
       "approach": {
-        "zh": "将众包 GPS 轨迹匹配到道路，用双变量地图展示次数与速度的空间组合。随机森林和偏依赖分析用于比较自然、建成和视觉环境变量的关联。",
-        "en": "Crowdsourced GPS tracks are matched to road segments. Bivariate mapping shows combinations of volume and speed. Random forests and partial dependence plots examine associations with natural, built and visual environments."
+        "zh": "收集 2023 年 4 月 29 日至 5 月 20 日的 1,371 条众包 GPS 轨迹，剔除重复、漂移和异常记录。以路段周边 50 米内的轨迹条数和 GPS 点平均速度分别表征慢跑次数与跑速，提取 500 米范围内的环境变量，分别拟合随机森林。",
+        "en": "We collected 1,371 GPS tracks from 29 April to 20 May 2023 and screened for duplicates, drift and anomalies. Within 50 m of each segment we counted tracks and averaged recorded speeds. Separate random forests used environmental features within 500 m."
       },
       "methods": [
         "GPS",
@@ -708,13 +1208,17 @@
       "sections": [
         {
           "title": {
-            "zh": "关键结论",
-            "en": "Key findings"
+            "zh": "怎样读这张街道图？",
+            "en": "Reading the street map"
           },
           "paragraphs": [
             {
-              "zh": "自然环境变量在慢跑次数模型中的平均重要性较高，水体面积和高程是论文报告的代表变量。跑速模型更依赖街景视觉变量。适合提高慢跑参与度的空间和适合较快跑步的空间存在差异。",
-              "en": "Natural-environment variables, including water area and elevation, were especially important in the jogging-volume model. Visual streetscape variables were more important for speed. The two models point to different features of jogging routes."
+              "zh": "双变量地图把次数与速度交叉分成四种组合。样本路段的平均跑速为 7.51 公里/小时。若只按次数选取热门路线，容易忽略使用频繁但跑速较低的路段。",
+              "en": "The map combines frequency and speed into four categories. Mean speed across sampled segments was 7.51 km/h. A popularity ranking alone can conceal frequently used streets where people run more slowly."
+            },
+            {
+              "zh": "同一条轨迹可以经过多个路段。轨迹数不能换算为独立跑者人数，变量重要性也无法说明改造街道后跑速会提高多少。",
+              "en": "A track may cross many segments. Track counts cannot identify unique runners, and feature importance does not predict the effect of redesigning a street."
             }
           ]
         }
@@ -748,14 +1252,92 @@
           "credit": "Yang, Zhang & Yang (2025) · CC BY 4.0",
           "creditUrl": "https://doi.org/10.3390/ijgi14020080"
         }
-      ]
+      ],
+      "frames": [
+        {
+          "value": {
+            "zh": "1,371",
+            "en": "1,371"
+          },
+          "detail": {
+            "zh": "平台原始跑步轨迹数。清洗后再进行路段匹配。",
+            "en": "Raw running tracks collected before screening and matching."
+          }
+        },
+        {
+          "value": {
+            "zh": "22,273",
+            "en": "22,273"
+          },
+          "detail": {
+            "zh": "有有效轨迹的路段数。每个路段分别计算慢跑次数和平均速度。",
+            "en": "Street segments with valid tracks. Each has a track count and a mean speed."
+          }
+        },
+        {
+          "value": {
+            "zh": "两种表现",
+            "en": "Two outcomes"
+          },
+          "detail": {
+            "zh": "自然环境对次数模型更重要，街景视觉特征在跑速模型中更突出。",
+            "en": "Natural features mattered more in the frequency model. Street-level visual features stood out for speed."
+          }
+        }
+      ],
+      "chart": {
+        "title": {
+          "zh": "慢跑次数模型中三项变量的相对重要性",
+          "en": "Selected feature importances in the running frequency model"
+        },
+        "note": {
+          "zh": "仅展示三项变量。百分比表示模型中的相对重要性，不代表跑步次数的增幅。",
+          "en": "Three selected features. Percentages measure relative model importance, not percentage increases in runs."
+        },
+        "max": 15,
+        "rows": [
+          {
+            "name": {
+              "zh": "水体面积",
+              "en": "Water area"
+            },
+            "value": 13,
+            "display": "13%"
+          },
+          {
+            "name": {
+              "zh": "高程",
+              "en": "Elevation"
+            },
+            "value": 12,
+            "display": "12%"
+          },
+          {
+            "name": {
+              "zh": "绿道密度",
+              "en": "Greenway density"
+            },
+            "value": 10,
+            "display": "10%"
+          }
+        ]
+      }
     },
     {
       "id": "shenzhen-flood-workbench",
       "conceptStages": [
-        { "zh": "载入图层", "en": "Layers" },
-        { "zh": "积水回放", "en": "Playback" },
-        { "zh": "查询暴露", "en": "Query exposure" }
+        {
+          "zh": "载入图层",
+          "en": "Layers"
+        },
+        {
+          "zh": "积水回放",
+          "en": "Playback"
+        },
+        {
+          "zh": "查询暴露",
+          "en": "Query exposure"
+        }
       ],
       "category": "tool",
       "status": {
@@ -767,8 +1349,8 @@
         "en": "Shenzhen flood scenario workbench"
       },
       "summary": {
-        "zh": "将积水时序、城市空间图层和设施暴露分析接入同一地图工作台。",
-        "en": "An interactive mapping workbench for inundation time series, urban spatial layers and facility exposure."
+        "zh": "沿时间轴回放积水过程，选取街区或设施，比较同一地点在不同降雨情景下的模拟水深。",
+        "en": "Replay flooding, select a neighbourhood or facility, and compare simulated depth at the same location across storms."
       },
       "cover": {
         "src": "assets/portfolio/media/flood-workbench.webp",
@@ -801,7 +1383,39 @@
         }
       ],
       "links": [],
-      "media": []
+      "media": [],
+      "frames": [
+        {
+          "value": {
+            "zh": "图层",
+            "en": "Map layers"
+          },
+          "detail": {
+            "zh": "在统一地图中配准道路、建筑与用地。",
+            "en": "Align streets, buildings and land use on one map."
+          }
+        },
+        {
+          "value": {
+            "zh": "时间轴",
+            "en": "Timeline"
+          },
+          "detail": {
+            "zh": "保持选区不变，逐时查看模拟水深如何变化。",
+            "en": "Step through simulated depths with the same area selected."
+          }
+        },
+        {
+          "value": {
+            "zh": "阈值",
+            "en": "Thresholds"
+          },
+          "detail": {
+            "zh": "将设施与积水格网叠加，核对哪些设施超过给定水深。",
+            "en": "Overlay facilities on depth grids to check which sites exceed a chosen threshold."
+          }
+        }
+      ]
     }
   ],
   "publications": [
@@ -894,7 +1508,10 @@
       },
       "grades": [
         {
-          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "name": {
+            "zh": "学业成绩",
+            "en": "Academic score"
+          },
           "value": 86.8
         }
       ],
@@ -959,7 +1576,10 @@
       },
       "grades": [
         {
-          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "name": {
+            "zh": "学业成绩",
+            "en": "Academic score"
+          },
           "value": 90
         }
       ],
@@ -1027,7 +1647,10 @@
       },
       "grades": [
         {
-          "name": { "zh": "学业成绩", "en": "Academic score" },
+          "name": {
+            "zh": "学业成绩",
+            "en": "Academic score"
+          },
           "value": 86
         }
       ],
@@ -1074,12 +1697,20 @@
       "year": "2026",
       "format": "poster",
       "title": "A knowledge-grounded behavioral reasoning framework for training-free urban healthcare OD prediction",
-      "authors": ["Yang L", "Liu X", "Zhang C", "Meng M"],
+      "authors": [
+        "Yang L",
+        "Liu X",
+        "Zhang C",
+        "Meng M"
+      ],
       "event": {
         "zh": "第四届城市科学与智能国际会议（ICUSI）",
         "en": "The 4th International Conference on Urban Science and Intelligence (ICUSI)"
       },
-      "location": { "zh": "中国广州", "en": "Guangzhou, China" },
+      "location": {
+        "zh": "中国广州",
+        "en": "Guangzhou, China"
+      },
       "eventUrl": "https://fi.ee.tsinghua.edu.cn/RSUSHD2026/",
       "project": "knowledge-grounded-healthcare-od"
     },
@@ -1087,12 +1718,18 @@
       "year": "2025",
       "format": "oral",
       "title": "Vulnerability and adaptation strategies of urban logistics under extreme rainfall in the Pearl River Delta",
-      "authors": ["Yang L", "Xiao Z"],
+      "authors": [
+        "Yang L",
+        "Xiao Z"
+      ],
       "event": {
         "zh": "首届气候领导力国际会议",
         "en": "1st International Conference on Climate Leadership"
       },
-      "location": { "zh": "中国哈尔滨", "en": "Harbin, China" },
+      "location": {
+        "zh": "中国哈尔滨",
+        "en": "Harbin, China"
+      },
       "eventUrl": "https://emba.hit.edu.cn/info/1042/3989.htm",
       "project": "prd-logistics-flood-risk"
     },
@@ -1100,12 +1737,18 @@
       "year": "2025",
       "format": "oral",
       "title": "Characteristics of flood risk for logistics space in the Pearl River Delta under extreme precipitation",
-      "authors": ["Yang L", "Xiao Z"],
+      "authors": [
+        "Yang L",
+        "Xiao Z"
+      ],
       "event": {
         "zh": "第十三届城市物流国际会议（City Logistics）",
         "en": "The 13th International Conference on City Logistics"
       },
-      "location": { "zh": "马来西亚槟城", "en": "Penang, Malaysia" },
+      "location": {
+        "zh": "马来西亚槟城",
+        "en": "Penang, Malaysia"
+      },
       "eventUrl": "https://citylogistics.org/Call_for_papers_Penang.pdf",
       "project": "prd-logistics-flood-risk"
     }
@@ -1135,15 +1778,24 @@
   ],
   "photoProfiles": [
     {
-      "name": { "zh": "图虫创意", "en": "Tuchong Creative" },
+      "name": {
+        "zh": "图虫创意",
+        "en": "Tuchong Creative"
+      },
       "url": "https://stock.tuchong.com/artist/tuchong~64TJwudiA~rLZ2L2Lj91l?platform=image&stockSource=tuchong"
     },
     {
-      "name": { "zh": "视觉中国", "en": "Visual China Group" },
+      "name": {
+        "zh": "视觉中国",
+        "en": "Visual China Group"
+      },
       "url": "https://www.vcg.com/creative-image/?providerId=5955858"
     },
     {
-      "name": { "zh": "小红书", "en": "Xiaohongshu" },
+      "name": {
+        "zh": "小红书",
+        "en": "Xiaohongshu"
+      },
       "url": "https://xhslink.cn/o/73TWTuX9VId"
     }
   ],
@@ -1156,26 +1808,50 @@
         "zh": "深蓝色夜空下，金色的月亮出现在广州塔一侧",
         "en": "A golden moon beside Canton Tower against a deep blue sky"
       },
-      "caption": { "zh": "广州塔与超级月亮", "en": "The supermoon beside Canton Tower" },
-      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "caption": {
+        "zh": "广州塔与超级月亮",
+        "en": "The supermoon beside Canton Tower"
+      },
+      "credit": {
+        "zh": "杨林臻 · 小红书",
+        "en": "Linzhen Yang · Xiaohongshu"
+      },
       "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
     },
     {
       "src": "assets/portfolio/media/zhongshan-sunwen-west-road.webp",
       "width": 640,
       "height": 853,
-      "alt": { "zh": "广东中山孙文西路的街景", "en": "A street scene on Sunwen West Road in Zhongshan" },
-      "caption": { "zh": "中山 · 孙文西路", "en": "Sunwen West Road, Zhongshan" },
-      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "alt": {
+        "zh": "广东中山孙文西路的街景",
+        "en": "A street scene on Sunwen West Road in Zhongshan"
+      },
+      "caption": {
+        "zh": "中山 · 孙文西路",
+        "en": "Sunwen West Road, Zhongshan"
+      },
+      "credit": {
+        "zh": "杨林臻 · 小红书",
+        "en": "Linzhen Yang · Xiaohongshu"
+      },
       "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
     },
     {
       "src": "assets/portfolio/media/shaoguan-beijiang-bridge.webp",
       "width": 640,
       "height": 1137,
-      "alt": { "zh": "从北江桥上拍摄的韶关城市景观", "en": "Views of Shaoguan photographed from Beijiang Bridge" },
-      "caption": { "zh": "韶关 · 北江桥上", "en": "From Beijiang Bridge, Shaoguan" },
-      "credit": { "zh": "杨林臻 · 小红书", "en": "Linzhen Yang · Xiaohongshu" },
+      "alt": {
+        "zh": "从北江桥上拍摄的韶关城市景观",
+        "en": "Views of Shaoguan photographed from Beijiang Bridge"
+      },
+      "caption": {
+        "zh": "韶关 · 北江桥上",
+        "en": "From Beijiang Bridge, Shaoguan"
+      },
+      "credit": {
+        "zh": "杨林臻 · 小红书",
+        "en": "Linzhen Yang · Xiaohongshu"
+      },
       "creditUrl": "https://xhslink.cn/o/73TWTuX9VId"
     }
   ]

@@ -5,23 +5,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121b">
-  <meta name="description" content="以城市知识图谱和行为推理预测居民选择医疗机构的概率。" data-content-zh="以城市知识图谱和行为推理预测居民选择医疗机构的概率。" data-content-en="Using an urban knowledge graph and behavioral reasoning to predict the probability of choosing a healthcare destination.">
+  <meta name="description" content="深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。" data-content-zh="深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。" data-content-en="The framework identified the most visited hospital in 66.19% of 6,341 Shenzhen tasks. DeepGravity better matched overall flows.">
   <link rel="canonical" href="https://nansonyeung.github.io/research/knowledge-grounded-healthcare-od/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="知识引导的就医出行预测 · 杨林臻" data-content-zh="知识引导的就医出行预测 · 杨林臻" data-content-en="Knowledge-grounded healthcare OD prediction · Linzhen Yang">
-  <meta property="og:description" content="以城市知识图谱和行为推理预测居民选择医疗机构的概率。" data-content-zh="以城市知识图谱和行为推理预测居民选择医疗机构的概率。" data-content-en="Using an urban knowledge graph and behavioral reasoning to predict the probability of choosing a healthcare destination.">
+  <meta property="og:description" content="深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。" data-content-zh="深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。" data-content-en="The framework identified the most visited hospital in 66.19% of 6,341 Shenzhen tasks. DeepGravity better matched overall flows.">
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/paper-healthcare-od.webp">
   <title>知识引导的就医出行预测 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=85c225c92857">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=219ffa2972d2">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js?v=85c225c92857"></script>
-  <script defer src="../../assets/portfolio/scene.js?v=85c225c92857"></script>
+  <script defer src="../../assets/portfolio/site.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/research-scenes.js?v=219ffa2972d2"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -57,8 +58,34 @@
         <p class="breadcrumb"><a href="../../#research" data-site-page><span data-copy="zh">研究项目</span><span lang="en" data-copy="en">Research projects</span></a><span aria-hidden="true">/</span><span><span data-copy="zh">医疗服务</span><span lang="en" data-copy="en">Healthcare</span></span></p>
         <p class="project-status"><span data-copy="zh">预印本 · arXiv</span><span lang="en" data-copy="en">Preprint · arXiv</span></p>
         <h1><span data-copy="zh">知识引导的就医出行预测</span><span lang="en" data-copy="en">Knowledge-grounded healthcare OD prediction</span></h1>
-        <p class="project-deck"><span data-copy="zh">以城市知识图谱和行为推理预测居民选择医疗机构的概率。</span><span lang="en" data-copy="en">Using an urban knowledge graph and behavioral reasoning to predict the probability of choosing a healthcare destination.</span></p>
+        <p class="project-deck"><span data-copy="zh">深圳 6,341 项预测中，模型有 66.19% 命中访问量最高的医院。预测全部医院的流量分布时，DeepGravity 的吻合度更高。</span><span lang="en" data-copy="en">The framework identified the most visited hospital in 66.19% of 6,341 Shenzhen tasks. DeepGravity better matched overall flows.</span></p>
+        <a class="source-jump" href="https://arxiv.org/abs/2607.21906">arXiv:2607.21906 ↗</a>
+        <a class="film-jump" href="#explainer">▶ <span data-copy="zh">观看短片</span><span lang="en" data-copy="en">Watch film</span> · 58 s</a>
       </div>
+      <section class="study-guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></h2>
+    <div class="guide-grid" data-guide>
+      <div class="guide-drawing" data-project-concept="knowledge-grounded-healthcare-od" hidden>
+        <canvas width="1125" height="600" aria-hidden="true"></canvas>
+        <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Schematic</span></span>
+      </div>
+      <div class="guide-readout">
+        <div class="guide-tabs" role="group" aria-labelledby="guide-title" data-enhanced>
+          <button type="button" aria-pressed="true" aria-controls="frame-0"><span data-copy="zh">检索证据</span><span lang="en" data-copy="en">Evidence</span></button><button type="button" aria-pressed="false" aria-controls="frame-1"><span data-copy="zh">行为推理</span><span lang="en" data-copy="en">Reasoning</span></button><button type="button" aria-pressed="false" aria-controls="frame-2"><span data-copy="zh">概率校准</span><span lang="en" data-copy="en">Calibration</span></button>
+        </div>
+        <div class="guide-notes" aria-live="polite">
+          <div id="frame-0" class="guide-note"><strong><span data-copy="zh">137 家医院</span><span lang="en" data-copy="en">137 hospitals</span></strong><p><span data-copy="zh">整合医疗资源、交通可达性和天气信息。</span><span lang="en" data-copy="en">Combine healthcare resources, accessibility and weather conditions.</span></p></div><div id="frame-1" class="guide-note"><strong><span data-copy="zh">6,341</span><span lang="en" data-copy="en">6,341</span></strong><p><span data-copy="zh">在深圳测试任务中，结合每个格网的背景推断候选医院的相对吸引力。</span><span lang="en" data-copy="en">Infer the relative appeal of candidate hospitals for each origin in the Shenzhen test tasks.</span></p></div><div id="frame-2" class="guide-note"><strong><span data-copy="zh">66.19%</span><span lang="en" data-copy="en">66.19%</span></strong><p><span data-copy="zh">经历史先验校准，预印本报告的首选医院命中率为 66.19%。</span><span lang="en" data-copy="en">The preprint reports 66.19% top-choice accuracy after calibration with historical priors.</span></p></div>
+        </div>
+      </div>
+    </div>
+    <figure class="bands results-plot">
+    <figcaption><span data-copy="zh">总体流量吻合度（CPC）</span><span lang="en" data-copy="en">Agreement across flows (CPC)</span></figcaption>
+    <div class="band"><span><span data-copy="zh">直接提问</span><span lang="en" data-copy="en">Direct LLM</span></span><i aria-hidden="true" style="--share:29.080000000000002%"></i><strong>0.2908</strong></div><div class="band"><span><span data-copy="zh">完整框架</span><span lang="en" data-copy="en">Full model</span></span><i aria-hidden="true" style="--share:54.49%"></i><strong>0.5449</strong></div><div class="band"><span><span data-copy="zh">DeepGravity</span><span lang="en" data-copy="en">DeepGravity</span></span><i aria-hidden="true" style="--share:60.019999999999996%"></i><strong>0.6002</strong></div>
+    <div class="band scale" aria-hidden="true"><span></span><span>0 <span>1</span></span></div>
+    <p><span data-copy="zh">同一深圳测试集，指标范围为 0–1。Top-1 单独评价首位医院。</span><span lang="en" data-copy="en">Same Shenzhen test set. CPC ranges from 0 to 1. Top-1 evaluates the leading hospital separately.</span></p>
+  </figure>
+
+  </section>
       <section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
     <div class="explainer-heading">
       <h2 id="explainer-heading"><span data-copy="zh">一分钟科普</span><span lang="en" data-copy="en">Research in a minute</span></h2>
@@ -67,51 +94,59 @@
     <figure class="video-figure">
     <video controls preload="none" playsinline aria-label="居民就医，会选哪家医院？" data-aria-label-zh="居民就医，会选哪家医院？" data-aria-label-en="How do people choose a hospital in Shenzhen?" poster="../../assets/portfolio/video/healthcare-poster.webp">
       <source src="../../assets/portfolio/video/healthcare-explainer.mp4" type="video/mp4">
-      <track kind="subtitles" src="../../assets/portfolio/video/healthcare-zh.vtt" srclang="zh-CN" label="中文">
+      <track kind="subtitles" default src="../../assets/portfolio/video/healthcare-zh.vtt" srclang="zh-CN" label="中文">
       <track kind="subtitles" src="../../assets/portfolio/video/healthcare-en.vtt" srclang="en" label="English">
       <a href="../../assets/portfolio/video/healthcare-explainer.mp4"><span data-copy="zh">居民就医，会选哪家医院？</span><span lang="en" data-copy="en">How do people choose a hospital in Shenzhen?</span></a>
     </video>
     <figcaption><span data-copy="zh">居民就医，会选哪家医院？</span><span lang="en" data-copy="en">How do people choose a hospital in Shenzhen?</span></figcaption>
   </figure>
   </section>
-      <div data-gallery>
-        <figure class="focus-image contain-photo">
-    <a class="photo-link" href="../../assets/portfolio/media/paper-healthcare-od.webp" data-photo>
-      <img src="../../assets/portfolio/media/paper-healthcare-od.webp" alt="以城市知识、行为推理和概率校准预测就医 OD。深圳评估包含 137 家医院和 6,341 个预测任务。" data-alt-zh="以城市知识、行为推理和概率校准预测就医 OD。深圳评估包含 137 家医院和 6,341 个预测任务。" data-alt-en="Healthcare OD prediction through urban knowledge, behavioral reasoning and calibration, evaluated with 137 hospitals and 6,341 prediction tasks in Shenzhen" width="1200" height="640" fetchpriority="high" decoding="async">
-      <span class="photo-expand" aria-hidden="true">+</span>
-    </a>
-    <figcaption><span data-photo-caption><span data-copy="zh">方法概览与深圳测试样本。Top-1 为该预印本报告的结果。</span><span lang="en" data-copy="en">Method overview and evaluation sample. The top-1 rate is reported in the preprint.</span></span><span class="photo-credit"><a href="https://arxiv.org/abs/2607.21906">arXiv:2607.21906 (2026)</a></span></figcaption>
-  </figure>
-      </div>
       <div class="project-layout">
         <aside class="project-outline">
           <nav aria-label="项目内容" data-aria-label-zh="项目内容" data-aria-label-en="On this page">
+            <a href="#guide" data-nav="guide"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></a>
             <a href="#explainer" data-nav="explainer"><span data-copy="zh">科普视频</span><span lang="en" data-copy="en">Research video</span></a>
             <a href="#question" data-nav="question"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></a>
             <a href="#approach" data-nav="approach"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></a>
-            <a href="#section-1" data-nav="section-1"><span data-copy="zh">深圳测试</span><span lang="en" data-copy="en">Shenzhen evaluation</span></a>
+            <a href="#section-1" data-nav="section-1"><span data-copy="zh">首选命中与流量吻合</span><span lang="en" data-copy="en">Ranking and flow agreement</span></a>
+            <a href="#media" data-nav="media"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></a>
             <a href="#references" data-nav="references"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></a>
           </nav>
         </aside>
         <div class="project-article">
           <section class="story-section" id="question" aria-labelledby="question-heading" data-reveal>
             <h2 id="question-heading"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></h2>
-            <p><span data-copy="zh">给定居住格网和日期，预测居民选择各候选医院的概率。研究考察在免于额外监督训练的条件下，结构化城市知识能支持多大程度的就医出行预测。</span><span lang="en" data-copy="en">Given a residential grid and a date, the framework estimates a probability for each candidate hospital. The study tests how well structured urban knowledge supports prediction without task-specific supervised training.</span></p>
+            <p><span data-copy="zh">给定一个居住格网和日期，哪家医院获得最多访问？各家医院分别获得多少？这两个目标需要用不同指标评价。</span><span lang="en" data-copy="en">For a given residential grid and day, which hospital receives the most visits? How are visits distributed across all hospitals? The two questions require different metrics.</span></p>
+
 
           </section>
           <section class="story-section" id="approach" aria-labelledby="approach-heading" data-reveal>
             <h2 id="approach-heading"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></h2>
-            <p><span data-copy="zh">将医疗资源、交通可达性、天气与历史出行等信息组织为知识图谱，依次检索证据、推理就医偏好，并结合历史先验校准概率。</span><span lang="en" data-copy="en">A knowledge graph organizes healthcare resources, travel accessibility, weather and past mobility. The framework retrieves evidence, reasons about hospital preferences and calibrates probabilities against historical priors.</span></p>
+            <p><span data-copy="zh">在深圳，把 1 公里居住格网与 137 家医院相连。模型从知识图谱检索医疗资源、交通和天气信息，由多个语言模型智能体推理并排序，再用历史出行先验校准概率。预测阶段无需额外监督训练，仍会使用历史数据。</span><span lang="en" data-copy="en">The Shenzhen study links 1 km residential grids to 137 hospitals. Language-model agents use evidence on facilities, transport and weather from a knowledge graph to rank destinations. Bayesian calibration draws on historical trips without additional supervised training.</span></p>
             <ul class="tags"><li><span data-copy="zh">知识图谱</span><span lang="en" data-copy="en">Knowledge graph</span></li><li>LLM</li><li><span data-copy="zh">贝叶斯校准</span><span lang="en" data-copy="en">Bayesian calibration</span></li></ul>
+
           </section>
           <section class="story-section" id="section-1" aria-labelledby="section-1-heading" data-reveal>
-            <h2 id="section-1-heading"><span data-copy="zh">深圳测试</span><span lang="en" data-copy="en">Shenzhen evaluation</span></h2>
-            <p><span data-copy="zh">预印本在涵盖 137 家医院、6,341 个预测任务的深圳样本上报告 CPC 为 0.5449，Top-1 命中率为 66.19%。</span><span lang="en" data-copy="en">On the Shenzhen sample of 137 hospitals and 6,341 prediction tasks, the preprint reports a CPC of 0.5449 and a top-1 hit rate of 66.19%.</span></p>
+            <h2 id="section-1-heading"><span data-copy="zh">首选命中与流量吻合</span><span lang="en" data-copy="en">Ranking and flow agreement</span></h2>
+            <p><span data-copy="zh">Top-1 衡量预测排在首位的医院是否与观测首位一致。直接提问的命中率为 27.42%，加入知识检索、推理与校准后为 66.19%，相差 38.77 个百分点。</span><span lang="en" data-copy="en">Top-1 checks whether the predicted leading hospital matches the observed leader. Accuracy rose from 27.42% with direct prompting to 66.19% with the full framework, a difference of 38.77 percentage points.</span></p>
+            <p><span data-copy="zh">CPC 衡量总体流量的重叠程度，越接近 1 越好。完整框架的 CPC 低于 DeepGravity。结果来自深圳短期测试，跨城市表现仍待检验。</span><span lang="en" data-copy="en">CPC measures the overlap of predicted and observed flows. A value closer to 1 indicates better agreement. DeepGravity led on CPC in this short Shenzhen test. Performance in other cities remains open.</span></p>
+
 
           </section>
+          <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
+            <h2 id="media-heading"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></h2>
+            <div data-gallery><figure class="focus-image contain-photo">
+    <a class="photo-link" href="../../assets/portfolio/media/paper-healthcare-od.webp" data-photo>
+      <img src="../../assets/portfolio/media/paper-healthcare-od.webp" alt="以城市知识、行为推理和概率校准预测就医 OD。深圳评估包含 137 家医院和 6,341 个预测任务。" data-alt-zh="以城市知识、行为推理和概率校准预测就医 OD。深圳评估包含 137 家医院和 6,341 个预测任务。" data-alt-en="Healthcare OD prediction through urban knowledge, behavioral reasoning and calibration, evaluated with 137 hospitals and 6,341 prediction tasks in Shenzhen" width="1200" height="640" fetchpriority="high" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">方法概览与深圳测试样本。Top-1 为该预印本报告的结果。</span><span lang="en" data-copy="en">Method overview and evaluation sample. The top-1 rate is reported in the preprint.</span></span><span class="photo-credit"><a href="https://arxiv.org/abs/2607.21906">arXiv:2607.21906 (2026)</a></span></figcaption>
+  </figure></div>
 
+          </section>
           <section class="story-section" id="references" aria-labelledby="references-heading">
             <h2 id="references-heading"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></h2>
+            <p class="paper-title" lang="en">Linzhen Yang, Xueliang Liu, Chengbo Zhang, Meng Meng (2026). A Knowledge-Grounded Behavioral Reasoning Framework for Training-Free Urban Healthcare OD Prediction. arXiv:2607.21906.</p>
             <ul class="related-links"><li><a class="button button-quiet" href="https://arxiv.org/abs/2607.21906"><span data-copy="zh">阅读 arXiv 预印本</span><span lang="en" data-copy="en">Read the arXiv preprint</span></a></li></ul>
           </section>
         </div>

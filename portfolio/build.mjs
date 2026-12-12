@@ -109,7 +109,7 @@ function header(prefix, activeNav, home) {
 
 function htmlPage({ prefix, title, description, path, previewImage, body, activeNav = "", versionedAssets = false }) {
   const version = path === "" || versionedAssets ? homeAssetVersion : "";
-  const scripts = path === "" ? homeScripts : ["site.js", "scene.js"];
+  const scripts = path === "" ? homeScripts : path.startsWith("research/") ? ["site.js", "scene.js", "research-scenes.js"] : ["site.js", "scene.js"];
   return `<!doctype html>
 ${marker}
 <html lang="zh-CN" data-language="zh" data-title-en="${escape(title.en)}" data-title-zh="${escape(title.zh)}">
@@ -313,6 +313,7 @@ function bayAreaExplorer() {
   </div>
   <dialog class="atlas-explorer" id="bay-area-map" data-atlas-explorer aria-labelledby="atlas-title" aria-describedby="atlas-city-hint">
     <div class="atlas-panel">
+      <div class="atlas-kicker">GBA <span>/</span> ${label(bilingual("降雨情景模拟", "Rainfall simulation"))}</div>
       <div class="atlas-heading">
         <h2 id="atlas-title">${label(bilingual("大湾区交通与服务网络", "Bay Area transport and services"))}</h2>
         <button class="icon-button" type="button" data-atlas-close ${attributes("aria-label", bilingual("关闭地图", "Close map"))} autofocus>×</button>
@@ -329,7 +330,7 @@ function bayAreaExplorer() {
         <span class="atlas-percent" data-atlas-percent aria-hidden="true">0%</span>
       </div>
       <p class="atlas-scenario-key">
-        ${label(bilingual("情景模拟", "Simulated scenario"))}
+        ${label(bilingual("图例", "Key"))}
         <span class="atlas-grid-gap">${label(bilingual("配送受阻", "Delivery gap"))}</span>
         <span class="atlas-grid-recovery">${label(bilingual("缺口缓解", "Gap easing"))}</span>
       </p>
@@ -372,7 +373,7 @@ function researchCard(project) {
         </div>` : ""}
       </div>
       <div class="project-card-body">
-        <p class="project-status">${label(status)}</p>
+        <p class="project-status">${label(status)}${project.explainer ? `<span class="film-length">▶ ${project.explainer.seconds} s</span>` : ""}</p>
         <h3 id="title-${id}">${label(title)}</h3>
         <p class="project-summary">${label(summary)}</p>
         <span class="project-open">${label(bilingual("查看项目", "View project"))}<span aria-hidden="true">+</span></span>
@@ -532,7 +533,7 @@ function videoFigure(item, prefix, preload = "metadata") {
   return `<figure class="video-figure">
     <video controls preload="${preload}" playsinline ${attributes("aria-label", item.title)}${item.poster ? ` poster="${assetUrl(item.poster)}"` : ""}>
       <source src="${assetUrl(item.src)}"${item.mime ? ` type="${escape(item.mime)}"` : ""}>
-      ${(item.captions || []).map(({ src, language, title, kind = "captions" }) => `<track kind="${escape(kind)}" src="${assetUrl(src)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
+      ${(item.captions || []).map(({ src, language, title, kind = "captions" }) => `<track kind="${escape(kind)}"${language === "zh-CN" ? " default" : ""} src="${assetUrl(src)}" srclang="${escape(language)}" label="${escape(title)}">`).join("\n      ")}
       <a href="${assetUrl(item.src)}">${label(item.title)}</a>
     </video>
     <figcaption>${label(item.title)}${item.caption ? `<span class="photo-credit">${label(item.caption)}</span>` : ""}</figcaption>
@@ -598,9 +599,49 @@ function workflowSection(steps) {
   </section>`;
 }
 
+function resultChart({chart}) {
+  if (!chart) return "";
+  return `<figure class="bands results-plot">
+    <figcaption>${label(chart.title)}</figcaption>
+    ${chart.rows.map(({name,value,display}) => `<div class="band"><span>${label(name)}</span><i aria-hidden="true" style="--share:${value*100/chart.max}%"></i><strong>${escape(display)}</strong></div>`).join("")}
+    <div class="band scale" aria-hidden="true"><span></span><span>0 <span>${chart.max}${chart.rows[0].display.endsWith("%") ? "%" : ""}</span></span></div>
+    <p>${label(chart.note)}</p>
+  </figure>`;
+}
+
+function visualGuide(project) {
+  const { id, frames, conceptStages, persistence } = project;
+  if (!frames?.length) return "";
+  const heading = bilingual("研究图解", "Explore the study");
+  return `<section class="study-guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">${label(heading)}</h2>
+    <div class="guide-grid" data-guide>
+      <div class="guide-drawing" data-project-concept="${id}" hidden>
+        <canvas width="1125" height="600" aria-hidden="true"></canvas>
+        <span class="concept-label">${label(bilingual("概念示意", "Schematic"))}</span>
+      </div>
+      <div class="guide-readout">
+        <div class="guide-tabs" role="group" aria-labelledby="guide-title" data-enhanced>
+          ${conceptStages.map((step, i) => `<button type="button" aria-pressed="${!i}" aria-controls="frame-${i}">${label(step)}</button>`).join("")}
+        </div>
+        <div class="guide-notes" aria-live="polite">
+          ${frames.map(({value, detail}, i) => `<div id="frame-${i}" class="guide-note"><strong>${label(value)}</strong><p>${label(detail)}</p></div>`).join("")}
+        </div>
+      </div>
+    </div>
+    ${resultChart(project)}
+    ${persistence ? `<figure class="bands">
+      <figcaption>${label(bilingual("三期归属不变的格网占比", "Grids retaining their affiliation across all three phases"))}</figcaption>
+      ${persistence.map(([band, n, share]) => `<div class="band"><span>${band} km <small>n = ${n}</small></span><i aria-hidden="true" style="--share:${share}%"></i><strong>${share.toFixed(2)}%</strong></div>`).join("")}
+      <p>${label(bilingual("各距离带分别以可比格网为分母。较远距离的社区划分对抽样更敏感。", "Each denominator counts comparable grids in that band. Longer-distance partitions were more sensitive to sampling."))}</p>
+    </figure>` : ""}
+  </section>`;
+}
+
 function projectPage(project, index) {
   const prefix = "../../";
   const next = data.projects[index + 1];
+  const paper = data.publications.find(pub => pub.project === project.id);
   const sections = [
     { id: "question", title: bilingual("研究问题", "Research question"), paragraphs: [project.overview] },
     { id: "approach", title: bilingual("研究方法", "Approach"), paragraphs: [project.approach] },
@@ -610,13 +651,14 @@ function projectPage(project, index) {
   const media = project.media || [];
   const workflow = project.workflow || [];
   const explainer = project.explainer;
-  const mediaHeading = explainer ? bilingual("研究图件", "Research figures") : bilingual("研究图文与视频", "Research figures and video");
-  const showMedia = media.length || !explainer;
+  const mediaHeading = bilingual("研究图件", "Research figures");
+  const showMedia = Boolean(media.length || (project.cover && !project.persistence));
   const outline = [...sections.slice(0, 2)];
-  if (explainer) outline.unshift({ id: "explainer", title: bilingual("科普视频", "Research video") });
+  if (project.frames) outline.unshift({ id: "guide", title: bilingual("研究图解", "Explore the study") });
+  if (explainer) outline.splice(1, 0, { id: "explainer", title: bilingual("科普视频", "Research video") });
   if (workflow.length) outline.push({ id: "workflow", title: bilingual("技术路线", "Workflow") });
   outline.push(...sections.slice(2));
-  if (showMedia) outline.push({ id: "media", title: explainer ? mediaHeading : bilingual("图文与视频", "Figures and video") });
+  if (showMedia) outline.push({ id: "media", title: mediaHeading });
   if (links.length) outline.push({ id: "references", title: bilingual("相关链接", "Related links") });
 
   return htmlPage({
@@ -626,19 +668,18 @@ function projectPage(project, index) {
     path: `research/${project.id}/`,
     previewImage: project.cover?.src || data.defaultPreviewImage,
     activeNav: "research",
-    versionedAssets: Boolean(explainer),
+    versionedAssets: true,
     body: `<main id="main" class="project-main wrap" tabindex="-1">
       <div class="project-intro">
         <p class="breadcrumb"><a href="${prefix}#research" data-site-page>${label(bilingual("研究项目", "Research projects"))}</a><span aria-hidden="true">/</span><span>${label(data.categories[project.category])}</span></p>
         <p class="project-status">${label(project.status)}</p>
         <h1>${label(project.title)}</h1>
         <p class="project-deck">${label(project.summary)}</p>
-      </div>${explainer ? `\n      ${explainerSection(explainer, prefix)}` : ""}
-      <div data-gallery>
-        ${project.cover?.src
-          ? imageFigure(project.cover, prefix, true)
-          : emptyMedia(bilingual("焦点图待补充", "Cover image to come"), "")}
+        ${paper ? `<a class="source-jump" href="${url(project.links[0].url, prefix)}">${escape(paper.venue)} ↗</a>` : ""}
+        ${explainer ? `<a class="film-jump" href="#explainer">▶ ${label(bilingual("观看短片", "Watch film"))} · ${explainer.seconds} s</a>` : ""}
       </div>
+      ${visualGuide(project)}
+      ${explainer ? explainerSection(explainer, prefix) : ""}
       <div class="project-layout">
         <aside class="project-outline">
           <nav ${attributes("aria-label", bilingual("项目内容", "On this page"))}>
@@ -650,14 +691,17 @@ function projectPage(project, index) {
             <h2 id="${id}-heading">${label(title)}</h2>
             ${paragraphs.map((paragraph) => `<p>${label(paragraph)}</p>`).join("\n            ")}
             ${id === "approach" ? tags(project.methods) : ""}
+            ${id === "question" && project.manuscript ? `<p class="paper-title" lang="en">${escape(project.manuscript)}</p>` : ""}
           </section>${id === "approach" && workflow.length ? workflowSection(workflow) : ""}`).join("\n          ")}
           ${showMedia ? `<section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
             <h2 id="media-heading">${label(mediaHeading)}</h2>
+            ${project.cover ? `<div data-gallery>${imageFigure(project.cover, prefix, true)}</div>` : ""}
             ${media.length ? `<div class="photo-grid project-media-grid" data-gallery>${media.map((item) => item.type === "video" ? videoFigure(item, prefix) : imageFigure(item, prefix)).join("\n")}</div>`
-              : emptyMedia(bilingual("研究图组与视频待补充", "Research figures and videos to come"), bilingual("此处留作展示地图、图表和演示。", "Space for maps, figures and demonstrations."))}
+              : ""}
           </section>` : ""}
           ${links.length ? `<section class="story-section" id="references" aria-labelledby="references-heading">
             <h2 id="references-heading">${label(bilingual("相关链接", "Related links"))}</h2>
+            ${paper ? `<p class="paper-title" lang="en">${escape(paper.authors.join(", "))} (${paper.year}). ${escape(paper.title)}. ${escape(paper.venue)}.</p>` : ""}
             <ul class="related-links">${links.map((item) => `<li><a class="button button-quiet" href="${item.project ? projectPath(item.project, prefix) : url(item.url, prefix)}"${item.project ? " data-site-page" : ""}>${label(item.label)}</a></li>`).join("")}</ul>
           </section>` : ""}
         </div>
@@ -675,7 +719,7 @@ function projectPage(project, index) {
 
 const degreeOutline = [
   ["overview", bilingual("学习与研究", "Study and research")],
-  ["coursework", bilingual("课程与成绩", "Courses and grades")],
+  ["coursework", bilingual("学业成绩", "Academic record")],
   ["honors", bilingual("获奖与荣誉", "Awards and honors")],
   ["activities", bilingual("项目与学术经历", "Projects and academic work")]
 ];
@@ -685,9 +729,9 @@ function courseAndGrade(degree) {
   const grades = degree.grades || [];
   const gradeEntered = (value) => value !== null && value !== undefined && value !== "";
   const hasCourseGrades = courses.some(({ grade }) => gradeEntered(grade));
-  const pending = label(bilingual("待补充", "To be added"));
+  const pending = "—";
   return `<div class="academic-records">
-    <div class="record-panel">
+    <div class="record-panel"${courses.length ? "" : " hidden"}>
       <h3>${label(bilingual("课程", "Courses"))}</h3>
       ${courses.length
         ? `<table class="course-table">

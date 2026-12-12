@@ -108,7 +108,7 @@
   function paintTerrain(context, unit, layers, local) {
     context.lineJoin = "round";
     context.lineCap = "round";
-    context.fillStyle = "#193340";
+    context.fillStyle = "#122e3c";
     context.fill(land, "evenodd");
 
     context.save();
@@ -117,10 +117,10 @@
       context.drawImage(terrain, ...reliefOrigin, reliefExtent[0] - reliefOrigin[0], reliefExtent[1] - reliefOrigin[1]);
     }
     if (layers.boundaries) {
-      context.fillStyle = "rgba(98, 172, 171, .12)";
+      context.fillStyle = "rgba(76, 158, 163, .09)";
       for (const division of Object.values(divisions)) context.fill(division, "evenodd");
     }
-    context.fillStyle = "rgba(106, 162, 165, .19)";
+    context.fillStyle = "rgba(106, 162, 165, .14)";
     context.fill(urban, "evenodd");
     stroke(context, urban, "rgba(118, 187, 192, .18)", .74 * unit);
     context.restore();
@@ -132,7 +132,7 @@
     stroke(context, rivers, "#427185", .94 * unit);
     if (layers.boundaries) {
       context.setLineDash([3.4 * unit, 2.8 * unit]);
-      for (const division of Object.values(divisions)) stroke(context, division, "#78aaa9", .91 * unit);
+      for (const division of Object.values(divisions)) stroke(context, division, "rgba(120,170,169,.76)", .91 * unit);
       for (const division of focusDivisions) stroke(context, division, "#a6dbd4", 1.16 * unit);
       context.setLineDash([]);
     }
@@ -146,7 +146,7 @@
 
     stroke(context, roads, "#6a8895", .82 * unit);
     stroke(context, highways, "#1a3240", 2.6 * unit);
-    stroke(context, highways, "#9ab1b9", 1.32 * unit);
+    stroke(context, highways, "rgba(138,174,186,.8)", 1.32 * unit);
     context.setLineDash([3 * unit, 4 * unit]);
     stroke(context, rail, "#a693b0", .92 * unit);
     context.setLineDash([]);
@@ -172,18 +172,23 @@
     const { ink } = entry;
     ink.setTransform(ratio, 0, 0, ratio, 0, 0);
     const water = ink.createLinearGradient(0, 0, box.width, box.height);
-    water.addColorStop(0, "#0a1b29");
-    water.addColorStop(1, "#0b2337");
+    water.addColorStop(0, "#061323");
+    water.addColorStop(1, "#0a293a");
     ink.fillStyle = water;
     ink.fillRect(0, 0, box.width, box.height);
+    // A restrained coordinate texture below the coast and relief.
+    ink.fillStyle = "rgba(142,207,230,.16)";
+    for (let x=12; x<box.width; x+=26) {
+      for (let y=12; y<box.height; y+=26) ink.fillRect(x,y,1,1);
+    }
     ink.save();
     useCamera(ink, camera);
     paintTerrain(ink, 1 / camera.scale, layers, local);
     ink.restore();
     const vignette = ink.createRadialGradient(box.width * .51, box.height * .49, Math.min(box.width, box.height) * .19, box.width * .52, box.height * .49, Math.max(box.width, box.height) * .71);
     vignette.addColorStop(0, "rgba(5, 11, 20, 0)");
-    vignette.addColorStop(.76, "rgba(5, 11, 20, .13)");
-    vignette.addColorStop(1, "rgba(5, 11, 20, .45)");
+    vignette.addColorStop(.76, "rgba(3, 10, 21, .23)");
+    vignette.addColorStop(1, "rgba(3, 10, 21, .62)");
     ink.fillStyle = vignette;
     ink.fillRect(0, 0, box.width, box.height);
     entry.key = key;
@@ -204,6 +209,21 @@
     context.fillStyle = gradient;
     context.globalAlpha = opacity * level;
     context.fillRect(-1, -1, 2, 2);
+    if (!water) {
+      context.strokeStyle = "#94d5ff";
+      context.lineWidth = .009;
+      context.globalAlpha *= .56;
+      for (const r of [.49, .74]) {
+        context.beginPath();
+        for (let i=0; i<=64; i++) {
+          const a = i * Math.PI / 32;
+          const radius = r * (1 + .095*Math.sin(a*3+level) + .065*Math.sin(a*5-level*3));
+          context.lineTo(radius*Math.cos(a),radius*Math.sin(a));
+        }
+        context.closePath();
+        context.stroke();
+      }
+    }
     context.restore();
   }
 
@@ -215,21 +235,21 @@
     context.restore();
 
     for (const band of weather.rain) {
-      glow(context, band, opacity * (local ? .25 : .52), false);
+      glow(context, band, opacity * (local ? .29 : .72), false);
       if (local || band.level < .075) continue;
       const [x, y] = project(band.point);
       const rx = band.radius[0] * 220, ry = band.radius[1] * 239;
       context.beginPath();
-      for (let i = 0; i < 46; i++) {
+      for (let i = 0; i < 66; i++) {
         const dx = ((i * .618) % 1) * 2 - 1;
-        const dy = ((i * .371 + time * .47) % 1) * 2 - 1;
+        const dy = ((i * .371 + time * .34) % 1) * 2 - 1;
         if (dx * dx + dy * dy > .77) continue;
         context.moveTo(x + dx * rx, y + dy * ry);
         context.lineTo(x + dx * rx - 2 * unit, y + dy * ry + 5 * unit);
       }
       context.save();
       context.strokeStyle = "#9fc9ff";
-      context.lineWidth = .92 * unit;
+      context.lineWidth = 1.08 * unit;
       context.globalAlpha = opacity * band.level * .66;
       context.stroke();
       context.restore();
@@ -256,7 +276,7 @@
       const target = targets && interactiveCities.has(en) ? { x, y, left: x - 23, top: y - 22, width: 46, height: 44 } : null;
       if (target) targets[en.toLowerCase()] = target;
       context.beginPath();
-      context.arc(x, y, major ? 4 : 2.6, 0, Math.PI * 2);
+      context.arc(x, y, major ? 3.6 : 2.3, 0, Math.PI * 2);
       context.fillStyle = major ? "#d0eefa" : "#a2c3d2";
       context.globalAlpha = opacity * (major ? 1 : .78);
       context.fill();
@@ -272,18 +292,28 @@
       const size = compact ? (major ? 13 : 11) : (major ? 16 : 13);
       context.font = (major ? "700 " : "620 ") + size + "px system-ui, sans-serif";
       const width = context.measureText(name).width;
-      const sides = insets && y > box.height - insets.bottom - 24 ? [-width - 9, 9] : [9, -width - 9];
+      const sides = target ? [16, -width-16] : insets && y > box.height - insets.bottom - 24 ? [-width - 9, 9] : [9, -width - 9];
       const candidates = [...sides.flatMap((offset) => [[offset, -13], [offset, 14]]), [-width / 2, -23]];
       for (const [tx, ty] of candidates) {
         const left = Math.max(7, Math.min(box.width - width - 7, x + tx));
         const top = y + ty - size / 2;
         if (top < 6 || top + size > box.height - 7 || placed.some(([px, py, pw, ph]) => left < px + pw + 5 && left + width + 5 > px && top < py + ph + 3 && top + size + 3 > py)) continue;
         placed.push([left, top, width, size]);
+        if (target) {
+          context.globalAlpha = opacity * .91;
+          context.fillStyle = "#081c2c";
+          context.strokeStyle = "#64c6be";
+          context.lineWidth = .85;
+          context.beginPath();
+          context.roundRect(left-5, top-5, width+10, size+10, 6);
+          context.fill();
+          context.stroke();
+        }
         context.globalAlpha = opacity * (major ? 1 : .90);
         context.strokeStyle = "#081723";
         context.lineWidth = 3.5;
         context.strokeText(name, left, y + ty);
-        context.fillStyle = major ? "#dcedf3" : "#b1c8d1";
+        context.fillStyle = target ? "#92fae0" : major ? "#dcedf3" : "#b1c8d1";
         context.fillText(name, left, y + ty);
         if (target) {
           const right = Math.max(target.left + target.width, left + width + 10);

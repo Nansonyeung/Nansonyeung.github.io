@@ -50,6 +50,7 @@
     let local = null;
     let camera;
     let drag;
+    let zoomFrame = 0, targetZoom = minimumZoom;
     let view = { zoom: minimumZoom };
     let lastTrend = "";
     let lastEvents = "";
@@ -61,6 +62,8 @@
     }
 
     function resetView() {
+      cancelAnimationFrame(zoomFrame);
+      targetZoom = minimumZoom;
       view = { zoom: minimumZoom };
       camera = undefined;
       syncZoom();
@@ -113,6 +116,7 @@
     function close(restoreFocus = true) {
       if (!selected) return false;
       const button = pins.get(selected);
+      cancelAnimationFrame(zoomFrame);
       selected = null;
       local = null;
       drag = undefined;
@@ -140,7 +144,20 @@
 
     function zoomBy(factor, event) {
       if (!local || !camera) return;
-      const next = clamp(view.zoom * factor, minimumZoom, maximumZoom);
+      cancelAnimationFrame(zoomFrame);
+      const start = view.zoom, time = performance.now();
+      targetZoom = clamp(targetZoom * factor, minimumZoom, maximumZoom);
+      const update = now => {
+        if (!camera || !local) return;
+        const t = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : clamp((now - time) / 270, 0, 1);
+        const next = start + (targetZoom - start) * (1 - (1-t)**3);
+        if (t < 1) zoomFrame = requestAnimationFrame(update);
+        applyZoom(next, event);
+      };
+      zoomFrame = requestAnimationFrame(update);
+    }
+
+    function applyZoom(next, event) {
       if (next === view.zoom) return;
       if (event) {
         const box = map.getBoundingClientRect();

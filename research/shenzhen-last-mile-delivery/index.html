@@ -5,23 +5,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121b">
-  <meta name="description" content="把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。" data-content-zh="把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。" data-content-en="Tracing disruption from damaged delivery facilities to unserved demand, then testing spare capacity and reassignment rules.">
+  <meta name="description" content="当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？" data-content-zh="当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？" data-content-en="If flooding reduces a depot’s capacity, which neighbourhoods face shortfalls, and how much can nearby depots absorb?">
   <link rel="canonical" href="https://nansonyeung.github.io/research/shenzhen-last-mile-delivery/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="深圳末端配送网络的洪涝脆弱性 · 杨林臻" data-content-zh="深圳末端配送网络的洪涝脆弱性 · 杨林臻" data-content-en="Flood vulnerability of last-mile delivery networks · Linzhen Yang">
-  <meta property="og:description" content="把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。" data-content-zh="把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。" data-content-en="Tracing disruption from damaged delivery facilities to unserved demand, then testing spare capacity and reassignment rules.">
+  <meta property="og:description" content="当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？" data-content-zh="当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？" data-content-en="If flooding reduces a depot’s capacity, which neighbourhoods face shortfalls, and how much can nearby depots absorb?">
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/last-mile.webp">
   <title>深圳末端配送网络的洪涝脆弱性 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=219ffa2972d2">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/research-scenes.js?v=219ffa2972d2"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -57,23 +58,37 @@
         <p class="breadcrumb"><a href="../../#research" data-site-page><span data-copy="zh">研究项目</span><span lang="en" data-copy="en">Research projects</span></a><span aria-hidden="true">/</span><span><span data-copy="zh">城市物流</span><span lang="en" data-copy="en">Logistics</span></span></p>
         <p class="project-status"><span data-copy="zh">网络建模 · 进行中</span><span lang="en" data-copy="en">Network modeling · Ongoing</span></p>
         <h1><span data-copy="zh">深圳末端配送网络的洪涝脆弱性</span><span lang="en" data-copy="en">Flood vulnerability of last-mile delivery networks</span></h1>
-        <p class="project-deck"><span data-copy="zh">把网点减损延伸到居民端服务缺口，检验不同容量冗余与重分配规则下的承压情况。</span><span lang="en" data-copy="en">Tracing disruption from damaged delivery facilities to unserved demand, then testing spare capacity and reassignment rules.</span></p>
+        <p class="project-deck"><span data-copy="zh">当积水削弱网点的配送能力，哪些居民点会出现缺口？附近网点还有多少余力接单？</span><span lang="en" data-copy="en">If flooding reduces a depot’s capacity, which neighbourhoods face shortfalls, and how much can nearby depots absorb?</span></p>
+
+
       </div>
-      <div data-gallery>
-        <figure class="focus-image">
-    <a class="photo-link" href="../../assets/portfolio/media/last-mile.webp" data-photo>
-      <img src="../../assets/portfolio/media/last-mile.webp" alt="末端配送网点及附近服务连接的概念图" data-alt-zh="末端配送网点及附近服务连接的概念图" data-alt-en="Concept illustration of last-mile facilities and nearby service connections" width="1200" height="640" fetchpriority="high" decoding="async">
-      <span class="photo-expand" aria-hidden="true">+</span>
-    </a>
-    <figcaption><span data-photo-caption><span data-copy="zh">末端配送服务网络概念示意</span><span lang="en" data-copy="en">Concept illustration of a last-mile delivery network</span></span></figcaption>
-  </figure>
+      <section class="study-guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></h2>
+    <div class="guide-grid" data-guide>
+      <div class="guide-drawing" data-project-concept="shenzhen-last-mile-delivery" hidden>
+        <canvas width="1125" height="600" aria-hidden="true"></canvas>
+        <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Schematic</span></span>
       </div>
+      <div class="guide-readout">
+        <div class="guide-tabs" role="group" aria-labelledby="guide-title" data-enhanced>
+          <button type="button" aria-pressed="true" aria-controls="frame-0"><span data-copy="zh">日常配送</span><span lang="en" data-copy="en">Delivery</span></button><button type="button" aria-pressed="false" aria-controls="frame-1"><span data-copy="zh">网点减损</span><span lang="en" data-copy="en">Disruption</span></button><button type="button" aria-pressed="false" aria-controls="frame-2"><span data-copy="zh">需求再分配</span><span lang="en" data-copy="en">Reallocation</span></button>
+        </div>
+        <div class="guide-notes" aria-live="polite">
+          <div id="frame-0" class="guide-note"><strong><span data-copy="zh">服务联系</span><span lang="en" data-copy="en">Service links</span></strong><p><span data-copy="zh">记录各网点承担的居民点需求，建立常态配送基线。</span><span lang="en" data-copy="en">Use demand served by each depot to establish a baseline.</span></p></div><div id="frame-1" class="guide-note"><strong><span data-copy="zh">容量缺口</span><span lang="en" data-copy="en">Shortfall</span></strong><p><span data-copy="zh">根据网点位置的模拟水深折减容量，估计原有服务范围内的需求缺口。</span><span lang="en" data-copy="en">Reduce capacity with simulated depth at each depot and estimate uncovered demand.</span></p></div><div id="frame-2" class="guide-note"><strong><span data-copy="zh">剩余容量</span><span lang="en" data-copy="en">Spare capacity</span></strong><p><span data-copy="zh">让附近网点在剩余容量内承接需求，比较缺口和网点负荷。</span><span lang="en" data-copy="en">Reassign demand within spare capacity and compare residual shortfalls and depot loads.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
       <div class="project-layout">
         <aside class="project-outline">
           <nav aria-label="项目内容" data-aria-label-zh="项目内容" data-aria-label-en="On this page">
+            <a href="#guide" data-nav="guide"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></a>
             <a href="#question" data-nav="question"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></a>
             <a href="#approach" data-nav="approach"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></a>
-            <a href="#media" data-nav="media"><span data-copy="zh">图文与视频</span><span lang="en" data-copy="en">Figures and video</span></a>
+            <a href="#media" data-nav="media"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></a>
           </nav>
         </aside>
         <div class="project-article">
@@ -81,18 +96,24 @@
             <h2 id="question-heading"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></h2>
             <p><span data-copy="zh">研究暴雨内涝如何影响深圳的末端配送服务。将物流网点与居民需求构成的网络作为分析对象，定位服务损失和潜在承压区域。</span><span lang="en" data-copy="en">This work examines how pluvial flooding may disrupt last-mile delivery in Shenzhen, using links between delivery facilities and residential demand to locate service losses and capacity bottlenecks.</span></p>
 
+
           </section>
           <section class="story-section" id="approach" aria-labelledby="approach-heading" data-reveal>
             <h2 id="approach-heading"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></h2>
             <p><span data-copy="zh">将积水情景与网点服务能力联系起来，估计原有服务关系下的未满足需求，再模拟受影响需求向其他网点转移时的容量约束。</span><span lang="en" data-copy="en">Flood scenarios are linked to facility service capacity. I estimate unmet demand on baseline service links, then simulate how affected demand might be reassigned under capacity constraints.</span></p>
             <ul class="tags"><li>GIS</li><li><span data-copy="zh">情景模拟</span><span lang="en" data-copy="en">Scenario modeling</span></li><li><span data-copy="zh">容量约束</span><span lang="en" data-copy="en">Capacity constraints</span></li></ul>
+
           </section>
           <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
-            <h2 id="media-heading"><span data-copy="zh">研究图文与视频</span><span lang="en" data-copy="en">Research figures and video</span></h2>
-            <div class="media-empty ">
-    <div class="media-empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div><p class="empty-title"><span data-copy="zh">研究图组与视频待补充</span><span lang="en" data-copy="en">Research figures and videos to come</span></p><p><span data-copy="zh">此处留作展示地图、图表和演示。</span><span lang="en" data-copy="en">Space for maps, figures and demonstrations.</span></p></div>
-  </div>
+            <h2 id="media-heading"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></h2>
+            <div data-gallery><figure class="focus-image">
+    <a class="photo-link" href="../../assets/portfolio/media/last-mile.webp" data-photo>
+      <img src="../../assets/portfolio/media/last-mile.webp" alt="末端配送网点及附近服务连接的概念图" data-alt-zh="末端配送网点及附近服务连接的概念图" data-alt-en="Concept illustration of last-mile facilities and nearby service connections" width="1200" height="640" fetchpriority="high" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">末端配送服务网络概念示意</span><span lang="en" data-copy="en">Concept illustration of a last-mile delivery network</span></span></figcaption>
+  </figure></div>
+
           </section>
 
         </div>

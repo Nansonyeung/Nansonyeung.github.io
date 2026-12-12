@@ -107,8 +107,9 @@
     const end = document.documentElement.scrollHeight - window.innerHeight;
     if (end > 30 && window.scrollY >= end - 4) selected = trackedLinks.at(-1);
     for (const entry of trackedLinks) {
-      if (entry === selected) entry.link.setAttribute("aria-current", "location");
-      else entry.link.removeAttribute("aria-current");
+      if (entry === selected) {
+        if (!entry.link.hasAttribute("aria-current")) entry.link.setAttribute("aria-current", "location");
+      } else if (entry.link.hasAttribute("aria-current")) entry.link.removeAttribute("aria-current");
     }
   }
 
@@ -128,7 +129,7 @@
         entry.target.classList.remove("reveal-pending");
         observer.unobserve(entry.target);
       }
-    });
+    }, { rootMargin: "0px 0px 75px" });
 
     for (const item of document.querySelectorAll("[data-reveal]")) {
       if (item.getBoundingClientRect().top >= window.innerHeight) {
@@ -149,10 +150,19 @@
     for (const button of buttons) {
       button.addEventListener("click", () => {
         const filter = button.dataset.filter;
+        const previous = new Map(items.filter(item => !item.hidden).map(item => [item, item.getBoundingClientRect()]));
         for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
         for (const item of items) {
           item.hidden = filter !== "all" && item.dataset.filterItem !== filter;
           if (!item.hidden) item.classList.remove("reveal-pending");
+        }
+        if (!motion.matches) {
+          const shown = items.filter(item => !item.hidden).map(item => [item, item.getBoundingClientRect()]);
+          for (const [item, rect] of shown) {
+            const old = previous.get(item);
+            const from = old ? { transform: "translate(" + (old.x-rect.x) + "px," + (old.y-rect.y) + "px)" } : { opacity: 0, transform: "translateY(12px)" };
+            item.animate?.([from, { transform: "none", opacity: 1 }], {duration: 380, easing: "cubic-bezier(.2,.72,.24,1)"});
+          }
         }
         const count = items.filter((item) => !item.hidden).length;
         status.textContent = localize(`显示 ${count} 个研究项目`, `Showing ${count} research projects`);
@@ -235,6 +245,7 @@
       const thumbnail = link.querySelector("img");
       const details = link.closest("figure").querySelector("[data-photo-caption]");
       const text = details?.querySelector(`[data-copy="${currentLanguage()}"]`)?.textContent ?? details?.textContent ?? thumbnail.alt;
+      if (!motion.matches) image.animate?.([{opacity: .3}, {opacity: 1}], {duration: 260});
       image.src = link.href;
       image.alt = thumbnail.alt;
       caption.textContent = text;

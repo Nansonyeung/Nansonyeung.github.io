@@ -131,6 +131,7 @@
 
       const spread = smooth(.15, .54, progress);
       const sweep = Math.sin(Math.PI * spread);
+      const tint = smooth(.37, .88, spread);
       const visible = smooth(.105, .31, progress) * (1 - smooth(.46, .76, progress));
       for (const point of scatter) {
         const alpha = point.opacity * visible;
@@ -142,8 +143,16 @@
         const y = mix(fromY, point.fieldY * viewHeight, spread) + sweep * Math.sin(point.phase) * 71;
         const size = pitch * point.size;
         context.globalAlpha = alpha;
-        context.fillStyle = spread > .64 ? point.blue : point.color;
-        context.fillRect(x, y, size, size);
+        if (tint < 1) {
+          context.globalAlpha = alpha * (1-tint);
+          context.fillStyle = point.color;
+          context.fillRect(x, y, size, size);
+        }
+        if (tint > 0) {
+          context.globalAlpha = alpha * tint;
+          context.fillStyle = point.blue;
+          context.fillRect(x, y, size, size);
+        }
       }
       context.globalAlpha = 1;
     }

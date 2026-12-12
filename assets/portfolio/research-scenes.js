@@ -3,7 +3,7 @@
 
   const width = 450;
   const height = 240;
-  const duration = 8400;
+  const duration = 10500;
   const color = {
     edge: "#436575",
     muted: "#688895",
@@ -84,7 +84,13 @@
 
     function packet(points, fraction, fill, opacity = 1, square = false) {
       if (opacity <= 0) return;
-      const position = (fraction % 1) * (points.length - 1);
+      // Keep speed constant through unequal line segments.
+      const segments = points.slice(1).map(([x,y], i) => Math.hypot(x-points[i][0], y-points[i][1]));
+      const f = fraction % 1;
+      opacity *= ease(0,.09,f) * (1-ease(.88,1,f));
+      let distance = f * segments.reduce((a,b) => a+b, 0), step = 0;
+      while (step < segments.length - 1 && distance > segments[step]) distance -= segments[step++];
+      const position = Math.min(points.length - 1.00001, step + distance / (segments[step] || 1));
       const index = Math.floor(position);
       const [a, b] = [points[index], points[index + 1]];
       const x = mix(a[0], b[0], position - index);
@@ -354,7 +360,7 @@
 
   function render(scene, time) {
     const t = time / duration % 1;
-    const reset = 1 - ease(.89, 1, t);
+    const reset = 1 - ease(.86, 1, t);
     scene.context.clearRect(0, 0, width, height);
     scene.illustrate(scene.draw, {
       t, second: ease(.29, .46, t) * reset, third: ease(.6, .77, t) * reset
@@ -378,7 +384,32 @@
       illustrate, context, draw: drawing(context), stages: element.querySelectorAll("li"),
       time: duration * (.08 + scenes.size * .04), stage: -1
     };
-    render(scene, duration * .8);
+    const guide = element.closest("[data-guide]");
+    if (guide) {
+      // Detail views advance only on request, leaving time to read each observation.
+      const tabs = [...guide.querySelectorAll("button")];
+      let current = .18, tick = 0;
+      const select = (i) => {
+        tabs.forEach((tab, k) => {
+          tab.setAttribute("aria-pressed", String(k === i));
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = i !== k;
+        });
+        cancelAnimationFrame(tick);
+        const start = current, end = [.18, .52, .81][i], since = performance.now();
+        const draw = now => {
+          const fraction = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : ease(0, 620, now - since);
+          current = mix(start, end, fraction);
+          render(scene, duration * current);
+          if (fraction < 1) tick = requestAnimationFrame(draw);
+        };
+        draw(since);
+      };
+      tabs.forEach((tab, i) => tab.addEventListener("click", () => select(i)));
+      element.hidden = false;
+      select(0);
+      continue;
+    }
+    render(scene, matchMedia("(prefers-reduced-motion: reduce)").matches ? duration * .8 : scene.time);
     element.hidden = false;
     const fallback = element.previousElementSibling;
     if (fallback?.tagName === "IMG") fallback.hidden = true;
@@ -393,7 +424,7 @@
   let lastPaint = null;
 
   function updatePlayback() {
-    if (paused || motion.matches || document.hidden || !visible.size) {
+    if (paused || document.body.classList.contains("atlas-inspect") || motion.matches || document.hidden || !visible.size) {
       cancelAnimationFrame(frame);
       frame = 0;
       lastPaint = null;
@@ -405,7 +436,7 @@
   function paint(now) {
     frame = 0;
     const elapsed = lastPaint === null ? 33 : now - lastPaint;
-    if (elapsed >= 28) {
+    if (elapsed >= 1000 / 60 - 1) {
       for (const scene of visible) {
         scene.time = (scene.time + Math.min(elapsed, 60)) % duration;
         render(scene, scene.time);
@@ -436,6 +467,7 @@
     paused = detail.paused;
     updatePlayback();
   });
+  new MutationObserver(updatePlayback).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", updatePlayback);
   motion.addEventListener("change", updateMotionPreference);
   updatePlayback();

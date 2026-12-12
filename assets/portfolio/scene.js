@@ -52,6 +52,7 @@
   let viewportHeight = 0;
   let pixelRatio = 1;
   let bounds;
+  let seek;
   let sceneOpacity = 0;
   let mapZoom = 0;
   let mapInsets;
@@ -172,9 +173,9 @@
   function paint(now) {
     frame = 0;
     if (document.hidden) return;
-    const moving = !motion.matches && !loopsPaused;
+    const moving = !motion.matches && !loopsPaused && Boolean(hero);
     const transition = progress > 0 && progress < 1;
-    if (viewportChanged || layoutChanged || now - lastPaint >= (transition ? 15 : 32)) {
+    if (viewportChanged || layoutChanged || now - lastPaint >= (transition || seek || explorer?.open ? 15 : 31)) {
       if (viewportChanged) measureViewport();
       if (layoutChanged) measureLayout();
       const elapsed = moving && previousTick != null ? Math.min((now - previousTick) / 1000, .09) : 0;
@@ -182,7 +183,11 @@
       loopTime += elapsed;
       const mapElapsed = sceneOpacity > .06 ? elapsed : 0;
       mapTime += mapElapsed;
-      if (weatherAt && playsScenario() && mapElapsed) scenarioClock = (scenarioClock + mapElapsed) % weatherAt.period;
+      if (seek) {
+        const f = motion.matches || loopsPaused ? 1 : smoothStep(0, 760, now - seek.start);
+        scenarioClock = seek.from + (seek.to - seek.from) * f;
+        if (f >= 1) seek = undefined;
+      } else if (weatherAt && playsScenario() && mapElapsed) scenarioClock = (scenarioClock + mapElapsed) % weatherAt.period;
       if (viewportWidth && viewportHeight) {
         context.clearRect(0, 0, viewportWidth, viewportHeight);
         if (sceneOpacity < .86) drawAmbient();
@@ -194,10 +199,11 @@
       }
       lastPaint = now;
     }
-    if (moving) schedule();
+    if (moving && hero) schedule();
   }
 
   function setLayer(layer, enabled) {
+    if (layer === "rain" && !enabled) seek = undefined;
     layers[layer] = enabled;
     for (const button of layerButtons) {
       if (button.dataset.bayLayer === layer) button.setAttribute("aria-pressed", String(enabled));
@@ -232,7 +238,9 @@
   }
 
   function selectStage(phase) {
-    scenarioClock = playsScenario() ? weatherAt.stages[phase] : weatherAt.examples[phase];
+    const to = weatherAt.examples[phase];
+    if (motion.matches || loopsPaused) scenarioClock = to;
+    else seek = { from: scenarioClock, to, start: performance.now() };
     updateLayout();
   }
 
@@ -244,12 +252,14 @@
     mapButton.hidden = false;
     mapButton.addEventListener("click", () => {
       explorer.showModal();
+      if (!motion.matches) backdrop.animate?.([{opacity:.42},{opacity:1}], {duration:460, easing:"ease-out"});
       document.body.classList.add("atlas-inspect");
       resize();
     });
     explorer.querySelector("[data-atlas-close]").addEventListener("click", () => explorer.close());
     explorer.addEventListener("close", () => {
       document.body.classList.remove("atlas-inspect");
+      if (!motion.matches) document.querySelector(".site-main")?.animate?.([{opacity:0},{opacity:1}], {duration:340, easing:"ease-out"});
       resize();
       requestAnimationFrame(() => mapButton.focus({ preventScroll: true }));
     });
@@ -261,6 +271,7 @@
     }
     syncReplay();
     replay.addEventListener("click", () => {
+      seek = undefined;
       scenarioPlaying = !playsScenario();
       if (scenarioPlaying) {
         if (scenarioClock >= weatherAt.period) scenarioClock = 0;
@@ -271,6 +282,7 @@
       updateLayout();
     });
     scrubber.addEventListener("input", () => {
+      seek = undefined;
       scenarioPlaying = false;
       scenarioClock = scrubber.valueAsNumber / 100 * weatherAt.period;
       if (!layers.rain) setLayer("rain", true);

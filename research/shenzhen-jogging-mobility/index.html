@@ -5,23 +5,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121b">
-  <meta name="description" content="用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。" data-content-zh="用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。" data-content-en="Using crowdsourced GPS tracks to compare jogging volume and speed across street segments and relate both to their surroundings.">
+  <meta name="description" content="深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。" data-content-zh="深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。" data-content-en="Across 22,273 Shenzhen street segments, water area and elevation stood out for running frequency. Visual features mattered more for speed.">
   <link rel="canonical" href="https://nansonyeung.github.io/research/shenzhen-jogging-mobility/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="深圳慢跑活动与街道环境 · 杨林臻" data-content-zh="深圳慢跑活动与街道环境 · 杨林臻" data-content-en="Jogging and street environments in Shenzhen · Linzhen Yang">
-  <meta property="og:description" content="用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。" data-content-zh="用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。" data-content-en="Using crowdsourced GPS tracks to compare jogging volume and speed across street segments and relate both to their surroundings.">
+  <meta property="og:description" content="深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。" data-content-zh="深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。" data-content-en="Across 22,273 Shenzhen street segments, water area and elevation stood out for running frequency. Visual features mattered more for speed.">
   <meta property="og:image" content="https://nansonyeung.github.io/assets/portfolio/media/paper-jogging-focus.webp">
   <title>深圳慢跑活动与街道环境 · 杨林臻</title>
   <link rel="icon" type="image/png" href="../../assets/portfolio/mark.png">
-  <link rel="stylesheet" href="../../assets/portfolio/site.css">
+  <link rel="stylesheet" href="../../assets/portfolio/site.css?v=219ffa2972d2">
   <script>
     try {
       const selected = new URLSearchParams(location.search).get("lang") || localStorage.getItem("portfolio-language");
       if (selected === "en") { document.documentElement.dataset.language = "en"; document.documentElement.lang = "en"; }
     } catch {}
   </script>
-  <script defer src="../../assets/portfolio/site.js"></script>
-  <script defer src="../../assets/portfolio/scene.js"></script>
+  <script defer src="../../assets/portfolio/site.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/scene.js?v=219ffa2972d2"></script>
+  <script defer src="../../assets/portfolio/research-scenes.js?v=219ffa2972d2"></script>
 </head>
 <body>
   <div class="site-backdrop" aria-hidden="true"><canvas data-site-scene></canvas></div>
@@ -57,45 +58,75 @@
         <p class="breadcrumb"><a href="../../#research" data-site-page><span data-copy="zh">研究项目</span><span lang="en" data-copy="en">Research projects</span></a><span aria-hidden="true">/</span><span><span data-copy="zh">主动出行</span><span lang="en" data-copy="en">Active mobility</span></span></p>
         <p class="project-status"><span data-copy="zh">合作论文 · 已发表</span><span lang="en" data-copy="en">Coauthored journal article · Published</span></p>
         <h1><span data-copy="zh">深圳慢跑活动与街道环境</span><span lang="en" data-copy="en">Jogging and street environments in Shenzhen</span></h1>
-        <p class="project-deck"><span data-copy="zh">用众包 GPS 轨迹比较不同道路的慢跑次数与速度，分析街道环境与两者的关系。</span><span lang="en" data-copy="en">Using crowdsourced GPS tracks to compare jogging volume and speed across street segments and relate both to their surroundings.</span></p>
+        <p class="project-deck"><span data-copy="zh">深圳 22,273 个路段中，慢跑次数与水体面积、高程的关联较突出，跑速模型则更看重街景视觉特征。</span><span lang="en" data-copy="en">Across 22,273 Shenzhen street segments, water area and elevation stood out for running frequency. Visual features mattered more for speed.</span></p>
+        <a class="source-jump" href="https://doi.org/10.3390/ijgi14020080">ISPRS International Journal of Geo-Information, 14(2), 80 ↗</a>
+
       </div>
-      <div data-gallery>
-        <figure class="focus-image contain-photo">
-    <a class="photo-link" href="../../assets/portfolio/media/paper-jogging-focus.webp" data-photo>
-      <img src="../../assets/portfolio/media/paper-jogging-focus.webp" alt="深圳慢跑研究焦点图，包括原论文的空间分布示意、1,371 条收集轨迹和 22,273 条分析路段" data-alt-zh="深圳慢跑研究焦点图，包括原论文的空间分布示意、1,371 条收集轨迹和 22,273 条分析路段" data-alt-en="Shenzhen jogging study with the published spatial distribution, 1,371 collected tracks and 22,273 road segments analyzed" width="1200" height="640" fetchpriority="high" decoding="async">
-      <span class="photo-expand" aria-hidden="true">+</span>
-    </a>
-    <figcaption><span data-photo-caption><span data-copy="zh">研究样本及慢跑次数、速度的空间组合。右侧为论文图 2。</span><span lang="en" data-copy="en">Study sample and spatial combinations of jogging volume and speed. The right panel reproduces Fig. 2.</span></span><span class="photo-credit"><a href="https://doi.org/10.3390/ijgi14020080">Yang, Zhang &amp; Yang (2025) · Figure 2 · CC BY 4.0</a></span></figcaption>
+      <section class="study-guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></h2>
+    <div class="guide-grid" data-guide>
+      <div class="guide-drawing" data-project-concept="shenzhen-jogging-mobility" hidden>
+        <canvas width="1125" height="600" aria-hidden="true"></canvas>
+        <span class="concept-label"><span data-copy="zh">概念示意</span><span lang="en" data-copy="en">Schematic</span></span>
+      </div>
+      <div class="guide-readout">
+        <div class="guide-tabs" role="group" aria-labelledby="guide-title" data-enhanced>
+          <button type="button" aria-pressed="true" aria-controls="frame-0"><span data-copy="zh">GPS 轨迹</span><span lang="en" data-copy="en">GPS tracks</span></button><button type="button" aria-pressed="false" aria-controls="frame-1"><span data-copy="zh">匹配路段</span><span lang="en" data-copy="en">Street match</span></button><button type="button" aria-pressed="false" aria-controls="frame-2"><span data-copy="zh">次数与速度</span><span lang="en" data-copy="en">Volume &amp; speed</span></button>
+        </div>
+        <div class="guide-notes" aria-live="polite">
+          <div id="frame-0" class="guide-note"><strong><span data-copy="zh">1,371</span><span lang="en" data-copy="en">1,371</span></strong><p><span data-copy="zh">平台原始跑步轨迹数。清洗后再进行路段匹配。</span><span lang="en" data-copy="en">Raw running tracks collected before screening and matching.</span></p></div><div id="frame-1" class="guide-note"><strong><span data-copy="zh">22,273</span><span lang="en" data-copy="en">22,273</span></strong><p><span data-copy="zh">有有效轨迹的路段数。每个路段分别计算慢跑次数和平均速度。</span><span lang="en" data-copy="en">Street segments with valid tracks. Each has a track count and a mean speed.</span></p></div><div id="frame-2" class="guide-note"><strong><span data-copy="zh">两种表现</span><span lang="en" data-copy="en">Two outcomes</span></strong><p><span data-copy="zh">自然环境对次数模型更重要，街景视觉特征在跑速模型中更突出。</span><span lang="en" data-copy="en">Natural features mattered more in the frequency model. Street-level visual features stood out for speed.</span></p></div>
+        </div>
+      </div>
+    </div>
+    <figure class="bands results-plot">
+    <figcaption><span data-copy="zh">慢跑次数模型中三项变量的相对重要性</span><span lang="en" data-copy="en">Selected feature importances in the running frequency model</span></figcaption>
+    <div class="band"><span><span data-copy="zh">水体面积</span><span lang="en" data-copy="en">Water area</span></span><i aria-hidden="true" style="--share:86.66666666666667%"></i><strong>13%</strong></div><div class="band"><span><span data-copy="zh">高程</span><span lang="en" data-copy="en">Elevation</span></span><i aria-hidden="true" style="--share:80%"></i><strong>12%</strong></div><div class="band"><span><span data-copy="zh">绿道密度</span><span lang="en" data-copy="en">Greenway density</span></span><i aria-hidden="true" style="--share:66.66666666666667%"></i><strong>10%</strong></div>
+    <div class="band scale" aria-hidden="true"><span></span><span>0 <span>15%</span></span></div>
+    <p><span data-copy="zh">仅展示三项变量。百分比表示模型中的相对重要性，不代表跑步次数的增幅。</span><span lang="en" data-copy="en">Three selected features. Percentages measure relative model importance, not percentage increases in runs.</span></p>
   </figure>
-      </div>
+
+  </section>
+
       <div class="project-layout">
         <aside class="project-outline">
           <nav aria-label="项目内容" data-aria-label-zh="项目内容" data-aria-label-en="On this page">
+            <a href="#guide" data-nav="guide"><span data-copy="zh">研究图解</span><span lang="en" data-copy="en">Explore the study</span></a>
             <a href="#question" data-nav="question"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></a>
             <a href="#approach" data-nav="approach"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></a>
-            <a href="#section-1" data-nav="section-1"><span data-copy="zh">关键结论</span><span lang="en" data-copy="en">Key findings</span></a>
-            <a href="#media" data-nav="media"><span data-copy="zh">图文与视频</span><span lang="en" data-copy="en">Figures and video</span></a>
+            <a href="#section-1" data-nav="section-1"><span data-copy="zh">怎样读这张街道图？</span><span lang="en" data-copy="en">Reading the street map</span></a>
+            <a href="#media" data-nav="media"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></a>
             <a href="#references" data-nav="references"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></a>
           </nav>
         </aside>
         <div class="project-article">
           <section class="story-section" id="question" aria-labelledby="question-heading" data-reveal>
             <h2 id="question-heading"><span data-copy="zh">研究问题</span><span lang="en" data-copy="en">Research question</span></h2>
-            <p><span data-copy="zh">慢跑活跃的道路是否也有较快的跑速？合作研究在深圳路段尺度同时考察两项指标，比较不同街道的使用特征。</span><span lang="en" data-copy="en">Are popular jogging streets also places where runners move faster? This joint study examines volume and speed separately at the road-section level in Shenzhen.</span></p>
+            <p><span data-copy="zh">跑步的人次多，跑速就一定快吗？南山和福田部分休闲道路上，两项指标都高。坪山和龙岗部分路段同样热门，平均跑速却较低。</span><span lang="en" data-copy="en">Are popular routes always fast? Some recreational streets in Nanshan and Futian ranked high on both measures. Other popular stretches in Pingshan and Longgang recorded lower speeds.</span></p>
+
 
           </section>
           <section class="story-section" id="approach" aria-labelledby="approach-heading" data-reveal>
             <h2 id="approach-heading"><span data-copy="zh">研究方法</span><span lang="en" data-copy="en">Approach</span></h2>
-            <p><span data-copy="zh">将众包 GPS 轨迹匹配到道路，用双变量地图展示次数与速度的空间组合。随机森林和偏依赖分析用于比较自然、建成和视觉环境变量的关联。</span><span lang="en" data-copy="en">Crowdsourced GPS tracks are matched to road segments. Bivariate mapping shows combinations of volume and speed. Random forests and partial dependence plots examine associations with natural, built and visual environments.</span></p>
+            <p><span data-copy="zh">收集 2023 年 4 月 29 日至 5 月 20 日的 1,371 条众包 GPS 轨迹，剔除重复、漂移和异常记录。以路段周边 50 米内的轨迹条数和 GPS 点平均速度分别表征慢跑次数与跑速，提取 500 米范围内的环境变量，分别拟合随机森林。</span><span lang="en" data-copy="en">We collected 1,371 GPS tracks from 29 April to 20 May 2023 and screened for duplicates, drift and anomalies. Within 50 m of each segment we counted tracks and averaged recorded speeds. Separate random forests used environmental features within 500 m.</span></p>
             <ul class="tags"><li>GPS</li><li><span data-copy="zh">双变量地图</span><span lang="en" data-copy="en">Bivariate mapping</span></li><li><span data-copy="zh">随机森林</span><span lang="en" data-copy="en">Random forest</span></li></ul>
+
           </section>
           <section class="story-section" id="section-1" aria-labelledby="section-1-heading" data-reveal>
-            <h2 id="section-1-heading"><span data-copy="zh">关键结论</span><span lang="en" data-copy="en">Key findings</span></h2>
-            <p><span data-copy="zh">自然环境变量在慢跑次数模型中的平均重要性较高，水体面积和高程是论文报告的代表变量。跑速模型更依赖街景视觉变量。适合提高慢跑参与度的空间和适合较快跑步的空间存在差异。</span><span lang="en" data-copy="en">Natural-environment variables, including water area and elevation, were especially important in the jogging-volume model. Visual streetscape variables were more important for speed. The two models point to different features of jogging routes.</span></p>
+            <h2 id="section-1-heading"><span data-copy="zh">怎样读这张街道图？</span><span lang="en" data-copy="en">Reading the street map</span></h2>
+            <p><span data-copy="zh">双变量地图把次数与速度交叉分成四种组合。样本路段的平均跑速为 7.51 公里/小时。若只按次数选取热门路线，容易忽略使用频繁但跑速较低的路段。</span><span lang="en" data-copy="en">The map combines frequency and speed into four categories. Mean speed across sampled segments was 7.51 km/h. A popularity ranking alone can conceal frequently used streets where people run more slowly.</span></p>
+            <p><span data-copy="zh">同一条轨迹可以经过多个路段。轨迹数不能换算为独立跑者人数，变量重要性也无法说明改造街道后跑速会提高多少。</span><span lang="en" data-copy="en">A track may cross many segments. Track counts cannot identify unique runners, and feature importance does not predict the effect of redesigning a street.</span></p>
+
 
           </section>
           <section class="story-section" id="media" aria-labelledby="media-heading" data-reveal>
-            <h2 id="media-heading"><span data-copy="zh">研究图文与视频</span><span lang="en" data-copy="en">Research figures and video</span></h2>
+            <h2 id="media-heading"><span data-copy="zh">研究图件</span><span lang="en" data-copy="en">Research figures</span></h2>
+            <div data-gallery><figure class="focus-image contain-photo">
+    <a class="photo-link" href="../../assets/portfolio/media/paper-jogging-focus.webp" data-photo>
+      <img src="../../assets/portfolio/media/paper-jogging-focus.webp" alt="深圳慢跑研究焦点图，包括原论文的空间分布示意、1,371 条收集轨迹和 22,273 条分析路段" data-alt-zh="深圳慢跑研究焦点图，包括原论文的空间分布示意、1,371 条收集轨迹和 22,273 条分析路段" data-alt-en="Shenzhen jogging study with the published spatial distribution, 1,371 collected tracks and 22,273 road segments analyzed" width="1200" height="640" fetchpriority="high" decoding="async">
+      <span class="photo-expand" aria-hidden="true">+</span>
+    </a>
+    <figcaption><span data-photo-caption><span data-copy="zh">研究样本及慢跑次数、速度的空间组合。右侧为论文图 2。</span><span lang="en" data-copy="en">Study sample and spatial combinations of jogging volume and speed. The right panel reproduces Fig. 2.</span></span><span class="photo-credit"><a href="https://doi.org/10.3390/ijgi14020080">Yang, Zhang &amp; Yang (2025) · Figure 2 · CC BY 4.0</a></span></figcaption>
+  </figure></div>
             <div class="photo-grid project-media-grid" data-gallery><figure class="photo-figure contain-photo">
     <a class="photo-link" href="../../assets/portfolio/media/jogging-fig2.webp" data-photo>
       <img src="../../assets/portfolio/media/jogging-fig2.webp" alt="慢跑次数和速度的双变量分级地图，附四种空间组合的典型环境照片" data-alt-zh="慢跑次数和速度的双变量分级地图，附四种空间组合的典型环境照片" data-alt-en="Bivariate map of jogging volume and speed with representative environments for four patterns" loading="lazy" decoding="async">
@@ -106,6 +137,7 @@
           </section>
           <section class="story-section" id="references" aria-labelledby="references-heading">
             <h2 id="references-heading"><span data-copy="zh">相关链接</span><span lang="en" data-copy="en">Related links</span></h2>
+            <p class="paper-title" lang="en">Xiao Yang, Chengbo Zhang, Linzhen Yang (2025). Revealing Spatial Patterns and Environmental Influences on Jogging Volume and Speed: Insights from Crowd-Sourced GPS Trajectory Data and Random Forest. ISPRS International Journal of Geo-Information, 14(2), 80.</p>
             <ul class="related-links"><li><a class="button button-quiet" href="https://doi.org/10.3390/ijgi14020080"><span data-copy="zh">阅读《ISPRS IJGI》论文</span><span lang="en" data-copy="en">Read the ISPRS IJGI article</span></a></li><li><a class="button button-quiet" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li></ul>
           </section>
         </div>
