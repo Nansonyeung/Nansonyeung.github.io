@@ -28,9 +28,10 @@
       button.setAttribute("aria-pressed", String(button.dataset.languageOption === language));
     }
 
+    const trackLanguage = language === "en" ? "en" : "zh-CN";
     for (const video of explainerVideos) {
       for (const track of Array.from(video.textTracks)) {
-        track.mode = language === "en" && track.language === "en" ? "showing" : "disabled";
+        track.mode = track.language === trackLanguage ? "showing" : "disabled";
       }
     }
 
