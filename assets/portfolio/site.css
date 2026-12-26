@@ -1394,3 +1394,11 @@ html[data-language="zh"] .project-main:not(.education-main) .project-intro h1 { 
   .guide-tabs button { overflow-wrap:anywhere; }
   html[data-language="en"] .project-main:not(.education-main) .project-intro h1 { font-size:clamp(1.7rem,7.6vw,2rem); }
 }
+
+/* Keep research figures inside their native bounds. */
+.site-main .project-concept[data-atlas], .guide-drawing[data-atlas] {background:#0e2432;}
+.guide-drawing[data-atlas] .concept-label {display:none;}
+.site-main .project-link:hover [data-atlas] canvas {transform:none;}
+.focus-image.contain-photo img {aspect-ratio:auto;object-fit:contain;}
+.project-explainer video::cue {font-size:80%;}
+.caption-line:not([hidden]) {padding:12px 14px;min-height:5.3em;font-size:1rem;line-height:1.55;background:#0e2432;color:#edf9fa;}

@@ -15,6 +15,24 @@
   const languageButtons = [...document.querySelectorAll("[data-language-option]")];
   const explainerVideos = [...document.querySelectorAll("[data-research-explainer] video")];
 
+  // Leave room for labels on small maps. Fullscreen uses the native track.
+  const narrow = matchMedia("(max-width: 640px)");
+  for (const video of explainerVideos) {
+    const line = document.createElement("div");
+    line.className = "caption-line";
+    video.after(line);
+    const refresh = () => {
+      const track = Array.from(video.textTracks).find(t => t.mode === "hidden");
+      line.hidden = !track;
+      line.textContent = Array.from(track?.activeCues || [], c => c.text).join(" ");
+    };
+    for (const track of video.textTracks) track.addEventListener("cuechange", refresh);
+    video.textTracks.addEventListener("change", refresh);
+    refresh();
+  }
+  narrow.addEventListener("change", () => renderLanguage(currentLanguage()));
+  document.addEventListener("fullscreenchange", () => renderLanguage(currentLanguage()));
+
   function renderLanguage(language) {
     root.dataset.language = language;
     root.lang = language === "en" ? "en" : "zh-CN";
@@ -31,7 +49,7 @@
     const trackLanguage = language === "en" ? "en" : "zh-CN";
     for (const video of explainerVideos) {
       for (const track of Array.from(video.textTracks)) {
-        track.mode = track.language === trackLanguage ? "showing" : "disabled";
+        track.mode = track.language === trackLanguage ? (narrow.matches && !document.fullscreenElement ? "hidden" : "showing") : "disabled";
       }
     }
 

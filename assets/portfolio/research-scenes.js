@@ -362,7 +362,22 @@
     const t = time / duration % 1;
     const reset = 1 - ease(.86, 1, t);
     scene.context.clearRect(0, 0, width, height);
-    scene.illustrate(scene.draw, {
+    scene.lastTime = time;
+    if (scene.maps) {
+      if (scene.ready) {
+        const i = Math.floor(3 * t);
+        const k = ease(.80, 1, t * 3 - i);
+        const h = scene.stages.length ? 185 : 218;
+        const y = scene.stages.length ? 19 : 16;
+        const w = h * 772 / 398;
+        scene.context.drawImage(scene.maps[i], (width - w) / 2, y, w, h);
+        if (k > 0) {
+          scene.context.globalAlpha = k;
+          scene.context.drawImage(scene.maps[(i + 1) % 3], (width - w) / 2, y, w, h);
+          scene.context.globalAlpha = 1;
+        }
+      }
+    } else scene.illustrate(scene.draw, {
       t, second: ease(.29, .46, t) * reset, third: ease(.6, .77, t) * reset
     });
     const stage = Math.floor(t * 3);
@@ -373,6 +388,7 @@
     }
   }
 
+  const assetRoot = new URL("media/", document.currentScript.src);
   const scenes = new Map();
   for (const element of document.querySelectorAll("[data-project-concept]")) {
     const illustrate = illustrations[element.dataset.projectConcept];
@@ -384,6 +400,18 @@
       illustrate, context, draw: drawing(context), stages: element.querySelectorAll("li"),
       time: duration * (.08 + scenes.size * .04), stage: -1
     };
+    if (element.dataset.atlas) {
+      const images = [0, 1, 2].map(i => {
+        const image = new Image();
+        image.src = new URL(element.dataset.atlas + "-" + i + ".webp", assetRoot);
+        return image;
+      });
+      scene.maps = images;
+      Promise.all(images.map(image => image.decode())).then(() => {
+        scene.ready = true;
+        render(scene, scene.lastTime ?? scene.time);
+      }).catch(() => { element.hidden = true; if (element.previousElementSibling?.tagName === "IMG") element.previousElementSibling.hidden = false; });
+    }
     const guide = element.closest("[data-guide]");
     if (guide) {
       // Detail views advance only on request, leaving time to read each observation.

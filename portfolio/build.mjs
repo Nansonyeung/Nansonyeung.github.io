@@ -366,8 +366,8 @@ function researchCard(project) {
     <a href="${projectPath(id, "./")}" class="project-link" aria-labelledby="title-${id}" data-site-page>
       <div class="project-cover">
         ${cover?.src ? `<img src="${url(cover.thumb || cover.src, "./")}" width="1200" height="640" alt="" loading="lazy" decoding="async">` : ""}
-        ${conceptStages?.length ? `<div class="project-concept" data-project-concept="${id}" hidden>
-          <span class="concept-label">${label(bilingual("概念示意", "Concept illustration"))}</span>
+        ${conceptStages?.length ? `<div class="project-concept" data-project-concept="${id}" ${project.atlas ? `data-atlas="${project.atlas}"` : ""} hidden>
+          <span class="concept-label">${label(project.atlas ? bilingual("研究图件", "Study maps") : bilingual("概念示意", "Concept illustration"))}</span>
           <canvas width="720" height="384" aria-hidden="true"></canvas>
           <ol class="concept-stages" role="list">${conceptStages.map((stage) => `<li>${label(stage)}</li>`).join("")}</ol>
         </div>` : ""}
@@ -518,7 +518,7 @@ function imageFigure(item, prefix, isCover = false) {
   const creditHtml = creditUrl ? `<a href="${url(creditUrl, prefix)}">${label(credit)}</a>` : label(credit);
   return `<figure class="${isCover ? "focus-image" : "photo-figure"}${item.fit === "contain" ? " contain-photo" : ""}">
     <a class="photo-link" href="${url(full || src, prefix)}" data-photo>
-      <img src="${url(src, prefix)}" ${attributes("alt", alt)}${isCover ? ' width="1200" height="640" fetchpriority="high"' : `${dimensions} loading="lazy"`} decoding="async">
+      <img src="${url(src, prefix)}" ${attributes("alt", alt)}${isCover ? ' fetchpriority="high"' : `${dimensions} loading="lazy"`} decoding="async">
       <span class="photo-expand" aria-hidden="true">+</span>
     </a>
     ${caption || credit ? `<figcaption>${caption ? `<span data-photo-caption>${label(caption)}</span>` : ""}${credit ? `<span class="photo-credit">${creditHtml}</span>` : ""}</figcaption>` : ""}
@@ -616,9 +616,9 @@ function visualGuide(project) {
   return `<section class="study-guide" id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">${label(heading)}</h2>
     <div class="guide-grid" data-guide>
-      <div class="guide-drawing" data-project-concept="${id}" hidden>
+      <div class="guide-drawing" data-project-concept="${id}" ${project.atlas ? `data-atlas="${project.atlas}"` : ""} hidden>
         <canvas width="1125" height="600" aria-hidden="true"></canvas>
-        <span class="concept-label">${label(bilingual("概念示意", "Schematic"))}</span>
+        <span class="concept-label">${label(project.atlas ? bilingual("研究图件", "Study maps") : bilingual("概念示意", "Schematic"))}</span>
       </div>
       <div class="guide-readout">
         <div class="guide-tabs" role="group" aria-labelledby="guide-title" data-enhanced>
