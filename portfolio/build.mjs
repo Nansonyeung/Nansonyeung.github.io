@@ -544,9 +544,10 @@ function explainerSection(video, prefix) {
   return `<section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
     <div class="explainer-heading">
       <h2 id="explainer-heading">${label(bilingual("一分钟科普", "Research in a minute"))}</h2>
-      <p class="explainer-meta">${label(bilingual(`${video.seconds} 秒 · 中英文字幕`, `${video.seconds} sec · Chinese and English subtitles`))}</p>
+      <p class="explainer-meta">${label(bilingual(`${video.seconds} 秒 · 普通话解说 · 中英文字幕`, `${video.seconds} sec · Mandarin narration · Chinese and English subtitles`))}</p>
     </div>
     ${videoFigure(video, prefix, "none")}
+    ${/logistics-|floodplain-/.test(video.src) ? `<p class="explainer-meta">${label(bilingual("水系数据由立方数据学社整理", "River data compiled by Lifang Data"))} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>` : ""}
   </section>`;
 }
 

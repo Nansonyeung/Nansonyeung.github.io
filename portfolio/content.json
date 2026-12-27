@@ -281,10 +281,10 @@
       "media": [],
       "explainer": {
         "src": "assets/portfolio/video/hsnc-explainer.mp4",
-        "version": 6,
+        "version": 7,
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/hsnc-poster.webp",
-        "seconds": 57,
+        "seconds": 53,
         "title": {
           "zh": "暴雨过后，谁还去同一组医疗机构？",
           "en": "Do origins still share the same healthcare destinations?"
@@ -318,6 +318,10 @@
             {
               "zh": "3–5 公里内，归属保持组访问量增加 4.30%，归属变化组减少 1.59%。更远距离的划分对抽样更敏感。格网归属变化无法确认个人转诊或诊疗中断。",
               "en": "At 3–5 km, visits rose 4.30% among retained origins and fell 1.59% among reassigned origins. Longer-distance partitions were more sampling-sensitive. Grid changes cannot establish individual referrals or interrupted care."
+            },
+            {
+              "zh": "片中放大的两个格网位于南山，距离带为 3–5 公里。连线粗细按各期标准日访问权重绘制，过渡帧不代表逐时观测。",
+              "en": "The Nanshan example shows two grids in the 3–5 km band. Widths reflect standardised daily visits by phase. Transitions do not represent hourly measurements."
             }
           ]
         }
@@ -430,10 +434,10 @@
       "id": "prd-logistics-flood-risk",
       "explainer": {
         "src": "assets/portfolio/video/logistics-explainer.mp4",
-        "version": 6,
+        "version": 7,
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/logistics-poster.webp",
-        "seconds": 58,
+        "seconds": 56,
         "title": {
           "zh": "珠三角的物流设施，何时开始集中积水？",
           "en": "When does risk surge at logistics facilities?"
@@ -597,8 +601,8 @@
               "en": "Simulated depth can guide site inspections. Assessing actual downtime would also require entrance elevations, equipment locations and operating records."
             },
             {
-              "zh": "视频点位固定。90 至 180 分钟的橙色点按各次模拟输出更新，过渡点径仅用于展示相邻时点之间的变化。",
-              "en": "Locations stay fixed. Orange markers update at simulation snapshots. Changes in marker size between snapshots are visual interpolation."
+              "zh": "短片从第 30 分钟开始。每隔半小时，模型给出各处设施的积水深度。相邻时点间按水深线性插值，点径、颜色和计数同步变化。插值帧只用于展示，正式计数以模拟输出为准。",
+              "en": "The film begins at minute 30. Between half-hourly model outputs, dot sizes, colours and counts follow linearly interpolated depths. Use the model snapshots for reported counts."
             }
           ]
         }
@@ -702,10 +706,10 @@
       "id": "floodplain-social-vulnerability",
       "explainer": {
         "src": "assets/portfolio/video/floodplain-explainer.mp4",
-        "version": 6,
+        "version": 7,
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/floodplain-poster.webp",
-        "seconds": 58,
+        "seconds": 52,
         "title": {
           "zh": "洪泛区占地最多，暴露人口也最多吗？",
           "en": "Does a larger floodplain share mean more people exposed?"
@@ -795,6 +799,10 @@
             {
               "zh": "城市人口叠加结果描述潜在暴露。判断一次洪水中谁需要帮助，还要了解实际水深、人员位置与疏散条件。",
               "en": "Population overlays measure potential exposure. Identifying who needs assistance in a flood also requires actual depths, locations and evacuation options."
+            },
+            {
+              "zh": "点位代表城市，大小随估算暴露人口变化。武汉周边的高亮城市用来解释模型带宽，画面按空间位置展开，未模拟洪水过程。",
+              "en": "Symbols locate cities and scale with estimated exposure. Neighbours of Wuhan illustrate bandwidth. The camera moves through space, not flood time."
             }
           ]
         }
@@ -918,7 +926,7 @@
         "src": "assets/portfolio/video/healthcare-explainer.mp4",
         "mime": "video/mp4",
         "poster": "assets/portfolio/video/healthcare-poster.webp",
-        "seconds": 58,
+        "seconds": 57,
         "title": {
           "zh": "选对第一家医院，就能预测全城流量吗？",
           "en": "Does a correct top choice recover citywide flows?"
@@ -937,7 +945,7 @@
             "kind": "subtitles"
           }
         ],
-        "version": 6
+        "version": 7
       },
       "conceptStages": [
         {
@@ -1015,6 +1023,10 @@
             {
               "zh": "CPC 衡量总体流量的重叠程度，越接近 1 越好。完整框架的 CPC 低于 DeepGravity。结果来自深圳短期测试，跨城市表现仍待检验。",
               "en": "CPC measures the overlap of predicted and observed flows. A value closer to 1 indicates better agreement. DeepGravity led on CPC in this short Shenzhen test. Performance in other cities remains open."
+            },
+            {
+              "zh": "动画展示测试来源格网在五天内观测量最高的 240 条汇总联系。光点表示联系方向，无法还原个人路径。右侧评分采用预印本的完整测试结果。",
+              "en": "The map shows the 240 strongest observed links from test origins across five days. Moving dots indicate direction only. Scores refer to the full preprint test."
             }
           ]
         }

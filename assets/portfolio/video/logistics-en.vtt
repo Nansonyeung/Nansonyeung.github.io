@@ -1,61 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.650
-How many logistics sites face high risk
-after three hours of extreme rain?
+00:00:00.000 --> 00:00:05.403
+When does flood risk surge at Pearl River Delta logistics sites?
 
-00:00:05.650 --> 00:00:08.150
-1,927 sites in nine Pearl
-River Delta cities.
+00:00:05.428 --> 00:00:11.253
+Each point locates a facility. There are 1,927 across nine cities.
 
-00:00:08.150 --> 00:00:10.550
-The model tested four storm scenarios.
+00:00:11.278 --> 00:00:16.614
+In this simulated 100-year storm, larger dots mean deeper water.
 
-00:00:10.550 --> 00:00:12.580
-How much rain runs off the surface?
+00:00:16.639 --> 00:00:22.758
+Depths are sampled every 30 minutes. Intermediate frames are interpolated.
 
-00:00:12.580 --> 00:00:15.050
-A 30 m grid models how deep water gets.
+00:00:22.783 --> 00:00:28.777
+Orange marks 30 cm or more. No site reached it in the first hour.
 
-00:00:15.050 --> 00:00:17.870
-At 30 cm, a site is classed as high risk.
+00:00:28.802 --> 00:00:32.430
+By minute 90, 34 sites were at high risk.
 
-00:00:17.870 --> 00:00:20.450
-Forklifts and power systems may fail.
+00:00:32.455 --> 00:00:35.374
+Half an hour later, the count reached 200.
 
-00:00:20.450 --> 00:00:23.620
-100-year storm simulation: no
-high-risk sites in hour one.
+00:00:35.399 --> 00:00:40.919
+That is a net increase of 166 in just 30 minutes.
 
-00:00:23.620 --> 00:00:26.050
-By minute 90, 34 sites reached high risk.
+00:00:40.944 --> 00:00:44.526
+By minute 150, the count stood at 324.
 
-00:00:26.050 --> 00:00:30.270
-By minute 120, the count rose to 200.
-That’s 166 more in half an hour.
+00:00:44.551 --> 00:00:50.151
+At three hours, 366 sites were at high risk, about 19% of the total.
 
-00:00:30.270 --> 00:00:33.830
-After three hours, 366 sites hit high risk.
-
-00:00:33.830 --> 00:00:37.310
-Of 1,927 sites, 366 are
-orange for high risk.
-
-00:00:37.310 --> 00:00:41.040
-That’s about one in five sites.
-
-00:00:41.040 --> 00:00:46.680
-Inspections could start with equipment
-and access points at high-risk sites.
-
-00:00:46.680 --> 00:00:50.050
-If a depot closes, which
-neighborhoods might lose deliveries?
-
-00:00:50.050 --> 00:00:53.550
-Could nearby depots take
-over those deliveries?
-
-00:00:53.550 --> 00:00:58.000
-Linzhen Yang, South China University
-of Technology. Urban Climate, 2026.
+00:00:50.176 --> 00:00:56.235
+These sites merit inspection. Shutdowns depend on entrances and equipment.

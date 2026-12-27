@@ -1,59 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.650
-When rivers overflow, who
-needs help evacuating?
+00:00:00.000 --> 00:00:04.561
+Does a larger floodplain share always mean more people exposed?
 
-00:00:05.650 --> 00:00:08.160
-The study covered 361 cities in China.
+00:00:04.586 --> 00:00:09.868
+We overlaid floodplains and population across 361 Chinese cities.
 
-00:00:08.160 --> 00:00:10.860
-Blue marks land the river could flood.
+00:00:09.893 --> 00:00:15.094
+In Hubei, floodplains cover nearly all of Xiantao and Qianjiang.
 
-00:00:10.860 --> 00:00:14.030
-We overlaid census-adjusted
-population and floodplain maps.
+00:00:15.119 --> 00:00:18.931
+Now ask where the largest exposed population lives.
 
-00:00:14.030 --> 00:00:16.950
-Orange dots represent people
-living on floodplains.
+00:00:18.956 --> 00:00:24.066
+West along the Yangtze, Chongqing ranks first with 19.69 million.
 
-00:00:16.950 --> 00:00:20.110
-Chongqing led with 19.69
-million floodplain residents.
+00:00:24.091 --> 00:00:27.292
+Tianjin follows with about 14.96 million.
 
-00:00:20.110 --> 00:00:23.390
-Tianjin had about 14.96 million
-and Shanghai 13.83 million.
+00:00:27.317 --> 00:00:30.801
+Shanghai ranks third at about 13.83 million.
 
-00:00:23.390 --> 00:00:26.710
-Who might find it harder
-to evacuate without help?
+00:00:30.826 --> 00:00:34.987
+Land share and population produce different rankings.
 
-00:00:26.710 --> 00:00:31.390
-PCA grouped indicators into migration,
-livelihood, education and mobility.
+00:00:35.012 --> 00:00:40.978
+The migration association was estimated using 30 nearby cities.
 
-00:00:31.390 --> 00:00:35.110
-For the migrant population
-factor, the model used 30 cities.
+00:00:41.003 --> 00:00:45.847
+For action capability the bandwidth expands to 358 cities.
 
-00:00:35.110 --> 00:00:39.190
-For the ability to evacuate,
-it used 358 cities.
-
-00:00:39.190 --> 00:00:43.590
-In parts of western China, older residents
-often live above the floodplain.
-
-00:00:43.590 --> 00:00:48.330
-On some eastern plains, older riverside
-residents may need evacuation support.
-
-00:00:48.330 --> 00:00:53.550
-Tracking population shifts during floods
-could help target evacuation support.
-
-00:00:53.550 --> 00:00:58.000
-Linzhen Yang, South China University of
-Technology. Scientific Reports, 2026.
+00:00:45.872 --> 00:00:52.097
+Population indicates the scale of planning. Evacuation also depends on local mobility.

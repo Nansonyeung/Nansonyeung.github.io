@@ -1,40 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.000
-Did the original links return when visits rebounded?
+00:00:00.000 --> 00:00:05.585
+Visits rebounded after heavy rain in Shenzhen. Did destinations stay the same?
 
-00:00:04.000 --> 00:00:09.000
-The map shows comparable origins within 3 km.
+00:00:05.610 --> 00:00:10.972
+Over 622,000 inferred visits connect origin grids to facilities.
 
-00:00:09.000 --> 00:00:14.000
-Matched daily visits fell 6.94% citywide during rain.
+00:00:10.997 --> 00:00:16.200
+Colours distinguish healthcare communities at 3–5 km.
 
-00:00:14.000 --> 00:00:20.000
-Visits rose 10.32% above baseline. Orange marks changed affiliations.
+00:00:16.225 --> 00:00:20.051
+Highlighted grids changed affiliation during the rain.
 
-00:00:20.000 --> 00:00:24.000
-Orange now marks any affiliation change across the three phases.
+00:00:20.076 --> 00:00:25.694
+Zoom into two nearby grids in Nanshan. Thicker links mean more visits.
 
-00:00:24.000 --> 00:00:28.000
-About one in ten nearby grids changed affiliation.
+00:00:25.719 --> 00:00:28.384
+Before the rain, both belonged to group A.
 
-00:00:28.000 --> 00:00:32.000
-The share reached 16.70% at 3–5 km.
+00:00:28.409 --> 00:00:32.736
+During rain, stronger ties to group B accompanied a shift to B.
 
-00:00:32.000 --> 00:00:35.000
-About half of those grids later returned to their original community.
+00:00:32.761 --> 00:00:35.117
+After the rain, both returned to group A.
 
-00:00:35.000 --> 00:00:40.000
-At 5–10 km, 596 comparable grids changed affiliation.
+00:00:35.142 --> 00:00:41.921
+Of 416 grids that changed at 3–5 km, 204 shifted and returned.
 
-00:00:40.000 --> 00:00:44.000
-Grid links cannot establish individual referrals.
+00:00:41.946 --> 00:00:47.315
+At 5–10 km, 22.28% changed at least once.
 
-00:00:44.000 --> 00:00:47.000
-Within 3 km, visits can change even when affiliation holds.
-
-00:00:47.000 --> 00:00:51.000
-In 20 of 26 retention subsets, visits fell and mean distance rose.
-
-00:00:51.000 --> 00:00:57.000
-Longer-distance partitions are more sensitive to sampling.
+00:00:47.340 --> 00:00:53.372
+These are area-level links. They do not establish individual referrals.
