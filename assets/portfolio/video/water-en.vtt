@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.362
+If a model gets the deepest location right but is two hours late, how useful is it?
+
+00:00:06.412 --> 00:00:13.133
+To evaluate a flood model, compare the timing with readings at each site.
+
+00:00:13.183 --> 00:00:20.886
+Three Shenzhen events were replayed using runoff, subgrid storage, diffusion-wave routing and drainage.
+
+00:00:20.936 --> 00:00:29.273
+At 69 sites we paired observed and simulated depths every half hour. Missing readings were excluded.
+
+00:00:29.323 --> 00:00:37.811
+At 5 cm, a joint exceedance is a hit. Model-only is a false alarm and observation-only a miss.
+
+00:00:37.861 --> 00:00:45.406
+The critical success index divides hits by hits, false alarms and misses combined. Higher is better.
+
+00:00:45.456 --> 00:00:49.439
+For Wipha, pooled CSI was 0.404.
+
+00:00:49.489 --> 00:00:52.872
+For Ragasa, it was 0.290.
+
+00:00:52.922 --> 00:00:59.713
+For the 5 August event it was 0.417. Performance varied across storms.
+
+00:00:59.763 --> 00:01:06.434
+Each point represents a site. Orange marks an absolute peak error above 5 cm.
+
+00:01:06.484 --> 00:01:13.694
+Peak error and time-specific detection answer different questions. Examine both.
+
+00:01:13.744 --> 00:01:21.619
+All three events informed parameter choices. Forecast skill needs testing on unseen events.

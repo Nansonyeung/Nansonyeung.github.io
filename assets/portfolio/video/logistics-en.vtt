@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.403
-When does flood risk surge at Pearl River Delta logistics sites?
+00:00:00.000 --> 00:00:06.036
+When does shallow water outside a warehouse become a serious risk?
 
-00:00:05.428 --> 00:00:11.253
-Each point locates a facility. There are 1,927 across nine cities.
+00:00:06.086 --> 00:00:13.918
+A final map misses the turning point. Let’s replay a simulated storm in the Pearl River Delta.
 
-00:00:11.278 --> 00:00:16.614
-In this simulated 100-year storm, larger dots mean deeper water.
+00:00:13.968 --> 00:00:20.156
+We tested four design storms. This one is a three-hour, 100-year event.
 
-00:00:16.639 --> 00:00:22.758
-Depths are sampled every 30 minutes. Intermediate frames are interpolated.
+00:00:20.206 --> 00:00:28.519
+We estimated runoff from soils and land use, then modelled how water moved between cells.
 
-00:00:22.783 --> 00:00:28.777
-Orange marks 30 cm or more. No site reached it in the first hour.
+00:00:28.569 --> 00:00:39.977
+White marks locate 1,927 facilities. Depths interpolate half-hourly grids. Facility counts come separately from the paper.
 
-00:00:28.802 --> 00:00:32.430
-By minute 90, 34 sites were at high risk.
+00:00:40.027 --> 00:00:47.045
+In the first hour, shallow water spreads. No facility has reached the 30 cm high-risk threshold.
 
-00:00:32.455 --> 00:00:35.374
-Half an hour later, the count reached 200.
+00:00:47.095 --> 00:00:53.689
+By minute 90, 34 sites have reached the threshold. Watch the nearby deep water.
 
-00:00:35.399 --> 00:00:40.919
-That is a net increase of 166 in just 30 minutes.
+00:00:53.739 --> 00:01:00.893
+By minute 120, there are 200 high-risk sites. That is a net increase of 166 in half an hour.
 
-00:00:40.944 --> 00:00:44.526
-By minute 150, the count stood at 324.
+00:01:00.943 --> 00:01:09.107
+At minute 150, 324 sites are at high risk. Even nearby locations can differ in depth.
 
-00:00:44.551 --> 00:00:50.151
-At three hours, 366 sites were at high risk, about 19% of the total.
+00:01:09.157 --> 00:01:16.578
+After three hours, 366 facilities reach high risk, about 19% of all sites.
 
-00:00:50.176 --> 00:00:56.235
-These sites merit inspection. Shutdowns depend on entrances and equipment.
+00:01:16.628 --> 00:01:23.919
+For inspections, start with early deep-water locations and check entrances and equipment on site.
+
+00:01:23.969 --> 00:01:31.269
+Modelled depths indicate when risk emerges. Actual closure requires operational evidence.

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.124
+When a depot floods, which neighbourhoods lose delivery links first?
+
+00:00:05.174 --> 00:00:12.902
+Counting closures misses which destinations rely on each facility.
+
+00:00:12.952 --> 00:00:20.173
+Repeated activity linked 725 sites to 3,018 destination grids.
+
+00:00:20.223 --> 00:00:27.310
+Their 14,188 links are weighted by baseline activity.
+
+00:00:27.360 --> 00:00:37.174
+Across 36 scenarios, sites close if cumulative maximum depth within 30 m exceeds 0.50 m.
+
+00:00:37.224 --> 00:00:45.351
+At three hours in a 5-year storm, 1,134 grids lose some or all of their links.
+
+00:00:45.401 --> 00:00:49.976
+The 20-year event affects 1,406 grids at the same time.
+
+00:00:50.026 --> 00:00:57.352
+The 100-year event affects 1,564 grids. Orange indicates losses over half.
+
+00:00:57.402 --> 00:01:05.077
+The closure rule affects 149 sites. The network retains 83% of its baseline weight.
+
+00:01:05.127 --> 00:01:12.029
+Most weight remains, yet local losses cluster in particular neighbourhoods.
+
+00:01:12.079 --> 00:01:19.022
+Prioritise areas with concentrated losses. Retention is not the delivery success rate.
+
+00:01:19.072 --> 00:01:25.853
+Testing substitution requires evidence on roads, staff and spare capacity.

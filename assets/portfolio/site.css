@@ -1402,3 +1402,9 @@ html[data-language="zh"] .project-main:not(.education-main) .project-intro h1 { 
 .focus-image.contain-photo img {aspect-ratio:auto;object-fit:contain;}
 .project-explainer video::cue {font-size:80%;}
 .caption-line:not([hidden]) {padding:12px 14px;min-height:5.3em;font-size:1rem;line-height:1.55;background:#0e2432;color:#edf9fa;}
+
+.film-chapters {display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.75rem 0 1.1rem}
+.film-chapters button {color:inherit;background:rgba(83,181,176,.07);padding:.8rem .3rem;border:1px solid rgba(97,174,183,.36);border-radius:.55rem;cursor:pointer;font:inherit;font-size:.9rem}
+.film-chapters button span:first-child {font-variant-numeric:tabular-nums;opacity:.8;margin-right:.32rem}
+.film-chapters button:hover,.film-chapters button:focus-visible {background:rgba(83,181,176,.21)}
+@media(max-width:700px){.film-chapters {grid-template-columns:1fr 1fr}}

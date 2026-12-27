@@ -129,21 +129,14 @@
   const continuityBypass = [[91, 128], [147, 78], [224, 63], [299, 72], [358, 111]];
 
   function healthcareContinuity(d, { t, second, third }) {
-    d.line([[55, 159], [119, 159], [163, 178], [308, 178], [368, 153]], color.edge, 1, .63);
-    d.line([[110, 95], [174, 95], [208, 116], [319, 116], [386, 80]], color.edge, 1, .67);
-    const flood = [[199, 181], [219, 158], [224, 137], [249, 124], [269, 124], [278, 139], [263, 160], [263, 180]];
-    d.polygon(flood, color.water, .48 * second);
-    d.line(flood, color.blue, 1.2, .66 * second);
-    d.line(continuityRoad, color.edge, 2.2);
-    d.line(continuityRoad, color.mint, 2.7, 1 - second);
-    d.packet(continuityRoad, t * 4.3, color.mint, 1 - second);
-    d.line([[238, 145], [249, 155]], color.amber, 2, second);
-    d.line([[249, 145], [238, 155]], color.amber, 2, second);
-    d.line(continuityBypass, color.lilac, 1.8, third, [5, 5]);
-    d.packet(continuityBypass, t * 4, color.lilac, third);
-    d.home(77, 127, color.mint);
-    d.home(64, 150);
-    d.hospital(371, 111, color.mint, 38);
+    d.hospital(76, 122, color.mint, 40);
+    for(let j=0;j<4;j++) d.line([[126,83+31*j],[386,83+31*j]],color.edge,1,.6);
+    for(const [h,c,delay] of [[68,color.mint,0],[44,color.amber,25]]) {
+      const path=Array.from({length:101},(_,i)=>[126+i*2.6,174-h*(1-(delay?0.34:.1)*second)*Math.exp(-(((i-44-delay+third*delay*.6)/23)**2))]);
+      d.line(path,c,2.8);
+      d.packet(path,t*2,c,1);
+    }
+    for(let i=0;i<14;i++) d.line([[158+i*14,64],[154+i*14,73]],color.blue,1.4,second);
   }
 
   const runoff = [[89, 108], [145, 122], [202, 139], [248, 131], [297, 142]];
@@ -367,9 +360,9 @@
       if (scene.ready) {
         const i = Math.floor(3 * t);
         const k = ease(.80, 1, t * 3 - i);
-        const h = scene.stages.length ? 185 : 218;
+        const h = Math.min(218, width * scene.maps[i].naturalHeight / scene.maps[i].naturalWidth);
         const y = scene.stages.length ? 19 : 16;
-        const w = h * 772 / 398;
+        const w = h * scene.maps[i].naturalWidth / scene.maps[i].naturalHeight;
         scene.context.drawImage(scene.maps[i], (width - w) / 2, y, w, h);
         if (k > 0) {
           scene.context.globalAlpha = k;
@@ -403,7 +396,7 @@
     if (element.dataset.atlas) {
       const images = [0, 1, 2].map(i => {
         const image = new Image();
-        image.src = new URL(element.dataset.atlas + "-" + i + ".webp", assetRoot);
+        image.src = new URL(element.dataset.atlas + "-" + i + ".webp?v=8", assetRoot);
         return image;
       });
       scene.maps = images;

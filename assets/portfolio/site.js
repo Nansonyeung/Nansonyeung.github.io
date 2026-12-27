@@ -314,3 +314,13 @@
 
   root.classList.add("ready");
 })();
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-film-start]");
+  if (!button) return;
+  const video = button.closest("[data-research-explainer]").querySelector("video");
+  const seek = () => { video.currentTime = Number(button.dataset.filmStart); };
+  if (video.readyState) seek();
+  else video.addEventListener("loadedmetadata", seek, {once:true});
+  video.play().catch(() => video.focus());
+});

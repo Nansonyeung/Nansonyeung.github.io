@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.761
+A yearbook may answer a question about water resources. Comparing eleven cities is harder.
+
+00:00:08.811 --> 00:00:15.585
+Similar labels can refer to different scopes. Publication and observation years can differ.
+
+00:00:15.635 --> 00:00:22.505
+We traced original columns in available readable yearbooks for eleven Zhejiang cities.
+
+00:00:22.555 --> 00:00:29.945
+Each field retains its table, header hierarchy, unit and period. Only formatting differences are merged.
+
+00:00:29.995 --> 00:00:37.949
+A year counts as complete only if all eleven cities have values. Blanks and dashes stay missing.
+
+00:00:37.999 --> 00:00:45.273
+We identified 1,990 field groups. These are candidates for review, not a final index.
+
+00:00:45.323 --> 00:00:49.825
+For 208 groups, no year covered every city.
+
+00:00:49.875 --> 00:00:56.726
+Another 667 have one complete year, useful for a snapshot but limited for trends.
+
+00:00:56.776 --> 00:01:02.732
+The remaining 1,115 have at least two complete years. Those years may not be consecutive.
+
+00:01:02.782 --> 00:01:09.163
+A different study period can change the available fields and cities.
+
+00:01:09.213 --> 00:01:16.493
+Before comparing resilience, check which data can be collected consistently.
+
+00:01:16.543 --> 00:01:23.427
+The catalogue covers readable sources only. Unavailable years still need source checks.

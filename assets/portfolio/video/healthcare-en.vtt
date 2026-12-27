@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.497
-Does picking the most popular hospital mean getting all the flows right?
+00:00:00.000 --> 00:00:07.075
+Is predicting the top hospital the same challenge as estimating visits to every hospital?
 
-00:00:05.522 --> 00:00:10.159
-One-kilometre grids connect to 137 candidate hospitals in Shenzhen.
+00:00:07.125 --> 00:00:15.534
+A first choice matters to residents. Planners also need to know how demand is distributed.
 
-00:00:10.184 --> 00:00:14.843
-Follow the links from origins to the hospitals they visit.
+00:00:15.584 --> 00:00:23.827
+We linked 1 km grids to 137 hospitals. The map shows the 240 strongest observed links over five days.
 
-00:00:14.868 --> 00:00:19.598
-Lines represent five-day totals, not individual travel routes.
+00:00:23.877 --> 00:00:30.775
+Thicker lines mean stronger links. Dots indicate direction, not personal routes.
 
-00:00:19.623 --> 00:00:25.123
-A knowledge graph combines transport and hospital services to predict destinations.
+00:00:30.825 --> 00:00:39.063
+The model retrieves hospital and travel evidence, reasons about options and calibrates probabilities with past trips.
 
-00:00:25.148 --> 00:00:31.763
-Across 6,341 tasks, direct prompting got the top hospital right 27.42% of the time.
+00:00:39.113 --> 00:00:45.719
+We tested top-hospital predictions on 6,341 tasks from the last five days of September.
 
-00:00:31.788 --> 00:00:37.287
-Reasoning and historical calibration raised accuracy to 66.19%.
+00:00:45.769 --> 00:00:54.665
+Top-choice accuracy rose from 27.42% with direct prompting to 66.19% with reasoning and calibration.
 
-00:00:37.312 --> 00:00:42.199
-Across all hospitals, we also measure overlap with observed flows.
+00:00:54.715 --> 00:01:02.461
+Now compare all flows. A common part of commuters score closer to one means better agreement.
 
-00:00:42.224 --> 00:00:47.807
-Closer to one means better agreement. The reasoning model scored 0.5449.
+00:01:02.511 --> 00:01:06.269
+The knowledge-based model scored 0.5449.
 
-00:00:47.832 --> 00:00:52.521
-DeepGravity scored 0.6002, closer to the observed distribution.
+00:01:06.319 --> 00:01:13.684
+DeepGravity scored 0.6002 and matched the overall flows more closely.
 
-00:00:52.546 --> 00:00:56.942
-Evaluate top choices and citywide flows separately.
+00:01:13.734 --> 00:01:19.350
+A correct first choice can still leave the rest of the distribution inaccurate.
+
+00:01:19.400 --> 00:01:26.806
+Choose metrics for the task. Five days in Shenzhen cannot establish transfer to another city.

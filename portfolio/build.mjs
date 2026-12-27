@@ -361,13 +361,13 @@ function bayAreaExplorer() {
 }
 
 function researchCard(project) {
-  const { id, title, cover, conceptStages, summary, category, status } = project;
+  const { id, title, illustration, cardStages: conceptStages, summary, category, status } = project;
   return `<article class="project-card" data-filter-item="${escape(category)}" data-reveal>
     <a href="${projectPath(id, "./")}" class="project-link" aria-labelledby="title-${id}" data-site-page>
       <div class="project-cover">
-        ${cover?.src ? `<img src="${url(cover.thumb || cover.src, "./")}" width="1200" height="640" alt="" loading="lazy" decoding="async">` : ""}
-        ${conceptStages?.length ? `<div class="project-concept" data-project-concept="${id}" ${project.atlas ? `data-atlas="${project.atlas}"` : ""} hidden>
-          <span class="concept-label">${label(project.atlas ? bilingual("研究图件", "Study maps") : bilingual("概念示意", "Concept illustration"))}</span>
+        ${illustration ? `<img src="${url(illustration, "./")}" width="1200" height="640" alt="" loading="lazy" decoding="async">` : ""}
+        ${conceptStages?.length ? `<div class="project-concept" data-project-concept="${id}" hidden>
+          <span class="concept-label">${label(bilingual("概念示意", "Concept illustration"))}</span>
           <canvas width="720" height="384" aria-hidden="true"></canvas>
           <ol class="concept-stages" role="list">${conceptStages.map((stage) => `<li>${label(stage)}</li>`).join("")}</ol>
         </div>` : ""}
@@ -543,11 +543,12 @@ function videoFigure(item, prefix, preload = "metadata") {
 function explainerSection(video, prefix) {
   return `<section class="project-explainer" id="explainer" aria-labelledby="explainer-heading" data-research-explainer>
     <div class="explainer-heading">
-      <h2 id="explainer-heading">${label(bilingual("一分钟科普", "Research in a minute"))}</h2>
+      <h2 id="explainer-heading">${label(bilingual("研究短片", "Research film"))}</h2>
       <p class="explainer-meta">${label(bilingual(`${video.seconds} 秒 · 普通话解说 · 中英文字幕`, `${video.seconds} sec · Mandarin narration · Chinese and English subtitles`))}</p>
     </div>
     ${videoFigure(video, prefix, "none")}
-    ${/logistics-|floodplain-/.test(video.src) ? `<p class="explainer-meta">${label(bilingual("水系数据由立方数据学社整理", "River data compiled by Lifang Data"))} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>` : ""}
+    <div class="film-chapters" data-enhanced>${video.chapters.map(({start,title})=>`<button type="button" data-film-start="${start}"><span>${Math.floor(start/60)}:${String(Math.floor(start%60)).padStart(2,"0")}</span> ${label(title)}</button>`).join("")}</div>
+    ${/floodplain-/.test(video.src) ? `<p class="explainer-meta">${label(bilingual("水系数据由立方数据学社整理", "River data compiled by Lifang Data"))} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>` : ""}
   </section>`;
 }
 
@@ -644,8 +645,8 @@ function projectPage(project, index) {
   const next = data.projects[index + 1];
   const paper = data.publications.find(pub => pub.project === project.id);
   const sections = [
-    { id: "question", title: bilingual("研究问题", "Research question"), paragraphs: [project.overview] },
-    { id: "approach", title: bilingual("研究方法", "Approach"), paragraphs: [project.approach] },
+    { id: "question", title: bilingual("研究背景", "Background"), paragraphs: [project.overview] },
+    { id: "approach", title: bilingual("研究方法", "Methods"), paragraphs: [project.approach] },
     ...(project.sections || []).map((section, position) => ({ ...section, id: `section-${position + 1}` }))
   ];
   const links = project.links || [];
@@ -655,19 +656,19 @@ function projectPage(project, index) {
   const mediaHeading = bilingual("研究图件", "Research figures");
   const showMedia = Boolean(media.length || (project.cover && !project.persistence));
   const outline = [...sections.slice(0, 2)];
-  if (project.frames) outline.unshift({ id: "guide", title: bilingual("研究图解", "Explore the study") });
-  if (explainer) outline.splice(1, 0, { id: "explainer", title: bilingual("科普视频", "Research video") });
+  if (explainer) outline.splice(0, 0, { id: "explainer", title: bilingual("科普视频", "Research video") });
   if (workflow.length) outline.push({ id: "workflow", title: bilingual("技术路线", "Workflow") });
   outline.push(...sections.slice(2));
   if (showMedia) outline.push({ id: "media", title: mediaHeading });
   if (links.length) outline.push({ id: "references", title: bilingual("相关链接", "Related links") });
 
+  if (project.frames) outline.push({ id: "guide", title: bilingual("研究图解", "Explore the study") });
   return htmlPage({
     prefix,
     title: bilingual(`${project.title.zh} · ${data.name.zh}`, `${project.title.en} · ${data.name.en}`),
     description: project.summary,
     path: `research/${project.id}/`,
-    previewImage: project.cover?.src || data.defaultPreviewImage,
+    previewImage: project.illustration || data.defaultPreviewImage,
     activeNav: "research",
     versionedAssets: true,
     body: `<main id="main" class="project-main wrap" tabindex="-1">
@@ -679,7 +680,6 @@ function projectPage(project, index) {
         ${paper ? `<a class="source-jump" href="${url(project.links[0].url, prefix)}">${escape(paper.venue)} ↗</a>` : ""}
         ${explainer ? `<a class="film-jump" href="#explainer">▶ ${label(bilingual("观看短片", "Watch film"))} · ${explainer.seconds} s</a>` : ""}
       </div>
-      ${visualGuide(project)}
       ${explainer ? explainerSection(explainer, prefix) : ""}
       <div class="project-layout">
         <aside class="project-outline">
@@ -707,6 +707,7 @@ function projectPage(project, index) {
           </section>` : ""}
         </div>
       </div>
+      ${visualGuide(project)}
       <div class="project-pagination">
         <a class="button button-quiet" href="${prefix}#research" data-site-page>${label(bilingual("返回研究列表", "All research projects"))}</a>
         ${next ? `<a class="next-project" href="${projectPath(next.id, prefix)}" data-site-page>

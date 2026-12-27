@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.585
-Visits rebounded after heavy rain in Shenzhen. Did destinations stay the same?
+00:00:00.000 --> 00:00:08.262
+After heavy rain, visits rebounded in Shenzhen. Did neighbourhood patterns recover too?
 
-00:00:05.610 --> 00:00:10.972
-Over 622,000 inferred visits connect origin grids to facilities.
+00:00:08.312 --> 00:00:15.867
+Two hospitals can receive the same total visits yet draw from different places.
 
-00:00:10.997 --> 00:00:16.200
-Colours distinguish healthcare communities at 3–5 km.
+00:00:15.917 --> 00:00:23.197
+We linked 500 m origins to facilities using over 622,000 inferred visits.
 
-00:00:16.225 --> 00:00:20.051
-Highlighted grids changed affiliation during the rain.
+00:00:23.247 --> 00:00:31.012
+Origins and facilities sharing visits form communities. Orange outlines mark changes.
 
-00:00:20.076 --> 00:00:25.694
-Zoom into two nearby grids in Nanshan. Thicker links mean more visits.
+00:00:31.062 --> 00:00:39.201
+We compared three phases, using Mondays and Tuesdays for citywide daily averages.
 
-00:00:25.719 --> 00:00:28.384
-Before the rain, both belonged to group A.
+00:00:39.251 --> 00:00:46.459
+Visits fell 6.94% during rain, then rose 10.32% above the pre-rain level.
 
-00:00:28.409 --> 00:00:32.736
-During rain, stronger ties to group B accompanied a shift to B.
+00:00:46.509 --> 00:00:53.180
+Look at two Nanshan grids at 3–5 km. Both started in group A.
 
-00:00:32.761 --> 00:00:35.117
-After the rain, both returned to group A.
+00:00:53.230 --> 00:00:59.953
+Ties to group B strengthened during rain. Both shifted to B and later returned to A.
 
-00:00:35.142 --> 00:00:41.921
-Of 416 grids that changed at 3–5 km, 204 shifted and returned.
+00:01:00.003 --> 00:01:07.485
+Of 416 grids changing at this distance, 204 shifted and returned.
 
-00:00:41.946 --> 00:00:47.315
-At 5–10 km, 22.28% changed at least once.
+00:01:07.535 --> 00:01:16.423
+The share changing rose from 9.49% within 3 km to 22.28% at 5–10 km.
 
-00:00:47.340 --> 00:00:53.372
-These are area-level links. They do not establish individual referrals.
+00:01:16.473 --> 00:01:24.145
+To assess recovery, follow origins as well as total visits.
+
+00:01:24.195 --> 00:01:31.159
+Grid affiliation describes area-level ties. It cannot establish a personal switch of hospital.

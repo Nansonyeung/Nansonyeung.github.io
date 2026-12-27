@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.689
+Would you pick a running route for its popularity or its pace?
+
+00:00:05.739 --> 00:00:12.675
+A popular waterfront path can attract different paces. Its average speed may be modest.
+
+00:00:12.725 --> 00:00:20.179
+The Shenzhen study screened 1,371 crowdsourced GPS tracks for duplication, drift and anomalies.
+
+00:00:20.229 --> 00:00:28.520
+Within 50 m of each segment, the study counted tracks and averaged GPS speeds. This is a schematic.
+
+00:00:28.570 --> 00:00:36.749
+Two random forests related frequency and speed to surroundings within 500 m.
+
+00:00:36.799 --> 00:00:44.446
+The analysis covered 22,273 segments. Mean speed was about 7.51 kilometres per hour.
+
+00:00:44.496 --> 00:00:51.462
+Water area and elevation accounted for about 13% and 12% of model importance for frequency.
+
+00:00:51.512 --> 00:00:58.952
+Greenway density accounted for about 10%. These values are feature importances, not increases in runs.
+
+00:00:59.002 --> 00:01:06.333
+Street-level visual features stood out more in the speed model.
+
+00:01:06.383 --> 00:01:13.347
+Crossing frequency with speed reveals popular streets where people run more slowly.
+
+00:01:13.397 --> 00:01:19.347
+On those streets, check how much space is available for running, walking and stopping.
+
+00:01:19.397 --> 00:01:27.489
+One track crosses many segments. Platform activity cannot be read as a count of individual runners.
